@@ -29,17 +29,17 @@
   h1{font-size:26px;margin:0 0 6px}
   .tiptext{font-size:12.5px;color:var(--faint);margin:0 0 18px}
   a.post{display:block;position:relative;overflow:hidden;isolation:isolate;text-decoration:none;color:inherit;
-    background:rgba(22,33,43,.55);
-    backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);
-    border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 16px;margin-bottom:12px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -28px rgba(0,0,0,.9);
+    background:rgba(255,255,255,.045);
+    backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45);
+    border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:14px 16px;margin-bottom:12px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 18px 40px -28px rgba(0,0,0,.9);
     transition:transform .42s var(--spring),border-color .2s,background .2s,box-shadow .3s}
-  a.post:hover{border-color:rgba(77,163,255,.45);background:rgba(27,40,51,.72);transform:translateY(-5px);
+  a.post:hover{border-color:rgba(77,163,255,.45);background:rgba(255,255,255,.075);transform:translateY(-5px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 32px 60px -26px rgba(0,0,0,.95)}
   a.post:active{transform:translateY(-1px) scale(.97)}
   /* 流光：跟随指针的光斑 + 斜向扫过的高光带 */
   a.post::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(122,190,255,.22),rgba(122,190,255,0) 68%);
+    background:radial-gradient(140px circle at var(--mx,50%) var(--my,50%),rgba(122,190,255,.22),rgba(122,190,255,0) 68%);
     transition:opacity .28s}
   a.post:hover::before{opacity:1}
   a.post::after{content:"";position:absolute;top:-35%;bottom:-35%;left:0;width:36%;pointer-events:none;
@@ -51,13 +51,16 @@
   a.post:hover::after{opacity:1;transform:translateX(330%) skewX(-14deg)}
   .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
   .wrap{position:relative;z-index:1}
-  .aurora i{position:absolute;display:block;border-radius:50%;filter:blur(64px);opacity:.7;
+  .aurora i{position:absolute;display:block;border-radius:50%;filter:blur(64px);opacity:.84;
     animation:drift 38s ease-in-out infinite alternate;will-change:transform}
   .aurora i:nth-child(1){width:54vmax;height:54vmax;left:-16vmax;top:-20vmax;
     background:radial-gradient(circle,rgba(77,163,255,.34),rgba(77,163,255,0) 68%)}
   .aurora i:nth-child(2){width:48vmax;height:48vmax;right:-18vmax;top:8vmax;
     background:radial-gradient(circle,rgba(185,140,255,.26),rgba(185,140,255,0) 68%);
     animation-duration:46s;animation-delay:-13s}
+  .aurora i:nth-child(3){width:42vmax;height:42vmax;left:20vmax;bottom:-22vmax;
+    background:radial-gradient(circle,rgba(72,209,164,.20),rgba(72,209,164,0) 68%);
+    animation-duration:54s;animation-delay:-26s}
   @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}
     50%{transform:translate3d(4vmax,3vmax,0) scale(1.12)}
     100%{transform:translate3d(-3vmax,5vmax,0) scale(.94)}}
@@ -77,7 +80,7 @@
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wrap">
   <div class="bar">
     <a href="https://micvchan.github.io/mods/" id="b-home">← MicvChan Mods</a>
