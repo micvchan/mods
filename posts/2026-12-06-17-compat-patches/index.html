@@ -113,6 +113,72 @@
 <p>Each patch will get its own page with the details later, including the decision logic that reads the log. If you want a closer look at any of them, leave a comment below.</p></article>
   <p class="netnote"></p>
 </section>
+<section class="v" data-lg="ru" hidden>
+  <div class="meta"><span class="col">Заметки</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
+  <h1>После 1.7 сломалось четыре места, я написал четыре патча</h1>
+  <p class="summary">Ошибка при генерации карты, целый набор патчей молча не загрузился, Giddy-Up сыплет 44 ошибками, всплывающее окно при загрузке карты. Четыре ямы, четыре патча, всё снаружи, чужие dll не тронуты.</p>
+  <article><p>После выхода RimWorld 1.7 мой сейв четыре раза подряд поймал ошибку, и каждый раз причина была своя. Здесь я разбираю все четыре патча по порядку, чтобы было с чем сверяться, если увидите такие же красные строки.</p>
+<h2><code>SameOrSubclassOf</code> получает пустой Type</h2>
+<p>Когда 1.7 генерирует стартовый набор, он обходит все def и вызывает <code>GenTypes.SameOrSubclassOf</code>. Достаточно одного def с пустым полем <code>class</code>, и метод падает с null reference. Игрок видит «ошибка при генерации карты».</p>
+<p>Исправление не трогает чужие файлы, только ставит слой в Harmony. На пустой <code>Type</code> возвращаем <code>false</code>. Отдельно возвращаем <code>OptionCategoryDef</code> с пустым <code>modContentPack</code> обратно в Core, иначе список опций пропадает целиком.</p>
+<h2>Статический конструктор в классе патча бросает исключение, весь набор патчей молча не работает</h2>
+<p>Это самое неприятное. В статическом конструкторе класса патча чужого мода вылетает <code>TypeInitializationException</code>, Harmony не прерывается с ошибкой, а весь набор патчей просто не подключается. Игра запускается как обычно, добавленного нет ничего.</p>
+<p>Известных три: No Burn Metal (разыменование пустого <code>modContentPack</code>), Vanilla Events Expanded (LINQ по пустому <code>targetTags</code>) и 妖怪村. Лечим одинаково. Def с пустым <code>modContentPack</code> привязываем к пакету Core, пустым коллекциям подставляем значение. В чужой dll не правим ни строки.</p>
+<h2>Giddy-Up пишет 44 строки при каждом запуске</h2>
+<p>Один мод оставляет <code>PawnKindDef</code> с пустым <code>race</code>, а <code>BiomeDef.CommonalityOfAnimal</code> читает <code>RaceProps</code> напрямую. В итоге весь перебор диких животных падает, и кеш биомов для верховой езды не строится.</p>
+<p>Патч считает такие определения «этого животного здесь нет» и пропускает, а <code>defName</code> пишет в лог. Когда автор починит, я по логу пойму, какой именно.</p>
+<h2>Пустое всплывающее окно при загрузке карты</h2>
+<p><code>FlushPendingStart</code> запускает <code>Root_Play_Start</code> дважды, и оба раза в длинную очередь событий ставится один и тот же колбэк загрузки. Первый раз карта грузится нормально и аргументы очищаются. Через семь-восемь секунд приходит второй, аргументы уже пустые, отсюда null reference, его ловит обработчик и показывает окно.</p>
+<p>Лечим так. Узнаём повторно поставленный колбэк и выбрасываем его, первый не трогаем.</p>
+<h2>Одной строкой</h2>
+<p>Все четыре патча держатся одного правила, <b>стоять только на границе системы, не трогать чужие dll, не трогать структуру сейва</b>. Отключите любой из них, игра сразу вернётся к ванильному поведению.</p>
+<p>Позже сделаю отдельные страницы по каждому патчу с деталями и выложу логику проверок из лога. Кому интересно, пишите в комментариях.</p></article>
+  <p class="netnote"></p>
+</section>
+<section class="v" data-lg="ja" hidden>
+  <div class="meta"><span class="col">開発メモ</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
+  <h1>1.7 アップデートで4か所壊れたので、4つのパッチを書いた</h1>
+  <p class="summary">マップ生成のエラー、パッチ一式が黙って読み込まれない、Giddy-Up が毎回44行のエラー、マップ読み込み時のポップアップ。4つの穴に4つのパッチ、どれも外付けで、他所の dll は触っていない。</p>
+  <article><p>RimWorld 1.7 が公開されてから、自分のセーブで4回続けてエラーを踏みました。原因は毎回違います。ここでは4つのパッチを順に書いておくので、同じ赤い行が出たときの照合に使ってください。</p>
+<h2><code>SameOrSubclassOf</code> に空の Type が渡ってくる</h2>
+<p>1.7 が初期構成を作るとき、すべての def を回って <code>GenTypes.SameOrSubclassOf</code> を呼びます。<code>class</code> フィールドが空の def が1つでもあると、その場で null 参照になり、プレイヤーには「マップ生成中のエラー」と出ます。</p>
+<p>直し方は他所のファイルを一切触らず、Harmony で一段だけ挟む形です。空の <code>Type</code> が来たら <code>false</code> を返します。あわせて <code>modContentPack</code> が空の <code>OptionCategoryDef</code> を Core に戻します。そうしないとオプション一覧が丸ごと出なくなります。</p>
+<h2>パッチクラスの静的コンストラクタが例外を投げると、パッチ一式が黙って無効になる</h2>
+<p>これが一番たちが悪い。他社 mod のパッチクラスの静的コンストラクタで <code>TypeInitializationException</code> が出ると、Harmony はエラーで止まらず、パッチ一式が読み込まれないままゲームは普通に起動します。追加されたものは何もありません。</p>
+<p>いま分かっているのは3つ。No Burn Metal（空の <code>modContentPack</code> をそのまま参照）、Vanilla Events Expanded（空の <code>targetTags</code> に対する LINQ）、妖怪村です。扱いは共通で、<code>modContentPack</code> が空の Def に Core パッケージを入れ、空のコレクションには値を入れます。相手の dll は一行も触りません。</p>
+<h2>Giddy-Up が起動のたびに44行出す</h2>
+<p>ある mod が <code>race</code> の空の <code>PawnKindDef</code> を残していて、<code>BiomeDef.CommonalityOfAnimal</code> が <code>RaceProps</code> を直接読むため、野生動物の列挙ごと落ちます。騎乗用のバイオームキャッシュも作れません。</p>
+<p>パッチはそういう定義を「その動物は出ない」として飛ばし、<code>defName</code> をログに書きます。作者が直したときに、ログでどれだったか確認できます。</p>
+<h2>マップ読み込み時の null 参照ポップアップ</h2>
+<p><code>FlushPendingStart</code> は <code>Root_Play_Start</code> を2回走らせ、どちらも同じ読み込みコールバックを長いイベントキューに入れます。1回目は普通に読み込んで引数を空にし、7、8秒後に2回目が来たときには引数が空です。そこで null 参照になり、エラーハンドラに拾われてポップアップが出ます。</p>
+<p>直し方は、二重に入ったコールバックを見分けて捨てるだけです。1回目は止めません。</p>
+<h2>ひとことで</h2>
+<p>4つのパッチは同じ原則で動いています。<b>システムの境界でだけ止める、他所の dll は変えない、セーブ構造も変えない</b>。どれか1つを切れば、ゲームはすぐ元の挙動に戻ります。</p>
+<p>この先、それぞれのパッチは個別ページで細部を書き、ログ側の判定ロジックも載せます。詳しく見たい人は下にコメントしてください。</p></article>
+  <p class="netnote"></p>
+</section>
+<section class="v" data-lg="ko" hidden>
+  <div class="meta"><span class="col">개발 노트</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
+  <h1>1.7 업데이트 뒤 네 군데가 깨져서, 패치 네 개를 썼다</h1>
+  <p class="summary">맵 생성 오류, 패치 묶음이 조용히 안 붙는 문제, Giddy-Up이 매번 44줄 오류, 맵 로딩 시 널 참조 팝업. 네 구멍에 패치 네 개, 전부 외부에서만 처리하고 남의 dll은 건드리지 않았다.</p>
+  <article><p>RimWorld 1.7이 나온 뒤로 제 세이브에서 오류를 네 번 연달아 밟았습니다. 원인은 매번 달랐습니다. 여기서 네 패치를 차례로 정리해 두니 같은 빨간 줄을 만났을 때 대조해 보세요.</p>
+<h2><code>SameOrSubclassOf</code>에 빈 Type이 들어온다</h2>
+<p>1.7이 시작 구성을 만들 때 모든 def를 돌면서 <code>GenTypes.SameOrSubclassOf</code>를 호출합니다. <code>class</code> 필드가 빈 def가 하나라도 있으면 그 자리에서 널 참조가 나고, 플레이어에게는 &quot;맵 생성 중 오류&quot;로 보입니다.</p>
+<p>고치는 방식은 남의 파일을 하나도 건드리지 않고 Harmony에 한 겹만 두는 것입니다. 빈 <code>Type</code>이 오면 <code>false</code>를 돌려줍니다. 함께 <code>modContentPack</code>이 빈 <code>OptionCategoryDef</code>를 Core로 되돌립니다. 그러지 않으면 옵션 목록이 통째로 사라집니다.</p>
+<h2>패치 클래스의 정적 생성자가 예외를 던지면 패치 묶음이 조용히 죽는다</h2>
+<p>이게 제일 고약합니다. 다른 모드의 패치 클래스 정적 생성자에서 <code>TypeInitializationException</code>이 나면 Harmony는 오류로 멈추지 않고 패치 묶음을 아예 붙이지 않습니다. 게임은 평소처럼 켜지고, 더해진 것은 없습니다.</p>
+<p>지금까지 확인된 셋은 No Burn Metal(빈 <code>modContentPack</code>을 그대로 역참조), Vanilla Events Expanded(빈 <code>targetTags</code>에 대한 LINQ), 妖怪村입니다. 처리는 같습니다. <code>modContentPack</code>이 빈 Def에 Core 패키지를 넣고, 빈 컬렉션에는 값을 넣습니다. 상대 dll은 한 줄도 고치지 않습니다.</p>
+<h2>Giddy-Up이 켤 때마다 44줄을 뱉는다</h2>
+<p>어떤 모드가 <code>race</code>가 빈 <code>PawnKindDef</code>를 남기고, <code>BiomeDef.CommonalityOfAnimal</code>이 <code>RaceProps</code>를 바로 읽어서 야생 동물 열거가 통째로 죽습니다. 승마용 바이옴 캐시도 만들어지지 않습니다.</p>
+<p>패치는 그런 정의를 &quot;여기엔 그 동물이 안 나온다&quot;로 보고 건너뛰고, <code>defName</code>을 로그에 남깁니다. 나중에 작성자가 고치면 로그로 어느 것이었는지 확인할 수 있습니다.</p>
+<h2>맵을 불러올 때 뜨는 널 참조 팝업</h2>
+<p><code>FlushPendingStart</code>는 <code>Root_Play_Start</code>를 두 번 돌리고, 두 번 다 같은 로딩 콜백을 긴 이벤트 큐에 넣습니다. 첫 번째는 정상적으로 불러오고 인자를 비웁니다. 칠팔 초 뒤 두 번째 차례에는 인자가 이미 비어 있어 널 참조가 나고, 오류 처리기가 받아 팝업을 띄웁니다.</p>
+<p>고치는 방식은 중복으로 들어간 콜백을 알아보고 버리는 것입니다. 첫 번째는 막지 않습니다.</p>
+<h2>한 줄 정리</h2>
+<p>네 패치는 같은 원칙을 씁니다. <b>시스템 경계에서만 막고, 남의 dll은 바꾸지 않고, 세이브 구조도 바꾸지 않는다</b>. 하나라도 끄면 게임은 바로 원래 동작으로 돌아갑니다.</p>
+<p>앞으로 패치마다 개별 페이지로 세부를 쓰고, 로그 쪽 판정 로직도 올릴 예정입니다. 자세히 보고 싶으면 아래에 댓글 남겨 주세요.</p></article>
+  <p class="netnote"></p>
+</section>
   <div class="giscus">
     <script src="https://giscus.app/client.js"
       data-repo="micvchan/mods" data-repo-id="R_kgDOWIkVSg"
@@ -125,7 +191,7 @@
 </div>
 <script>
 const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本页由脚本从 Markdown 生成"}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Generated from Markdown by script"}, "ru": {"back": "← Все статьи", "home": "← Главная", "all": "Все статьи", "none": "Статей пока нет.", "title": "Статьи", "talk": "Комментарии", "updated": "Опубликовано", "more": "Читать", "sun": "Авторство:", "switcher": "Язык", "by": {"me": "Автор: micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Страница собрана из Markdown скриптом"}, "ja": {"back": "← 記事一覧", "home": "← ホーム", "all": "記事一覧", "none": "記事はまだありません。", "title": "記事", "talk": "コメント", "updated": "公開", "more": "読む", "sun": "署名：", "switcher": "言語", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本ページは Markdown からスクリプトで生成"}, "ko": {"back": "← 글 목록", "home": "← 홈", "all": "글 목록", "none": "아직 글이 없습니다.", "title": "글", "talk": "댓글", "updated": "게시", "more": "읽기", "sun": "署名:", "switcher": "언어", "by": {"me": "글 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "이 페이지는 Markdown에서 스크립트로 생성"}};
-const HAS = ["zh", "en"];
+const HAS = ["zh", "en", "ru", "ja", "ko"];
 const NET = {"zh": "网络提示：评论走 GitHub。中国大陆不开加速器时页面能打开但偏慢，评论框能显示，点「使用 GitHub 登录」会跳到打不开的 github.com。要留言先开加速器。", "en": "Heads-up: comments run on GitHub. From mainland China without an accelerator the page loads slowly and signing in bounces to github.com, which may not open. Turn the accelerator on before commenting.", "ru": "Комментарии работают через GitHub. Из материкового Китая без ускорителя страница открывается медленно, а вход уходит на github.com, который может не открыться.", "ja": "コメントは GitHub 経由です。中国本土で加速器なしの場合、ページは重く、ログインは github.com に飛ぶため開けないことがあります。", "ko": "댓글은 GitHub 기반입니다. 중국 본토에서 가속기 없이 열면 느리고, 로그인은 github.com으로 넘어가 열리지 않을 수 있습니다."};
 const LOCALE = {"zh": "zh-CN", "en": "en", "ru": "ru", "ja": "ja", "ko": "ko"};
 const LANGNAME = {"zh": "中文", "en": "EN", "ru": "RU", "ja": "日本語", "ko": "한국어"};
