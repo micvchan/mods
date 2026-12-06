@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RimOS · RimWorld Mods</title>
+<meta name="description" content="一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。  按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。  现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / ">
+<link rel="canonical" href="https://micvchan.github.io/mods/rimworld/MicvChanRimOS/">
+<link rel="icon" href="https://micvchan.github.io/mods/og.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MicvChan Mods">
+<meta property="og:url" content="https://micvchan.github.io/mods/rimworld/MicvChanRimOS/">
+<meta property="og:title" content="RimOS · RimWorld Mods">
+<meta property="og:description" content="一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。  按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。  现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / ">
+<meta property="og:image" content="https://micvchan.github.io/mods/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RimOS · RimWorld Mods">
+<meta name="twitter:description" content="一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。  按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。  现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / ">
+<meta name="twitter:image" content="https://micvchan.github.io/mods/og.png">
+<style>
+  :root{
+    --bg:#0d151d; --card:#16212b; --card2:#1b2833; --line:#25384a;
+    --txt:#e6edf3; --dim:#8ba3b8; --faint:#6b8299;
+    --blue:#4da3ff; --green:#48d1a4; --orange:#ffa94d; --red:#ff6b6b; --purple:#b98cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);line-height:1.8;font-size:16px;
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 20px 60px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .bar a{color:var(--blue);text-decoration:none;font-size:14px}
+  .bar a:hover{text-decoration:underline}
+  .langs{display:flex;gap:4px;flex-wrap:wrap}
+  .lang{background:transparent;border:1px solid var(--line);color:var(--dim);cursor:pointer;
+    padding:4px 10px;border-radius:6px;font-size:13px;font-family:inherit}
+  .lang.on{background:#2f7fd4;border-color:var(--blue);color:#fff;font-weight:600}
+  .cover{display:block;width:100%;max-height:360px;object-fit:contain;background:#080c11;
+    border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+  .cover.ph{height:220px;display:flex;align-items:center;justify-content:center;font-size:56px;
+    font-weight:800;color:#22303d;text-transform:uppercase;
+    background:linear-gradient(135deg,#0d141c,#131c26 55%,#0d141c);border:1px solid var(--line);border-radius:12px}
+  h1{margin:0 0 6px;font-size:27px;line-height:1.35;letter-spacing:.2px}
+  .ids{font-family:Consolas,monospace;font-size:13px;color:var(--faint);overflow-wrap:anywhere;margin-bottom:12px}
+  .row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .pill{font-size:12.5px;padding:5px 11px;border-radius:99px;font-weight:600;white-space:nowrap}
+  .p-done{background:rgba(72,209,164,.16);color:var(--green)}
+  .p-doing{background:rgba(255,169,77,.16);color:var(--orange)}
+  .p-paused{background:rgba(140,160,180,.14);color:var(--dim)}
+  .p-pub{background:rgba(77,163,255,.16);color:var(--blue)}
+  .p-key{background:rgba(185,140,255,.14);color:var(--purple)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 22px}
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;
+    padding:9px 15px;border-radius:9px;border:1px solid var(--line);color:var(--dim);background:var(--card)}
+  .btn:hover{color:var(--txt);border-color:#33506b}
+  .btn.pri{background:#2f7fd4;border-color:#2f7fd4;color:#fff}
+  .btn.pri:hover{background:#3b8ee6}
+  .btn.git{color:var(--green);border-color:rgba(72,209,164,.3);background:rgba(72,209,164,.08)}
+  section{margin-bottom:22px}
+  h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
+  .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
+  .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
+  .kv{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin:14px 0 6px}
+  .kv b{color:var(--txt);font-weight:600}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:14px}
+  .nav a{color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:8px 13px}
+  .nav a:hover{color:var(--txt);border-color:#33506b}
+  .giscus{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;margin-top:12px}
+  .giscus .giscus-frame{width:100%;border:0;min-height:280px;display:block}
+  footer{color:var(--faint);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+  [data-lg]{display:none}
+  [data-lg].on{display:block}
+  @media(max-width:660px){ .wrap{padding:12px 14px 44px} h1{font-size:22px} .cover{max-height:220px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a href="https://micvchan.github.io/mods/">← 全部模组</a>
+    <div class="langs" id="langs"><button class="lang" data-l="zh">中文</button><button class="lang" data-l="en">EN</button><button class="lang" data-l="ru">RU</button><button class="lang" data-l="ja">日本語</button><button class="lang" data-l="ko">한국어</button></div>
+  </div>
+
+  <div class="cover ph">R</div>
+
+  <h1>RimOS 桌面</h1>
+  <div class="ids">MicvChanRimOS · local.micvchan.rimos</div>
+  <div class="row"><span class="pill p-doing">进行中</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
+  <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20RimOS%20%E6%A1%8C%E9%9D%A2&amp;mod=RimOS%20%E6%A1%8C%E9%9D%A2&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
+
+  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">一层手机式的全屏桌面，盖在原版界面之上，视觉参考 ColorOS 17：凝光玻璃卡片、圆角图标、底部胶囊 Dock。
+
+按 F8 或点右下角胶囊随时开关，打开是整屏窗口，原版界面不动也不被替换，关掉不留遮罩、不拦输入。
+
+现有三块应用：模组管理（列出全部已装模组，可搜、可看 packageId / 作者 / 版本 / 来源 / 目录，只读不改 ModsConfig）、日志（从 Player.log 挑出行首 ERROR 的最后 300 行，可刷新重读）、关于。
+
+后续接模组启停与拖拽排序、以及接入其他模组的管理面板。</div><div class="kv"><span>最新版本 <b>0.3.0</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-06</b></span><span>分类 <b>界面</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div><h2>更新改动了什么</h2><div class="chg"><b>0.3.0 — unreleased</b><li>· New **Command Center** app, first icon on the desktop: nav rail (Overview / Health / Armory /</li><li>· Health page: bleed rate, infection, injury count, health percentage per colonist.</li></div></div><div data-lg="en"><h2>About</h2><div class="body">A phone-style full-screen shell layered over the vanilla UI, visually modelled on ColorOS 17: frosted glass cards, rounded icons, a bottom capsule dock.
+
+Toggle it with F8 or the small capsule in the bottom-right corner.
+
+It opens as a full-screen window while the vanilla interface stays untouched underneath — no scrim, no input capture once closed.
+
+Three apps ship today: mod management (lists every installed mod, searchable, showing packageId, author, version, source and folder, read-only and never editing ModsConfig), log (pulls the last 300 lines starting with ERROR from Player.log, refreshable), and about.
+
+Enable/disable plus drag reordering, and plugging other mods&#x27; panels in, come next.</div><div class="kv"><span>Latest <b>0.3.0</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-06</b></span><span>Category <b>Interface</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div><h2>What&#x27;s changed</h2><div class="chg"><b>0.3.0 — unreleased</b><li>· New **Command Center** app, first icon on the desktop: nav rail (Overview / Health / Armory /</li><li>· Health page: bleed rate, infection, injury count, health percentage per colonist.</li></div></div><div data-lg="ru"><h2>Описание</h2><div class="body">Полноэкранная оболочка в стиле смартфона поверх ванильного интерфейса, визуально по мотивам ColorOS 17: матовые стеклянные карточки, скруглённые иконки, нижний капсульный док. Открывается по F8 или маленькой капсулой в правом нижнем углу. Это полноэкранное окно, но ванильный интерфейс остаётся нетронутым под ним — после закрытия не остаётся ни затемнения, ни перехвата ввода. Сейчас три приложения: управление модами (список всех установленных, поиск, packageId, автор, версия, источник, папка; только чтение, ModsConfig не меняется), лог (последние 300 строк, начинающихся с ERROR, из Player.log, с обновлением) и «о моде». Далее — включение и сортировка перетаскиванием, а также встраивание панелей других модов.</div><div class="kv"><span>Последняя <b>0.3.0</b></span><span>Версии игры <b>1.7</b></span><span>Обновлён <b>2026-12-06</b></span><span>Категория <b>Интерфейс</b></span></div><div class="kv"><span>Требует <b>Harmony</b></span></div><h2>Что изменилось</h2><div class="chg"><b>0.3.0 — unreleased</b><li>· New **Command Center** app, first icon on the desktop: nav rail (Overview / Health / Armory /</li><li>· Health page: bleed rate, infection, injury count, health percentage per colonist.</li></div></div><div data-lg="ja"><h2>説明</h2><div class="body">バニラ UI の上に重ねるスマホ風の全画面シェルで、見た目は ColorOS 17 を参考にしています（すりガラスのカード、角丸アイコン、下部のカプセル Dock）。
+
+F8 か右下のカプセルで開閉し、開くと全画面ウィンドウになりますがバニラ画面はそのまま残り、閉じれば幕も入力横取りも残りません。
+
+現在のアプリは 3 つ：Mod 管理（導入済み Mod の一覧、検索、packageId・作者・版・入手元・フォルダ表示、読み取り専用で ModsConfig は変更しません）、ログ（Player.log から行頭 ERROR の直近 300 行を抽出、再読み込み可）、About。
+
+今後は Mod の有効化とドラッグ並べ替え、他 Mod の管理パネルの取り込みを予定しています。</div><div class="kv"><span>最新版 <b>0.3.0</b></span><span>対応バージョン <b>1.7</b></span><span>更新日 <b>2026-12-06</b></span><span>分類 <b>インターフェース</b></span></div><div class="kv"><span>必須 <b>Harmony</b></span></div><h2>更新内容</h2><div class="chg"><b>0.3.0 — unreleased</b><li>· New **Command Center** app, first icon on the desktop: nav rail (Overview / Health / Armory /</li><li>· Health page: bleed rate, infection, injury count, health percentage per colonist.</li></div></div><div data-lg="ko"><h2>설명</h2><div class="body">바닐라 UI 위에 얹는 스마트폰 스타일 전체 화면 셸로, 시각적으로 ColorOS 17을 참고했습니다(반투명 유리 카드, 둥근 아이콘, 하단 캡슐 독).
+
+F8이나 오른쪽 아래 캡슐로 열고 닫으며, 열면 전체 화면 창이 되지만 바닐라 화면은 그대로 남고 닫으면 가림막도 입력 차단도 남지 않습니다. 현재 세 가지 앱이 있습니다. 모드 관리(설치된 모든 모드 목록, 검색, packageId·작성자·버전·출처·폴더 표시, 읽기 전용이라 ModsConfig를 바꾸지 않음), 로그(Player.log에서 행 첫머리가 ERROR인 마지막 300줄, 새로고침 가능), 정보. 다음은 모드 활성화와 드래그 정렬, 다른 모드의 관리 패널 연동입니다.</div><div class="kv"><span>최신 <b>0.3.0</b></span><span>지원 버전 <b>1.7</b></span><span>업데이트 <b>2026-12-06</b></span><span>분류 <b>인터페이스</b></span></div><div class="kv"><span>필요 <b>Harmony</b></span></div><h2>변경 사항</h2><div class="chg"><b>0.3.0 — unreleased</b><li>· New **Command Center** app, first icon on the desktop: nav rail (Overview / Health / Armory /</li><li>· Health page: bleed rate, infection, injury count, health percentage per colonist.</li></div></div></div>
+
+  <h2 id="talkh"></h2>
+  <div class="giscus">
+    <script src="https://giscus.app/client.js"
+      data-repo="micvchan/mods" data-repo-id="R_kgDOWIkVSg"
+      data-category="Announcements" data-category-id="DIC_kwDOWIkVSs4DMyfi"
+      data-mapping="pathname" data-strict="0" data-reactions-enabled="1"
+      data-emit-metadata="0" data-input-position="bottom" data-theme="dark_dimmed"
+      data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
+  </div>
+
+  <div class="nav"><a href="https://micvchan.github.io/mods/rimworld/MicvChanLoadout/">← 上一个</a><a href="https://micvchan.github.io/mods/rimworld/MicvChanTeamBuildFix/">下一个 →</a></div>
+  <footer>RimWorld · 作者 micvchan · 本页由脚本从模组元数据生成</footer>
+</div>
+
+<script>
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}, "ru": {"talk": "Комментарии", "ok": "Скопировано"}, "ja": {"talk": "コメント", "ok": "コピー済み"}, "ko": {"talk": "댓글", "ok": "복사됨"}};
+const GL = {zh:"zh-CN", en:"en", ru:"en", ja:"ja", ko:"ko"};
+let lg = new URLSearchParams(location.search).get("lang")
+      || (localStorage.getItem("micv_lang"))
+      || (navigator.language || "en").slice(0,2).toLowerCase();
+if(!TT[lg]) lg = "en";
+let giscusLang = "zh-CN";
+
+function applyLang(){
+  document.querySelectorAll("[data-lg]").forEach(el => el.classList.toggle("on", el.dataset.lg === lg));
+  document.querySelectorAll(".lang").forEach(b => b.classList.toggle("on", b.dataset.l === lg));
+  document.documentElement.lang = {zh:"zh-CN",en:"en",ru:"ru",ja:"ja",ko:"ko"}[lg];
+  document.getElementById("talkh").textContent = TT[lg].talk;
+  try { localStorage.setItem("micv_lang", lg); } catch(e){}
+  const gl = GL[lg] || "en";
+  if(gl !== giscusLang){
+    giscusLang = gl;
+    const f = document.querySelector("#lgbody ~ * iframe, .giscus iframe");
+    if(f && f.contentWindow) f.contentWindow.postMessage({giscus:{setConfig:{lang:gl}}}, "https://giscus.app");
+  }
+}
+document.getElementById("langs").addEventListener("click", e => {
+  const b = e.target.closest(".lang"); if(!b) return;
+  lg = b.dataset.l;
+  const u = new URL(location.href); u.searchParams.set("lang", lg); history.replaceState(null, "", u);
+  applyLang();
+});
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-copy]"); if(!c) return;
+  const t = location.origin + location.pathname + "?lang=" + lg;
+  const done = () => { const o = c.textContent; c.textContent = TT[lg].ok; setTimeout(()=>c.textContent=o,1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+  else done();
+});
+applyLang();
+</script>
+</body>
+</html>
