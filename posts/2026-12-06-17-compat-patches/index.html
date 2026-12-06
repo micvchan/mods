@@ -491,12 +491,16 @@ apply();
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
     var p = max > 8 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
+    if(max - h.scrollTop < 4 || p > .985) p = 1;
     fg.style.strokeDashoffset = (LEN * (1 - p)).toFixed(1);
     btn.classList.toggle("on", h.scrollTop > 240);
   }
   function kick(){ if(!tick) tick = requestAnimationFrame(upd); }
   window.addEventListener("scroll", kick, {passive: true});
   window.addEventListener("resize", kick);
+  window.addEventListener("load", kick);
+  if(window.ResizeObserver){ new ResizeObserver(kick).observe(document.body); }
+  setTimeout(kick, 900); setTimeout(kick, 2600);
   btn.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
   window.__topsUpd = kick;
   upd();
