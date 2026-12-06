@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map Quest Marker · RimWorld Mods</title>
+<meta name="description" content="在交易窗口、商队装载和运输舱装载列表里，给「读完会揭示任务地点」的奥德赛地图任务书按状态打标记：绿「已揭示」待接取、绿「进行中」、蓝「已完成」、灰「已失效」（失败／过期／作废／结果不明）。  还没揭示出任务的新书不打标记，鼠标悬停可看任务名与状态，同一任务的多本副本会去重显示。  只作用于会给任务的">
+<link rel="canonical" href="https://micvchan.github.io/mods/rimworld/Map%20Quest%20Marker/">
+<link rel="icon" href="https://micvchan.github.io/mods/og.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MicvChan Mods">
+<meta property="og:url" content="https://micvchan.github.io/mods/rimworld/Map%20Quest%20Marker/">
+<meta property="og:title" content="Map Quest Marker · RimWorld Mods">
+<meta property="og:description" content="在交易窗口、商队装载和运输舱装载列表里，给「读完会揭示任务地点」的奥德赛地图任务书按状态打标记：绿「已揭示」待接取、绿「进行中」、蓝「已完成」、灰「已失效」（失败／过期／作废／结果不明）。  还没揭示出任务的新书不打标记，鼠标悬停可看任务名与状态，同一任务的多本副本会去重显示。  只作用于会给任务的">
+<meta property="og:image" content="https://micvchan.github.io/mods/covers/rimworld/Map%20Quest%20Marker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Map Quest Marker · RimWorld Mods">
+<meta name="twitter:description" content="在交易窗口、商队装载和运输舱装载列表里，给「读完会揭示任务地点」的奥德赛地图任务书按状态打标记：绿「已揭示」待接取、绿「进行中」、蓝「已完成」、灰「已失效」（失败／过期／作废／结果不明）。  还没揭示出任务的新书不打标记，鼠标悬停可看任务名与状态，同一任务的多本副本会去重显示。  只作用于会给任务的">
+<meta name="twitter:image" content="https://micvchan.github.io/mods/covers/rimworld/Map%20Quest%20Marker.png">
+<style>
+  :root{
+    --bg:#0d151d; --card:#16212b; --card2:#1b2833; --line:#25384a;
+    --txt:#e6edf3; --dim:#8ba3b8; --faint:#6b8299;
+    --blue:#4da3ff; --green:#48d1a4; --orange:#ffa94d; --red:#ff6b6b; --purple:#b98cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);line-height:1.8;font-size:16px;
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 20px 60px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .bar a{color:var(--blue);text-decoration:none;font-size:14px}
+  .bar a:hover{text-decoration:underline}
+  .langs{display:flex;gap:4px;flex-wrap:wrap}
+  .lang{background:transparent;border:1px solid var(--line);color:var(--dim);cursor:pointer;
+    padding:4px 10px;border-radius:6px;font-size:13px;font-family:inherit}
+  .lang.on{background:#2f7fd4;border-color:var(--blue);color:#fff;font-weight:600}
+  .cover{display:block;width:100%;max-height:360px;object-fit:contain;background:#080c11;
+    border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+  .cover.ph{height:220px;display:flex;align-items:center;justify-content:center;font-size:56px;
+    font-weight:800;color:#22303d;text-transform:uppercase;
+    background:linear-gradient(135deg,#0d141c,#131c26 55%,#0d141c);border:1px solid var(--line);border-radius:12px}
+  h1{margin:0 0 6px;font-size:27px;line-height:1.35;letter-spacing:.2px}
+  .ids{font-family:Consolas,monospace;font-size:13px;color:var(--faint);overflow-wrap:anywhere;margin-bottom:12px}
+  .row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .pill{font-size:12.5px;padding:5px 11px;border-radius:99px;font-weight:600;white-space:nowrap}
+  .p-done{background:rgba(72,209,164,.16);color:var(--green)}
+  .p-doing{background:rgba(255,169,77,.16);color:var(--orange)}
+  .p-paused{background:rgba(140,160,180,.14);color:var(--dim)}
+  .p-pub{background:rgba(77,163,255,.16);color:var(--blue)}
+  .p-key{background:rgba(185,140,255,.14);color:var(--purple)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 22px}
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;
+    padding:9px 15px;border-radius:9px;border:1px solid var(--line);color:var(--dim);background:var(--card)}
+  .btn:hover{color:var(--txt);border-color:#33506b}
+  .btn.pri{background:#2f7fd4;border-color:#2f7fd4;color:#fff}
+  .btn.pri:hover{background:#3b8ee6}
+  .btn.git{color:var(--green);border-color:rgba(72,209,164,.3);background:rgba(72,209,164,.08)}
+  section{margin-bottom:22px}
+  h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
+  .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
+  .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
+  .kv{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin:14px 0 6px}
+  .kv b{color:var(--txt);font-weight:600}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:14px}
+  .nav a{color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:8px 13px}
+  .nav a:hover{color:var(--txt);border-color:#33506b}
+  .giscus{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;margin-top:12px}
+  .giscus .giscus-frame{width:100%;border:0;min-height:280px;display:block}
+  footer{color:var(--faint);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+  [data-lg]{display:none}
+  [data-lg].on{display:block}
+  @media(max-width:660px){ .wrap{padding:12px 14px 44px} h1{font-size:22px} .cover{max-height:220px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a href="https://micvchan.github.io/mods/">← 全部模组</a>
+    <div class="langs" id="langs"><button class="lang" data-l="zh">中文</button><button class="lang" data-l="en">EN</button><button class="lang" data-l="ru">RU</button><button class="lang" data-l="ja">日本語</button><button class="lang" data-l="ko">한국어</button></div>
+  </div>
+
+  <img class="cover" src="https://micvchan.github.io/mods/covers/rimworld/Map%20Quest%20Marker.png" alt="地图任务标记">
+
+  <h1>地图任务标记</h1>
+  <div class="ids">Map Quest Marker · micvchan.mapquestmarker</div>
+  <div class="row"><span class="pill p-done">完成</span><span class="pill p-pub">Steam 工坊</span><span class="pill p-key">1.6 / 1.7</span></div>
+  <div class="acts"><a class="btn pri" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850255073" target="_blank" rel="noopener noreferrer">Steam 工坊</a><a class="btn git" href="https://github.com/micvchan/rimworld-map-quest-marker" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20%E5%9C%B0%E5%9B%BE%E4%BB%BB%E5%8A%A1%E6%A0%87%E8%AE%B0&amp;mod=%E5%9C%B0%E5%9B%BE%E4%BB%BB%E5%8A%A1%E6%A0%87%E8%AE%B0&amp;ver=1.6" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
+
+  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">在交易窗口、商队装载和运输舱装载列表里，给「读完会揭示任务地点」的奥德赛地图任务书按状态打标记：绿「已揭示」待接取、绿「进行中」、蓝「已完成」、灰「已失效」（失败／过期／作废／结果不明）。
+
+还没揭示出任务的新书不打标记，鼠标悬停可看任务名与状态，同一任务的多本副本会去重显示。
+
+只作用于会给任务的地图书，小说、教材、蓝图不受影响；
+
+不改存档结构与玩法逻辑，停用即恢复原版显示。</div><div class="kv"><span>最新版本 <b>0.1.0</b></span><span>支持版本 <b>1.6 / 1.7</b></span><span>最近更新 <b>2026-12-04</b></span><span>分类 <b>任务与地图</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div><h2>更新改动了什么</h2><div class="chg"><b>[0.1.0] - 2026-12-04</b><li>· 在交易窗口与商队 / 运输舱装载列表里，给奥德赛地图任务书按任务状态打标。</li><li>· 悬停 tooltip 列出任务名与状态；同一任务的多本副本去重显示。</li></div></div><div data-lg="en"><h2>About</h2><div class="body">In trade windows and in caravan / transport-pod loading lists, every Odyssey map book that grants a quest gets a status marker: green &quot;Revealed&quot; (ready to accept), green &quot;Ongoing&quot;, blue &quot;Completed&quot;, gray &quot;Invalid&quot; (failed, expired, invalidated or unknown outcome).
+
+Books whose quest has not been revealed yet stay unmarked; hovering a marker shows the quest name and status, and duplicate copies of the same quest are de-duplicated.
+
+Only quest-granting map books are touched — novels, textbooks and blueprints are unaffected.
+
+Saves and gameplay logic are untouched; disable the mod to get vanilla behaviour back.</div><div class="kv"><span>Latest <b>0.1.0</b></span><span>Game versions <b>1.6 / 1.7</b></span><span>Updated <b>2026-12-04</b></span><span>Category <b>Quests &amp; maps</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div><h2>What&#x27;s changed</h2><div class="chg"><b>[0.1.0] - 2026-12-04</b><li>· Quest-status markers on Odyssey &quot;Map&quot; quest books in trade windows and caravan</li><li>· Hover tooltip listing the quest name and status; stacked copies of the same</li></div></div><div data-lg="ru"><h2>Описание</h2><div class="body">В окнах торговли и в списках загрузки караванов и транспортных капсул каждая книга-карта Одиссеи, дающая задание, получает метку статуса: зелёная «Раскрыто» (можно принять), зелёная «В процессе», синяя «Выполнено», серая «Недействительно» (провал, истёк срок, аннулировано или исход неизвестен). Книги с ещё не раскрытым заданием остаются без метки; при наведении видны название задания и статус, а копии одного задания не дублируются. Затрагиваются только книги-карты с заданиями — романы, учебники и чертежи не меняются. Структура сохранений и логика игры не тронуты, отключение мода возвращает ванильное поведение.</div><div class="kv"><span>Последняя <b>0.1.0</b></span><span>Версии игры <b>1.6 / 1.7</b></span><span>Обновлён <b>2026-12-04</b></span><span>Категория <b>Задания и карты</b></span></div><div class="kv"><span>Требует <b>Harmony</b></span></div><h2>Что изменилось</h2><div class="chg"><b>[0.1.0] - 2026-12-04</b><li>· Quest-status markers on Odyssey &quot;Map&quot; quest books in trade windows and caravan</li><li>· Hover tooltip listing the quest name and status; stacked copies of the same</li></div></div><div data-lg="ja"><h2>説明</h2><div class="body">交易画面やキャラバン・輸送ポッドの積載リストで、読むと任務地点が判明するオデッセイの地図書に状態マーカーを付けます。
+
+緑「判明済み」＝受注待ち、緑「進行中」、青「完了」、灰「無効」（失敗・期限切れ・失効・結果不明）。
+
+まだ任務が判明していない本には付けず、マーカーにカーソルを合わせると任務名と状態が出ます。
+
+同じ任務の複数冊は重複表示しません。
+
+任務を与える地図書だけが対象で、小説・教科書・設計図は影響を受けません。
+
+セーブ構造やゲームロジックは変えず、無効化すればバニラ表示に戻ります。</div><div class="kv"><span>最新版 <b>0.1.0</b></span><span>対応バージョン <b>1.6 / 1.7</b></span><span>更新日 <b>2026-12-04</b></span><span>分類 <b>任務と地図</b></span></div><div class="kv"><span>必須 <b>Harmony</b></span></div><h2>更新内容</h2><div class="chg"><b>[0.1.0] - 2026-12-04</b><li>· Quest-status markers on Odyssey &quot;Map&quot; quest books in trade windows and caravan</li><li>· Hover tooltip listing the quest name and status; stacked copies of the same</li></div></div><div data-lg="ko"><h2>설명</h2><div class="body">거래 창과 캐러밴·수송 포드 적재 목록에서, 읽으면 퀘스트 지점이 드러나는 오디세이 지도책에 상태 표시를 붙입니다. 초록 「공개됨」= 수락 대기, 초록 「진행 중」, 파랑 「완료」, 회색 「무효」(실패·만료·취소·결과 불명). 아직 퀘스트가 드러나지 않은 책에는 표시하지 않고, 마커에 마우스를 올리면 퀘스트 이름과 상태가 보입니다. 같은 퀘스트의 여러 권은 중복 표시하지 않습니다. 퀘스트를 주는 지도책에만 적용되며 소설·교재·설계도는 영향받지 않습니다. 세이브 구조와 게임 로직은 건드리지 않고, 비활성화하면 바닐라 표시로 돌아갑니다.</div><div class="kv"><span>최신 <b>0.1.0</b></span><span>지원 버전 <b>1.6 / 1.7</b></span><span>업데이트 <b>2026-12-04</b></span><span>분류 <b>퀘스트·지도</b></span></div><div class="kv"><span>필요 <b>Harmony</b></span></div><h2>변경 사항</h2><div class="chg"><b>[0.1.0] - 2026-12-04</b><li>· Quest-status markers on Odyssey &quot;Map&quot; quest books in trade windows and caravan</li><li>· Hover tooltip listing the quest name and status; stacked copies of the same</li></div></div></div>
+
+  <h2 id="talkh"></h2>
+  <div class="giscus">
+    <script src="https://giscus.app/client.js"
+      data-repo="micvchan/mods" data-repo-id="R_kgDOWIkVSg"
+      data-category="Announcements" data-category-id="DIC_kwDOWIkVSs4DMyfi"
+      data-mapping="pathname" data-strict="0" data-reactions-enabled="1"
+      data-emit-metadata="0" data-input-position="bottom" data-theme="dark_dimmed"
+      data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
+  </div>
+
+  <div class="nav"><span></span><a href="https://micvchan.github.io/mods/rimworld/MicvChan17Compat/">下一个 →</a></div>
+  <footer>RimWorld · 作者 micvchan · 本页由脚本从模组元数据生成</footer>
+</div>
+
+<script>
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}, "ru": {"talk": "Комментарии", "ok": "Скопировано"}, "ja": {"talk": "コメント", "ok": "コピー済み"}, "ko": {"talk": "댓글", "ok": "복사됨"}};
+const GL = {zh:"zh-CN", en:"en", ru:"en", ja:"ja", ko:"ko"};
+let lg = new URLSearchParams(location.search).get("lang")
+      || (localStorage.getItem("micv_lang"))
+      || (navigator.language || "en").slice(0,2).toLowerCase();
+if(!TT[lg]) lg = "en";
+let giscusLang = "zh-CN";
+
+function applyLang(){
+  document.querySelectorAll("[data-lg]").forEach(el => el.classList.toggle("on", el.dataset.lg === lg));
+  document.querySelectorAll(".lang").forEach(b => b.classList.toggle("on", b.dataset.l === lg));
+  document.documentElement.lang = {zh:"zh-CN",en:"en",ru:"ru",ja:"ja",ko:"ko"}[lg];
+  document.getElementById("talkh").textContent = TT[lg].talk;
+  try { localStorage.setItem("micv_lang", lg); } catch(e){}
+  const gl = GL[lg] || "en";
+  if(gl !== giscusLang){
+    giscusLang = gl;
+    const f = document.querySelector("#lgbody ~ * iframe, .giscus iframe");
+    if(f && f.contentWindow) f.contentWindow.postMessage({giscus:{setConfig:{lang:gl}}}, "https://giscus.app");
+  }
+}
+document.getElementById("langs").addEventListener("click", e => {
+  const b = e.target.closest(".lang"); if(!b) return;
+  lg = b.dataset.l;
+  const u = new URL(location.href); u.searchParams.set("lang", lg); history.replaceState(null, "", u);
+  applyLang();
+});
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-copy]"); if(!c) return;
+  const t = location.origin + location.pathname + "?lang=" + lg;
+  const done = () => { const o = c.textContent; c.textContent = TT[lg].ok; setTimeout(()=>c.textContent=o,1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+  else done();
+});
+applyLang();
+</script>
+</body>
+</html>
