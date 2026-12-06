@@ -16,6 +16,8 @@
 <meta name="twitter:title" content="1.7 更新后崩了四个地方，我写了四个补丁 · MicvChan">
 <meta name="twitter:description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗——四个坑四个补丁，都是纯外挂，不改别人 dll。">
 <meta name="twitter:image" content="https://micvchan.github.io/mods/og.png">
+<link rel="alternate" hreflang="zh-CN" href="https://micvchan.github.io/mods/posts/2026-12-06-17-compat-patches/">
+<link rel="alternate" hreflang="en" href="https://micvchan.github.io/mods/posts/2026-12-06-17-compat-patches/">
 <style>
   :root{--bg:#0d151d;--card:#16212b;--line:#25384a;--txt:#e6edf3;--dim:#8ba3b8;--faint:#6b8299;
     --blue:#4da3ff;--green:#48d1a4;--orange:#ffa94d;--purple:#b98cff}
@@ -23,12 +25,20 @@
   body{margin:0;background:var(--bg);color:var(--txt);line-height:1.85;font-size:16.5px;
     font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:760px;margin:0 auto;padding:16px 20px 60px}
-  .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;
+  .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;
     border-bottom:1px solid var(--line);margin-bottom:22px;font-size:14px}
   .bar a{color:var(--blue);text-decoration:none}
   .bar a:hover{text-decoration:underline}
+  .langs{display:flex;gap:4px;flex-wrap:wrap}
+  .lang{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--dim)}
+  .lang:hover{border-color:#3d5a75;color:var(--txt)}
+  .lang.on{background:#2f7fd4;border-color:#2f7fd4;color:#fff;font-weight:600}
   .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--faint);margin-bottom:10px;align-items:center}
   .col{background:rgba(77,163,255,.14);color:var(--blue);padding:3px 10px;border-radius:99px;font-weight:600}
+  .by{color:var(--dim)}
+  .by.a-helper{color:var(--green)}
+  .by.a-ai{color:var(--orange)}
   h1{margin:0 0 10px;font-size:28px;line-height:1.4}
   .summary{font-size:15.5px;color:var(--dim);border-left:2px solid var(--line);padding-left:12px;margin:0 0 22px}
   article h2{font-size:20px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -51,8 +61,12 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><a href="https://micvchan.github.io/mods/">看板首页</a><a href="https://micvchan.github.io/mods/posts/">全部文章</a></div>
-  <div class="meta"><span class="col">开发笔记</span><span>2026-12-06</span><span>中文</span></div>
+  <div class="bar">
+    <span><a href="https://micvchan.github.io/mods/" id="bl-home">←</a> · <a href="https://micvchan.github.io/mods/posts/" id="bl-all">←</a></span>
+    <span class="langs" id="langs"></span>
+  </div>
+  <section class="v" data-lg="zh" hidden>
+  <div class="meta"><span class="col">开发笔记</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
   <h1>1.7 更新后崩了四个地方，我写了四个补丁</h1>
   <p class="summary">生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗——四个坑四个补丁，都是纯外挂，不改别人 dll。</p>
   <article><p>RimWorld 1.7 上线之后，我自己的存档连着踩了四次错，每次的根因都不一样。这篇把四个补丁的来龙去脉写清楚，方便别人遇到同样的红字时对照。</p>
@@ -71,8 +85,30 @@
 <h2>一句总结</h2>
 <p>四个补丁共用一条原则：<b>只在系统边界挡，不改别人的 dll，不改存档结构</b>。停用任何一个，游戏立刻回到原版行为。</p>
 <p>后续这几个补丁会单独开页写细节，也会把日志里的判定逻辑贴出来。有想细看的，在下面留言。</p></article>
-
-  <p class="netnote">网络提示：评论走 GitHub。中国大陆不开加速器时页面能打开但偏慢，评论框能显示，点「使用 GitHub 登录」会跳到打不开的 github.com。要留言先开加速器。</p>
+  <p class="netnote"></p>
+</section>
+<section class="v" data-lg="en" hidden>
+  <div class="meta"><span class="col">Dev notes</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
+  <h1>Four crashes after 1.7 — four patches I wrote for them</h1>
+  <p class="summary">Map generation throwing, an entire patch set silently not loading, Giddy-Up spamming 44 errors, and a null-reference popup on map load. Four bugs, four patches, all external — no one else&#x27;s DLL touched.</p>
+  <article><p>After RimWorld 1.7 landed, my own saves hit four different errors, each with a different root cause. This post lays out all four so anyone seeing the same red text has something to compare against.</p>
+<h2>1. <code>SameOrSubclassOf</code> receiving a null Type</h2>
+<p>When 1.7 generates the starting scenario it walks every def and calls <code>GenTypes.SameOrSubclassOf</code>. If any def has an empty <code>class</code> field, that call throws a null reference, and what the player sees is &quot;error while generating map&quot;.</p>
+<p>The fix touches no one else&#x27;s files — it just puts a guard in Harmony: return <code>false</code> when handed a null <code>Type</code>. It also reattaches <code>OptionCategoryDef</code>s with an empty <code>modContentPack</code> back to Core, otherwise the whole options list disappears.</p>
+<h2>2. A static constructor in a patch class throwing — the entire patch set goes silent</h2>
+<p>This one is the nastiest. A third-party mod&#x27;s patch class threw <code>TypeInitializationException</code> in its static constructor. Harmony doesn&#x27;t abort loudly; the whole patch set simply doesn&#x27;t get applied. The game boots fine, and none of the added content is there.</p>
+<p>Three known offenders: No Burn Metal (dereferences an empty <code>modContentPack</code>), Vanilla Events Expanded (a LINQ predicate over an empty <code>targetTags</code>), and Yokai Village. The approach: fill empty <code>modContentPack</code> back to Core, give empty collections an empty value, and leave the other DLL untouched.</p>
+<h2>3. Giddy-Up printing 44 lines on every launch</h2>
+<p>Some mod leaves <code>PawnKindDef</code>s with an empty <code>race</code>, and <code>BiomeDef.CommonalityOfAnimal</code> reads <code>RaceProps</code> directly. The whole wildlife enumeration falls over, and the biome cache Giddy-Up uses for riding never gets built.</p>
+<p>The patch treats those defs as &quot;this animal doesn&#x27;t spawn here&quot; and skips them, while writing the <code>defName</code> into the log — so when the author fixes it, I can tell from the log which one it was.</p>
+<h2>4. A null-reference popup on map load</h2>
+<p><code>FlushPendingStart</code> runs <code>Root_Play_Start</code> twice, and both runs enqueue the same load callback into the long-event queue. The first one loads normally and clears its arguments; seven or eight seconds later the second one fires with nothing left, throws, gets caught by the error handler, and pops a dialog.</p>
+<p>The fix identifies the duplicate enqueue and drops it, without blocking the first one.</p>
+<h2>The one-line summary</h2>
+<p>All four patches share a single rule: <b>guard at the system boundary, don&#x27;t modify anyone&#x27;s DLL, don&#x27;t change save structure</b>. Disable any of them and the game is back to vanilla behaviour immediately.</p>
+<p>Each patch will get its own page with the details later, including the decision logic that reads the log. If you want a closer look at any of them, leave a comment below.</p></article>
+  <p class="netnote"></p>
+</section>
   <div class="giscus">
     <script src="https://giscus.app/client.js"
       data-repo="micvchan/mods" data-repo-id="R_kgDOWIkVSg"
@@ -81,7 +117,45 @@
       data-emit-metadata="0" data-input-position="bottom" data-theme="dark_dimmed"
       data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
   </div>
-  <footer>micvchan · 本页由脚本从 Markdown 生成</footer>
+  <footer>micvchan · <span id="ft-gen"></span></footer>
 </div>
+<script>
+const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 辅助 · 想法与判断来自 MicvChan", "edit": "AI 整理 · 基于 MicvChan 的改动记录", "ai": "仅 AI 撰写"}, "gen": "本页由脚本从 Markdown 生成"}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI-assisted · ideas and calls by MicvChan", "edit": "Compiled by AI from MicvChan's own logs", "ai": "Written by AI only"}, "gen": "Generated from Markdown by script"}, "ru": {"back": "← Все статьи", "home": "← Главная", "all": "Все статьи", "none": "Статей пока нет.", "title": "Статьи", "talk": "Комментарии", "updated": "Опубликовано", "more": "Читать", "sun": "Авторство:", "switcher": "Язык", "by": {"me": "Автор: micvchan", "helper": "При участии ИИ · идеи и решения MicvChan", "edit": "Собрано ИИ по записям MicvChan", "ai": "Написано только ИИ"}, "gen": "Страница собрана из Markdown скриптом"}, "ja": {"back": "← 記事一覧", "home": "← ホーム", "all": "記事一覧", "none": "記事はまだありません。", "title": "記事", "talk": "コメント", "updated": "公開", "more": "読む", "sun": "署名：", "switcher": "言語", "by": {"me": "文 / micvchan", "helper": "AI アシスト · 発想と判断は MicvChan", "edit": "AI が MicvChan の記録から整理", "ai": "AI のみで執筆"}, "gen": "本ページは Markdown からスクリプトで生成"}, "ko": {"back": "← 글 목록", "home": "← 홈", "all": "글 목록", "none": "아직 글이 없습니다.", "title": "글", "talk": "댓글", "updated": "게시", "more": "읽기", "sun": "署名:", "switcher": "언어", "by": {"me": "글 / micvchan", "helper": "AI 보조 · 아이디어와 판단은 MicvChan", "edit": "AI가 MicvChan의 기록을 정리", "ai": "AI 단독 작성"}, "gen": "이 페이지는 Markdown에서 스크립트로 생성"}};
+const HAS = ["zh", "en"];
+const NET = {"zh": "网络提示：评论走 GitHub。中国大陆不开加速器时页面能打开但偏慢，评论框能显示，点「使用 GitHub 登录」会跳到打不开的 github.com。要留言先开加速器。", "en": "Heads-up: comments run on GitHub. From mainland China without an accelerator the page loads slowly and signing in bounces to github.com, which may not open. Turn the accelerator on before commenting.", "ru": "Комментарии работают через GitHub. Из материкового Китая без ускорителя страница открывается медленно, а вход уходит на github.com, который может не открыться.", "ja": "コメントは GitHub 経由です。中国本土で加速器なしの場合、ページは重く、ログインは github.com に飛ぶため開けないことがあります。", "ko": "댓글은 GitHub 기반입니다. 중국 본토에서 가속기 없이 열면 느리고, 로그인은 github.com으로 넘어가 열리지 않을 수 있습니다."};
+const LOCALE = {"zh": "zh-CN", "en": "en", "ru": "ru", "ja": "ja", "ko": "ko"};
+const LANGNAME = {"zh": "中文", "en": "EN", "ru": "RU", "ja": "日本語", "ko": "한국어"};
+const ALL = ["zh","en","ru","ja","ko"];
+let lang = new URLSearchParams(location.search).get("lang")
+  || (function(){ try { return localStorage.getItem("micv_lang"); } catch(e){ return null; } })()
+  || (navigator.language || "en").slice(0,2).toLowerCase();
+if(ALL.indexOf(lang) < 0) lang = "en";
+function pick(){
+  if(HAS.indexOf(lang) >= 0) return lang;
+  if(HAS.indexOf("en") >= 0) return "en";
+  return HAS[0];
+}
+function apply(){
+  const p = pick(), u = UI[lang] || UI.en;
+  document.querySelectorAll(".v").forEach(v => { v.hidden = v.dataset.lg !== p; });
+  document.querySelectorAll(".v .by").forEach(b => { b.textContent = (u.by || {})[b.dataset.a] || ""; });
+  document.querySelectorAll(".v .netnote").forEach(n => { n.textContent = NET[lang] || NET.en; });
+  document.getElementById("bl-home").textContent = u.home;
+  document.getElementById("bl-all").textContent = u.back;
+  document.getElementById("ft-gen").textContent = u.gen;
+  document.getElementById("langs").innerHTML = ALL.map(l =>
+    `<button class="lang${l === lang ? " on" : ""}" data-l="${l}">${LANGNAME[l]}</button>`).join("");
+  const p2 = pick();
+  document.documentElement.lang = LOCALE[p2] || "zh-CN";
+}
+document.getElementById("langs").addEventListener("click", e => {
+  const b = e.target.closest(".lang"); if(!b) return;
+  lang = b.dataset.l;
+  try { localStorage.setItem("micv_lang", lang); } catch(e){}
+  const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+  apply();
+});
+apply();
+</script>
 </body>
 </html>
