@@ -62,8 +62,8 @@
   article .card::before{content:"";position:absolute;left:0;top:0;width:280px;height:280px;border-radius:50%;
     pointer-events:none;opacity:0;will-change:transform;
     background:radial-gradient(circle,rgba(122,190,255,.22),rgba(122,190,255,0) 68%);
-    transform:translate3d(calc(var(--mx,0px) - 140px),calc(var(--my,0px) - 140px),0);
-    transition:transform .18s ease-out,opacity .32s}
+    transform:translate3d(calc(var(--mx,140px) - 140px),calc(var(--my,140px) - 140px),0);
+    transition:transform .26s ease-out,opacity .32s}
   article .card.lit::before{opacity:1}
   article .card>*{position:relative;z-index:1}
   article .card .ct{font-size:12.5px;color:var(--faint);margin:0 0 8px}
@@ -454,47 +454,55 @@ apply();
 /* 流光：光斑跟着指针或手指的真实轨迹走 */
 (function(){
   var SEL = "article .card, a.post";
+  var card = null, finger = null, raf = 0, fadeT = 0;
   function cardAt(x, y){
     var el = document.elementFromPoint(x, y);
     return el && el.closest ? el.closest(SEL) : null;
   }
-  function track(c, x, y){
+  function paint(c, x, y){
     var r = c.getBoundingClientRect();
     c.style.setProperty("--mx", (x - r.left) + "px");
     c.style.setProperty("--my", (y - r.top) + "px");
   }
-  var last = null;
-  function lit(c){
-    if(!c) return;
-    if(last && last !== c) off(last);
-    last = c;
-    c.classList.add("lit");
-    clearTimeout(c._lt);
-    c._lt = setTimeout(function(){ c.classList.remove("lit"); if(last === c) last = null; }, 900);
+  function hold(c){
+    if(!c || c === card) return;
+    if(card) card.classList.remove("lit");
+    card = c; c.classList.add("lit");
   }
-  function off(c){ if(!c) return; clearTimeout(c._lt); c.classList.remove("lit"); if(last === c) last = null; }
+  function fadeOut(){
+    clearTimeout(fadeT);
+    fadeT = setTimeout(function(){ if(card){ card.classList.remove("lit"); card = null; } }, 600);
+  }
   document.addEventListener("pointermove", function(e){
     if(e.pointerType === "touch") return;
     var c = e.target.closest && e.target.closest(SEL);
     if(!c) return;
-    track(c, e.clientX, e.clientY); lit(c);
+    clearTimeout(fadeT); hold(c); paint(c, e.clientX, e.clientY);
   }, {passive: true});
   document.addEventListener("pointerout", function(e){
     if(e.pointerType === "touch") return;
     var c = e.target.closest && e.target.closest(SEL);
     if(!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
-    off(c);
+    fadeOut();
   }, {passive: true});
+  function loop(){
+    raf = 0;
+    if(!finger) return;
+    var c = cardAt(finger.x, finger.y);
+    if(c){ clearTimeout(fadeT); hold(c); paint(c, finger.x, finger.y); }
+    raf = requestAnimationFrame(loop);
+  }
+  function kick(){ if(!raf && finger) raf = requestAnimationFrame(loop); }
   document.addEventListener("touchstart", function(e){
     var t = e.touches[0]; if(!t) return;
-    var c = cardAt(t.clientX, t.clientY);
-    if(c){ track(c, t.clientX, t.clientY); lit(c); }
+    finger = {x: t.clientX, y: t.clientY}; kick();
   }, {passive: true});
   document.addEventListener("touchmove", function(e){
     var t = e.touches[0]; if(!t) return;
-    var c = cardAt(t.clientX, t.clientY);
-    if(c){ track(c, t.clientX, t.clientY); lit(c); }
+    finger = {x: t.clientX, y: t.clientY}; kick();
   }, {passive: true});
+  document.addEventListener("touchend", function(){ finger = null; fadeOut(); }, {passive: true});
+  document.addEventListener("touchcancel", function(){ finger = null; fadeOut(); }, {passive: true});
 })();
 </script>
 </body>
