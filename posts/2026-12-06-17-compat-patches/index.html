@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1.7 更新后崩了四个地方，我写了四个补丁 · MicvChan</title>
-<meta name="description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗——四个坑四个补丁，都是纯外挂，不改别人 dll。">
+<meta name="description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗，四个坑四个补丁，都是纯外挂，不改别人 dll。">
 <link rel="canonical" href="https://micvchan.github.io/mods/posts/2026-12-06-17-compat-patches/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MicvChan Mods">
 <meta property="og:url" content="https://micvchan.github.io/mods/posts/2026-12-06-17-compat-patches/">
 <meta property="og:title" content="1.7 更新后崩了四个地方，我写了四个补丁 · MicvChan">
-<meta property="og:description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗——四个坑四个补丁，都是纯外挂，不改别人 dll。">
+<meta property="og:description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗，四个坑四个补丁，都是纯外挂，不改别人 dll。">
 <meta property="og:image" content="https://micvchan.github.io/mods/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="1.7 更新后崩了四个地方，我写了四个补丁 · MicvChan">
-<meta name="twitter:description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗——四个坑四个补丁，都是纯外挂，不改别人 dll。">
+<meta name="twitter:description" content="生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗，四个坑四个补丁，都是纯外挂，不改别人 dll。">
 <meta name="twitter:image" content="https://micvchan.github.io/mods/og.png">
 <link rel="alternate" hreflang="zh-CN" href="https://micvchan.github.io/mods/posts/2026-12-06-17-compat-patches/">
 <link rel="alternate" hreflang="en" href="https://micvchan.github.io/mods/posts/2026-12-06-17-compat-patches/">
@@ -51,6 +51,10 @@
   article code{font-family:Consolas,monospace;font-size:14px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
   article pre{background:#0b1219;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;margin:0 0 16px}
   article pre code{background:none;padding:0;font-size:13.5px;line-height:1.6}
+  article .card{border:1px solid var(--line);border-radius:10px;background:#0f1922;padding:10px 14px;margin:0 0 18px}
+  article .card .ct{font-size:12.5px;color:var(--faint);margin:0 0 8px}
+  article .card pre{background:none;border:0;padding:0;margin:0}
+  article em.hl{font-style:normal;color:#ff7b72;font-weight:600}
   article img{max-width:100%;border-radius:10px;border:1px solid var(--line);margin:6px 0 16px}
   .giscus{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;margin-top:26px}
   .netnote{font-size:12.5px;color:var(--faint);line-height:1.75;margin:24px 0 10px;padding:8px 12px;
@@ -68,40 +72,40 @@
   <section class="v" data-lg="zh" hidden>
   <div class="meta"><span class="col">开发笔记</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
   <h1>1.7 更新后崩了四个地方，我写了四个补丁</h1>
-  <p class="summary">生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗——四个坑四个补丁，都是纯外挂，不改别人 dll。</p>
+  <p class="summary">生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗，四个坑四个补丁，都是纯外挂，不改别人 dll。</p>
   <article><p>RimWorld 1.7 上线之后，我自己的存档连着踩了四次错，每次的根因都不一样。这篇把四个补丁的来龙去脉写清楚，方便别人遇到同样的红字时对照。</p>
-<h2>一、<code>SameOrSubclassOf</code> 收到空 Type</h2>
+<h2><code>SameOrSubclassOf</code> 收到空 Type</h2>
 <p>1.7 生成起始方案的时候，会遍历所有 def 去调 <code>GenTypes.SameOrSubclassOf</code>。只要有一个 def 的 <code>class</code> 字段是空的，这个方法就直接空引用，玩家看到的是「生成地图时出错」。</p>
 <p>修法不碰别人任何文件，只在 Harmony 里挡一层：收到空 <code>Type</code> 时返回 <code>false</code>。另外把 <code>modContentPack</code> 为空的 <code>OptionCategoryDef</code> 挂回 Core，避免选项列表整个不显示。</p>
-<h2>二、补丁类静态构造抛异常，整套补丁静默失效</h2>
+<h2>补丁类静态构造抛异常，整套补丁静默失效</h2>
 <p>这个最阴。第三方模组的补丁类静态构造里抛了 <code>TypeInitializationException</code>，Harmony 不会报错中断，而是整套补丁都没挂上，游戏照常进，加的东西全没有。</p>
 <p>现在已知会踩的三个：No Burn Metal（<code>modContentPack</code> 为空直接解引用）、Vanilla Events Expanded（<code>targetTags</code> 为空的 LINQ 谓词）、妖怪村。做法是统一把 <code>modContentPack</code> 为空的 Def 补成 Core 包、给空集合补个空值，对面 dll 一行不动。</p>
-<h2>三、Giddy-Up 每次启动刷 44 条</h2>
+<h2>Giddy-Up 每次启动刷 44 条</h2>
 <p>有模组留下 <code>race</code> 为空的 <code>PawnKindDef</code>，而 <code>BiomeDef.CommonalityOfAnimal</code> 直接读 <code>RaceProps</code>，于是整条野生动物枚举挂掉，骑乘用的生物群系缓存也建不起来。</p>
 <p>补丁把这类定义当作「不产该动物」跳过，同时把 <code>defName</code> 写进日志——哪天作者修了，我能从日志里确认是哪一个。</p>
-<h2>四、载入地图时的空引用弹窗</h2>
+<h2>载入地图时的空引用弹窗</h2>
 <p><code>FlushPendingStart</code> 会把 <code>Root_Play_Start</code> 跑两次，两次都往长事件队列排同一个载入回调。第一次正常载入并清空参数，七八秒后第二次轮到时参数已经空了，于是空引用、被错误处理器接住、弹窗。</p>
 <p>修法是把重复排队的回调认出来并丢掉，不拦第一次。</p>
 <h2>一句总结</h2>
-<p>四个补丁共用一条原则：<b>只在系统边界挡，不改别人的 dll，不改存档结构</b>。停用任何一个，游戏立刻回到原版行为。</p>
+<p>四个补丁共用一条原则，<b>只在系统边界挡，不改别人的 dll，不改存档结构</b>。停用任何一个，游戏立刻回到原版行为。</p>
 <p>后续这几个补丁会单独开页写细节，也会把日志里的判定逻辑贴出来。有想细看的，在下面留言。</p></article>
   <p class="netnote"></p>
 </section>
 <section class="v" data-lg="en" hidden>
   <div class="meta"><span class="col">Dev notes</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
   <h1>Four crashes after 1.7 — four patches I wrote for them</h1>
-  <p class="summary">Map generation throwing, an entire patch set silently not loading, Giddy-Up spamming 44 errors, and a null-reference popup on map load. Four bugs, four patches, all external — no one else&#x27;s DLL touched.</p>
+  <p class="summary">Map generation throwing, an entire patch set silently not loading, Giddy-Up spamming 44 errors, and a null-reference popup on map load. Four bugs, four patches, all external, no one else&#x27;s DLL touched.</p>
   <article><p>After RimWorld 1.7 landed, my own saves hit four different errors, each with a different root cause. This post lays out all four so anyone seeing the same red text has something to compare against.</p>
-<h2>1. <code>SameOrSubclassOf</code> receiving a null Type</h2>
+<h2><code>SameOrSubclassOf</code> receiving a null Type</h2>
 <p>When 1.7 generates the starting scenario it walks every def and calls <code>GenTypes.SameOrSubclassOf</code>. If any def has an empty <code>class</code> field, that call throws a null reference, and what the player sees is &quot;error while generating map&quot;.</p>
 <p>The fix touches no one else&#x27;s files — it just puts a guard in Harmony: return <code>false</code> when handed a null <code>Type</code>. It also reattaches <code>OptionCategoryDef</code>s with an empty <code>modContentPack</code> back to Core, otherwise the whole options list disappears.</p>
-<h2>2. A static constructor in a patch class throwing — the entire patch set goes silent</h2>
+<h2>A static constructor in a patch class throwing, the entire patch set goes silent</h2>
 <p>This one is the nastiest. A third-party mod&#x27;s patch class threw <code>TypeInitializationException</code> in its static constructor. Harmony doesn&#x27;t abort loudly; the whole patch set simply doesn&#x27;t get applied. The game boots fine, and none of the added content is there.</p>
 <p>Three known offenders: No Burn Metal (dereferences an empty <code>modContentPack</code>), Vanilla Events Expanded (a LINQ predicate over an empty <code>targetTags</code>), and Yokai Village. The approach: fill empty <code>modContentPack</code> back to Core, give empty collections an empty value, and leave the other DLL untouched.</p>
-<h2>3. Giddy-Up printing 44 lines on every launch</h2>
+<h2>Giddy-Up printing 44 lines on every launch</h2>
 <p>Some mod leaves <code>PawnKindDef</code>s with an empty <code>race</code>, and <code>BiomeDef.CommonalityOfAnimal</code> reads <code>RaceProps</code> directly. The whole wildlife enumeration falls over, and the biome cache Giddy-Up uses for riding never gets built.</p>
 <p>The patch treats those defs as &quot;this animal doesn&#x27;t spawn here&quot; and skips them, while writing the <code>defName</code> into the log — so when the author fixes it, I can tell from the log which one it was.</p>
-<h2>4. A null-reference popup on map load</h2>
+<h2>A null-reference popup on map load</h2>
 <p><code>FlushPendingStart</code> runs <code>Root_Play_Start</code> twice, and both runs enqueue the same load callback into the long-event queue. The first one loads normally and clears its arguments; seven or eight seconds later the second one fires with nothing left, throws, gets caught by the error handler, and pops a dialog.</p>
 <p>The fix identifies the duplicate enqueue and drops it, without blocking the first one.</p>
 <h2>The one-line summary</h2>
@@ -120,7 +124,7 @@
   <footer>micvchan · <span id="ft-gen"></span></footer>
 </div>
 <script>
-const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 辅助 · 想法与判断来自 MicvChan", "edit": "AI 整理 · 基于 MicvChan 的改动记录", "ai": "仅 AI 撰写"}, "gen": "本页由脚本从 Markdown 生成"}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI-assisted · ideas and calls by MicvChan", "edit": "Compiled by AI from MicvChan's own logs", "ai": "Written by AI only"}, "gen": "Generated from Markdown by script"}, "ru": {"back": "← Все статьи", "home": "← Главная", "all": "Все статьи", "none": "Статей пока нет.", "title": "Статьи", "talk": "Комментарии", "updated": "Опубликовано", "more": "Читать", "sun": "Авторство:", "switcher": "Язык", "by": {"me": "Автор: micvchan", "helper": "При участии ИИ · идеи и решения MicvChan", "edit": "Собрано ИИ по записям MicvChan", "ai": "Написано только ИИ"}, "gen": "Страница собрана из Markdown скриптом"}, "ja": {"back": "← 記事一覧", "home": "← ホーム", "all": "記事一覧", "none": "記事はまだありません。", "title": "記事", "talk": "コメント", "updated": "公開", "more": "読む", "sun": "署名：", "switcher": "言語", "by": {"me": "文 / micvchan", "helper": "AI アシスト · 発想と判断は MicvChan", "edit": "AI が MicvChan の記録から整理", "ai": "AI のみで執筆"}, "gen": "本ページは Markdown からスクリプトで生成"}, "ko": {"back": "← 글 목록", "home": "← 홈", "all": "글 목록", "none": "아직 글이 없습니다.", "title": "글", "talk": "댓글", "updated": "게시", "more": "읽기", "sun": "署名:", "switcher": "언어", "by": {"me": "글 / micvchan", "helper": "AI 보조 · 아이디어와 판단은 MicvChan", "edit": "AI가 MicvChan의 기록을 정리", "ai": "AI 단독 작성"}, "gen": "이 페이지는 Markdown에서 스크립트로 생성"}};
+const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本页由脚本从 Markdown 生成"}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Generated from Markdown by script"}, "ru": {"back": "← Все статьи", "home": "← Главная", "all": "Все статьи", "none": "Статей пока нет.", "title": "Статьи", "talk": "Комментарии", "updated": "Опубликовано", "more": "Читать", "sun": "Авторство:", "switcher": "Язык", "by": {"me": "Автор: micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Страница собрана из Markdown скриптом"}, "ja": {"back": "← 記事一覧", "home": "← ホーム", "all": "記事一覧", "none": "記事はまだありません。", "title": "記事", "talk": "コメント", "updated": "公開", "more": "読む", "sun": "署名：", "switcher": "言語", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本ページは Markdown からスクリプトで生成"}, "ko": {"back": "← 글 목록", "home": "← 홈", "all": "글 목록", "none": "아직 글이 없습니다.", "title": "글", "talk": "댓글", "updated": "게시", "more": "읽기", "sun": "署名:", "switcher": "언어", "by": {"me": "글 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "이 페이지는 Markdown에서 스크립트로 생성"}};
 const HAS = ["zh", "en"];
 const NET = {"zh": "网络提示：评论走 GitHub。中国大陆不开加速器时页面能打开但偏慢，评论框能显示，点「使用 GitHub 登录」会跳到打不开的 github.com。要留言先开加速器。", "en": "Heads-up: comments run on GitHub. From mainland China without an accelerator the page loads slowly and signing in bounces to github.com, which may not open. Turn the accelerator on before commenting.", "ru": "Комментарии работают через GitHub. Из материкового Китая без ускорителя страница открывается медленно, а вход уходит на github.com, который может не открыться.", "ja": "コメントは GitHub 経由です。中国本土で加速器なしの場合、ページは重く、ログインは github.com に飛ぶため開けないことがあります。", "ko": "댓글은 GitHub 기반입니다. 중국 본토에서 가속기 없이 열면 느리고, 로그인은 github.com으로 넘어가 열리지 않을 수 있습니다."};
 const LOCALE = {"zh": "zh-CN", "en": "en", "ru": "ru", "ja": "ja", "ko": "ko"};

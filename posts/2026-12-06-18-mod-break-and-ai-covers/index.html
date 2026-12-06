@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版 · MicvChan</title>
+<meta name="description" content="我把 1.6 的模组自己改到 1.7 私下用，边改边打补丁。同一周，Steam 和贴吧都在清盗模重传的毒模组，封面还换成了 AI 图。">
+<link rel="canonical" href="https://micvchan.github.io/mods/posts/2026-12-06-18-mod-break-and-ai-covers/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MicvChan Mods">
+<meta property="og:url" content="https://micvchan.github.io/mods/posts/2026-12-06-18-mod-break-and-ai-covers/">
+<meta property="og:title" content="1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版 · MicvChan">
+<meta property="og:description" content="我把 1.6 的模组自己改到 1.7 私下用，边改边打补丁。同一周，Steam 和贴吧都在清盗模重传的毒模组，封面还换成了 AI 图。">
+<meta property="og:image" content="https://micvchan.github.io/mods/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版 · MicvChan">
+<meta name="twitter:description" content="我把 1.6 的模组自己改到 1.7 私下用，边改边打补丁。同一周，Steam 和贴吧都在清盗模重传的毒模组，封面还换成了 AI 图。">
+<meta name="twitter:image" content="https://micvchan.github.io/mods/og.png">
+<link rel="alternate" hreflang="zh-CN" href="https://micvchan.github.io/mods/posts/2026-12-06-18-mod-break-and-ai-covers/">
+<link rel="alternate" hreflang="en" href="https://micvchan.github.io/mods/posts/2026-12-06-18-mod-break-and-ai-covers/">
+<style>
+  :root{--bg:#0d151d;--card:#16212b;--line:#25384a;--txt:#e6edf3;--dim:#8ba3b8;--faint:#6b8299;
+    --blue:#4da3ff;--green:#48d1a4;--orange:#ffa94d;--purple:#b98cff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);line-height:1.85;font-size:16.5px;
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 20px 60px}
+  .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;
+    border-bottom:1px solid var(--line);margin-bottom:22px;font-size:14px}
+  .bar a{color:var(--blue);text-decoration:none}
+  .bar a:hover{text-decoration:underline}
+  .langs{display:flex;gap:4px;flex-wrap:wrap}
+  .lang{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--dim)}
+  .lang:hover{border-color:#3d5a75;color:var(--txt)}
+  .lang.on{background:#2f7fd4;border-color:#2f7fd4;color:#fff;font-weight:600}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--faint);margin-bottom:10px;align-items:center}
+  .col{background:rgba(77,163,255,.14);color:var(--blue);padding:3px 10px;border-radius:99px;font-weight:600}
+  .by{color:var(--dim)}
+  .by.a-helper{color:var(--green)}
+  .by.a-ai{color:var(--orange)}
+  h1{margin:0 0 10px;font-size:28px;line-height:1.4}
+  .summary{font-size:15.5px;color:var(--dim);border-left:2px solid var(--line);padding-left:12px;margin:0 0 22px}
+  article h2{font-size:20px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  article h3{font-size:17px;margin:22px 0 8px}
+  article p{margin:0 0 14px;color:#c9d8e5}
+  article li{margin:0 0 8px;color:#c9d8e5}
+  article ul,article ol{padding-left:22px;margin:0 0 14px}
+  article blockquote{margin:0 0 14px;padding:8px 14px;border-left:2px solid var(--blue);background:rgba(77,163,255,.06);
+    color:var(--dim);border-radius:0 6px 6px 0}
+  article code{font-family:Consolas,monospace;font-size:14px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
+  article pre{background:#0b1219;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;margin:0 0 16px}
+  article pre code{background:none;padding:0;font-size:13.5px;line-height:1.6}
+  article .card{border:1px solid var(--line);border-radius:10px;background:#0f1922;padding:10px 14px;margin:0 0 18px}
+  article .card .ct{font-size:12.5px;color:var(--faint);margin:0 0 8px}
+  article .card pre{background:none;border:0;padding:0;margin:0}
+  article em.hl{font-style:normal;color:#ff7b72;font-weight:600}
+  article img{max-width:100%;border-radius:10px;border:1px solid var(--line);margin:6px 0 16px}
+  .giscus{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;margin-top:26px}
+  .netnote{font-size:12.5px;color:var(--faint);line-height:1.75;margin:24px 0 10px;padding:8px 12px;
+    background:rgba(255,255,255,.022);border-left:2px solid #33465a;border-radius:0 6px 6px 0}
+  footer{color:var(--faint);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+  @media(max-width:660px){ .wrap{padding:12px 14px 44px} h1{font-size:22px} body{font-size:16px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span><a href="https://micvchan.github.io/mods/" id="bl-home">←</a> · <a href="https://micvchan.github.io/mods/posts/" id="bl-all">←</a></span>
+    <span class="langs" id="langs"></span>
+  </div>
+  <section class="v" data-lg="zh" hidden>
+  <div class="meta"><span class="col">游戏新闻</span><span>2026-12-06</span><span class="by a-helper" data-a="helper"></span></div>
+  <h1>1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版</h1>
+  <p class="summary">我把 1.6 的模组自己改到 1.7 私下用，边改边打补丁。同一周，Steam 和贴吧都在清盗模重传的毒模组，封面还换成了 AI 图。</p>
+  <article><h2>我先自己动的手</h2>
+<p>1.7 还在测试版的时候我就开始改了。我没看什么公告，就是想先享受一下新引擎的流畅。把 1.6 的模组改成 1.7 版本，自己私下用。</p>
+<p>我知道肯定会出问题，新引擎怎么可能一点事没有。真改起来也确实是，有些模组要重新写，有些改一点点就行。要不是有 AI 帮忙，我一个人搞不定这么多，而且我加的模组只会越来越多，不会变少。</p>
+<h2>为什么只打补丁，不改人家本体</h2>
+<p>我不希望去冒犯别人，直接改人家模组的本体。补丁比较安全，他们更新了也不会影响我改过的份。有几种模组是从零开始重做的，那种我肯定不会公开，真要公开得先问过人家意见。我也很希望他们会继续更新到新版本，虽然工程量是真的大。</p>
+<div class="card card-red"><div class="ct">红字原文，取自 Player.log</div><pre>2026-12-06 19:53:40.772 ERROR [Verse] <em class="hl">Patch Failed For Find Pawn_GetGizmos_Patch</em>
+2026-12-06 19:53:41.446 ERROR [Verse] [Analyzer] Mod 种田大师Master of Farming has packaged the base-game Rimworld assemblies</pre></div>
+<p>第一行是最难受的那种。补丁没挂上，对应的功能就是缺的，玩家看到的不是崩溃，是「这功能怎么没了」。</p>
+<h2>公告说绝大多数不用改，可我这边还是断了</h2>
+<p>官方的原话是绝大多数 mod 在 1.7 上不用作者做任何改动，有些显示黄色只是版本号变了。这话是对整体说的，不是给每一条依赖链打包票。</p>
+<p>Steam 上现在最热的一条争论就是《40 of my 98 mods broke after 1.7 update...》。一边说这是 mod 作者自己改了依赖，跟 1.7 没关系，一边说「绝大多数」是画饼。</p>
+<p>再说个具体的。<code>Prepatcher</code> 的留言区有人说，1.7 已经自带 prepatcher 的功能了，这个旧 mod 还夹带一份老版 Harmony，抢在真正的 Harmony 3.0 前面加载，用 Harmony 的 mod 就一起崩了。</p>
+<div class="card card-code"><div class="ct">Steam 讨论区的原话</div><pre>Prepatcher ships an old version of harmony
+loads before the real one (3.0)
+<em class="hl">breaks ALL mods that use harmony</em></pre></div>
+<p>我自己的修法是不动人家逻辑，只给空值兜底。</p>
+<div class="card card-code"><div class="ct">取自 MicvChanDebugFixStaticCtor 的 DefRepair</div><pre>foreach (Def d in defs)
+{
+    if (d == null) continue;
+    scanned++;
+    <em class="hl">if (d.modContentPack == null)</em>
+    {
+        d.modContentPack = core;
+        filled++;
+    }
+}</pre></div>
+<p><code>modContentPack</code> 这个字段本来就是 public，原版自己都在判空，可有的模组直接解引用，静态构造那一瞬间就炸，整套补丁跟着没挂上。</p>
+<h2>毒模组和 AI 封面</h2>
+<p>Steam 讨论区有一条置顶《PSA regarding malicious mods》。里面说有人反复注册新号，盗别人的 mod，改完之后绕过作者的保护去下木马，已经删掉 <code>CameraSettingsMod</code> 和 <code>Mad Skills Rewritten</code>。有受害者说自己被远控，Steam 账号还被拿去继续发假 mod。</p>
+<p>贴吧那边是另一面。<code>rimworld吧</code> 的置顶就是《工坊含毒MOD避雷收集站》，让吧友把封面、工坊 id、mod 名、作者一起交上来。这几天热的一条是《悲报，毒MOD的封面已经不止 AI 图片了，现在是 AI GIF 时代了》，被指的是一套照抄别人作品的自动解剖模组，封面换成了 AI 生成的动图。</p>
+<p>这些只是嫌疑特征，不是证据。Steam 那条公告自己也写了不代表百分之百，别拿这个去骚扰正常的新作者。</p>
+<h2>安不安全，看结构就够了</h2>
+<p>我才刚开始上传模组，目前还没被谁注意到。搬的人盯的是热门模组，暂时轮不到我。工坊里同名的 mod 我觉得正常，有些功能本来就不需要独特名字，很多人会做，差在功能细节上。我那个地图任务标记，就是看到贴吧有人想要顺手做的，也免得自己以后要用还得再找。</p>
+<p>安不安全看结构就行。我把源码直接打包在模组里，谁都能翻，看我有没有乱塞东西。做坏事的人也不会承认自己做坏事。比起跟人说「我的模组很安全的哟亲」，不如把事实摊给他们看。</p>
+<h2>封面我自己截</h2>
+<p>我不会画画，也不会用 Photoshop 这类软件。我直接截游戏画面，把对应功能展示出来，比画一张省事。AI 做的图我也不满意，倒不如手绘火柴人方便。</p>
+<p>正经作者的封面要不就是自己截的，要不就是用修图软件画或是做出来，可对照的。他们那些病毒佬的封面是生成出来的，跟内容没关系。有些玩家刚进来这个圈，分不清热门模组的封面图和作者，就只能靠别的特征判断，为了省事，大家就默认不用 AI 图了。</p>
+<h2>自己能做的自查</h2>
+<p>下载之前先看来源，是原来那个作者发的，还是写着重传版、重写版。再看账号，病毒佬通常用的账号是刚注册、等级 0、资料设成私密，成功让用户中毒之后，才会用真实用户的账号做更靠谱的传毒载体。然后看包里，有没有带源码，有没有多出来的 exe 或脚本。带源码不等于安全，可不带源码又要你装东西的，风险更高。封面是 AI 图不能当证据，只能当一个多看一眼的理由。</p>
+<p>实在拿不准就看作者有没有把源码摊开。源码在，结构清清楚楚，你至少能自己判断。</p></article>
+  <p class="netnote"></p>
+</section>
+<section class="v" data-lg="en" hidden>
+  <div class="meta"><span class="col">News</span><span>2026-12-06</span><span class="by a-helper" data-a="helper"></span></div>
+  <h1>After 1.7, why mods break, and those reuploads wearing AI covers</h1>
+  <p class="summary">I ported my 1.6 mods to 1.7 for my own use and patched as I went. The same week, Steam and Tieba were both cleaning out stolen mods carrying malware, now with AI covers on top.</p>
+  <article><h2>I started on my own first</h2>
+<p>I began while 1.7 was still on the beta branch. Not because of any announcement, I just wanted the new engine&#x27;s smoothness early. So I took my 1.6 mods, moved them to 1.7, and kept it to myself.</p>
+<p>I knew it would break somewhere. A new engine does not come with no problems. And it did, some mods had to be rewritten, some only needed small changes. Without AI help I could never keep up with that many, and my mod list only grows.</p>
+<h2>Patches only, other people&#x27;s mods stay untouched</h2>
+<p>I do not want to step on anyone, editing another author&#x27;s mod body directly. A patch is safer, their update does not touch what I changed on my side. A few mods had to be rebuilt from scratch, those I will not publish. If I ever do, I ask the author first. I also really hope they keep updating to the new version, even though the work is huge.</p>
+<div class="card card-red"><div class="ct">Red error text, from Player.log</div><pre>2026-12-06 19:53:40.772 ERROR [Verse] <em class="hl">Patch Failed For Find Pawn_GetGizmos_Patch</em>
+2026-12-06 19:53:41.446 ERROR [Verse] [Analyzer] Mod 种田大师Master of Farming has packaged the base-game Rimworld assemblies</pre></div>
+<p>The first line is the nasty kind. The patch never applied, so the feature is simply missing. Players do not see a crash, they see a feature that disappeared.</p>
+<h2>The announcement says almost nothing needs changing, mine still broke</h2>
+<p>The official wording is that the vast majority of mods work on 1.7 without the author doing anything, some may show yellow only because the version number changed. That describes the release as a whole, it is not a guarantee for every dependency chain.</p>
+<p>The hottest argument on Steam right now is &quot;40 of my 98 mods broke after 1.7 update...&quot;. One side says the mod authors changed their own dependencies, nothing to do with 1.7. The other side says &quot;vast majority&quot; was oversold.</p>
+<p>A concrete one. In the comments under <code>Prepatcher</code>, someone points out that 1.7 already ships prepatcher functionality, while this old mod still bundles an old copy of Harmony, loads before the real Harmony 3.0, and takes down every mod that uses Harmony.</p>
+<div class="card card-code"><div class="ct">Steam comment, verbatim</div><pre>Prepatcher ships an old version of harmony
+loads before the real one (3.0)
+<em class="hl">breaks ALL mods that use harmony</em></pre></div>
+<p>My own fix does not touch their logic, it only fills in the nulls.</p>
+<div class="card card-code"><div class="ct">From DefRepair in MicvChanDebugFixStaticCtor</div><pre>foreach (Def d in defs)
+{
+    if (d == null) continue;
+    scanned++;
+    <em class="hl">if (d.modContentPack == null)</em>
+    {
+        d.modContentPack = core;
+        filled++;
+    }
+}</pre></div>
+<p><code>modContentPack</code> is a public field and vanilla checks it for null itself. Some mods dereference it anyway, and it explodes during static construction, so the whole patch set silently fails to load.</p>
+<h2>Malware mods and AI covers</h2>
+<p>There is a pinned thread on Steam called &quot;PSA regarding malicious mods&quot;. It says people keep registering fresh accounts, steal other people&#x27;s mods, edit them and strip the author&#x27;s protection to push malware. <code>CameraSettingsMod</code> and <code>Mad Skills Rewritten</code> were removed. One victim says they were remote controlled, and their Steam account was then used to push more fake mods.</p>
+<p>Tieba is the other half. The pinned thread in <code>rimworld吧</code> is a collection post for malicious workshop mods, people hand in cover images, workshop ids, mod names and authors. The recent hot one says the covers are not just AI images anymore, they are AI GIFs now. It points at a dissection mod copied from someone else&#x27;s work, with a generated animated cover.</p>
+<p>These are suspicion signals, not evidence. Steam&#x27;s own post says they are not a hundred percent, so do not go after normal new authors with it.</p>
+<h2>Safety is in the structure</h2>
+<p>I only started uploading recently, nobody has noticed me yet. The people who reupload go for popular mods, my turn has not come. Duplicate mod names on the workshop seem normal to me, some features do not need a unique name, plenty of people build similar things, the difference is in the details. My map quest marker exists because someone on Tieba wanted one, and so I do not have to hunt for it later.</p>
+<p>Structure is enough to judge. I ship the source inside the mod, anyone can open it and see whether I stuffed anything in. People doing bad things will not admit it anyway. Instead of telling people &quot;my mod is totally safe trust me&quot;, I show them the facts.</p>
+<h2>I take my own covers</h2>
+<p>I cannot draw, and I do not use Photoshop or anything like it. I screenshot the game and show the feature. That is less work than drawing one. I am not happy with AI images either, stick figures are easier.</p>
+<p>Serious authors either screenshot their own game or draw and edit a cover themselves, something you can match to the content. The malware crowd has covers that are generated and unrelated to what is inside. New players cannot tell popular mod covers from authors, so they judge by other signals. To keep it simple, the community just defaults to no AI covers.</p>
+<h2>What you can check yourself</h2>
+<p>Before downloading, look at the source. Is it the original author, or does it say reupload or rewrite. Then look at the account. The usual malware account is freshly registered, level 0, profile set to private, and only after they get someone infected do they switch to a real user&#x27;s account as a more convincing carrier. Then look inside the package, whether source is included, whether there is an extra exe or script. Shipping source is not the same as safe, but no source plus a request to install something is worse.</p>
+<p>If you still cannot tell, check whether the author lays the source open. When the source is there and the structure is readable, at least you can judge for yourself.</p></article>
+  <p class="netnote"></p>
+</section>
+  <div class="giscus">
+    <script src="https://giscus.app/client.js"
+      data-repo="micvchan/mods" data-repo-id="R_kgDOWIkVSg"
+      data-category="Announcements" data-category-id="DIC_kwDOWIkVSs4DMyfi"
+      data-mapping="pathname" data-strict="0" data-reactions-enabled="1"
+      data-emit-metadata="0" data-input-position="bottom" data-theme="dark_dimmed"
+      data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
+  </div>
+  <footer>micvchan · <span id="ft-gen"></span></footer>
+</div>
+<script>
+const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本页由脚本从 Markdown 生成"}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Generated from Markdown by script"}, "ru": {"back": "← Все статьи", "home": "← Главная", "all": "Все статьи", "none": "Статей пока нет.", "title": "Статьи", "talk": "Комментарии", "updated": "Опубликовано", "more": "Читать", "sun": "Авторство:", "switcher": "Язык", "by": {"me": "Автор: micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Страница собрана из Markdown скриптом"}, "ja": {"back": "← 記事一覧", "home": "← ホーム", "all": "記事一覧", "none": "記事はまだありません。", "title": "記事", "talk": "コメント", "updated": "公開", "more": "読む", "sun": "署名：", "switcher": "言語", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本ページは Markdown からスクリプトで生成"}, "ko": {"back": "← 글 목록", "home": "← 홈", "all": "글 목록", "none": "아직 글이 없습니다.", "title": "글", "talk": "댓글", "updated": "게시", "more": "읽기", "sun": "署名:", "switcher": "언어", "by": {"me": "글 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "이 페이지는 Markdown에서 스크립트로 생성"}};
+const HAS = ["zh", "en"];
+const NET = {"zh": "网络提示：评论走 GitHub。中国大陆不开加速器时页面能打开但偏慢，评论框能显示，点「使用 GitHub 登录」会跳到打不开的 github.com。要留言先开加速器。", "en": "Heads-up: comments run on GitHub. From mainland China without an accelerator the page loads slowly and signing in bounces to github.com, which may not open. Turn the accelerator on before commenting.", "ru": "Комментарии работают через GitHub. Из материкового Китая без ускорителя страница открывается медленно, а вход уходит на github.com, который может не открыться.", "ja": "コメントは GitHub 経由です。中国本土で加速器なしの場合、ページは重く、ログインは github.com に飛ぶため開けないことがあります。", "ko": "댓글은 GitHub 기반입니다. 중국 본토에서 가속기 없이 열면 느리고, 로그인은 github.com으로 넘어가 열리지 않을 수 있습니다."};
+const LOCALE = {"zh": "zh-CN", "en": "en", "ru": "ru", "ja": "ja", "ko": "ko"};
+const LANGNAME = {"zh": "中文", "en": "EN", "ru": "RU", "ja": "日本語", "ko": "한국어"};
+const ALL = ["zh","en","ru","ja","ko"];
+let lang = new URLSearchParams(location.search).get("lang")
+  || (function(){ try { return localStorage.getItem("micv_lang"); } catch(e){ return null; } })()
+  || (navigator.language || "en").slice(0,2).toLowerCase();
+if(ALL.indexOf(lang) < 0) lang = "en";
+function pick(){
+  if(HAS.indexOf(lang) >= 0) return lang;
+  if(HAS.indexOf("en") >= 0) return "en";
+  return HAS[0];
+}
+function apply(){
+  const p = pick(), u = UI[lang] || UI.en;
+  document.querySelectorAll(".v").forEach(v => { v.hidden = v.dataset.lg !== p; });
+  document.querySelectorAll(".v .by").forEach(b => { b.textContent = (u.by || {})[b.dataset.a] || ""; });
+  document.querySelectorAll(".v .netnote").forEach(n => { n.textContent = NET[lang] || NET.en; });
+  document.getElementById("bl-home").textContent = u.home;
+  document.getElementById("bl-all").textContent = u.back;
+  document.getElementById("ft-gen").textContent = u.gen;
+  document.getElementById("langs").innerHTML = ALL.map(l =>
+    `<button class="lang${l === lang ? " on" : ""}" data-l="${l}">${LANGNAME[l]}</button>`).join("");
+  const p2 = pick();
+  document.documentElement.lang = LOCALE[p2] || "zh-CN";
+}
+document.getElementById("langs").addEventListener("click", e => {
+  const b = e.target.closest(".lang"); if(!b) return;
+  lang = b.dataset.l;
+  try { localStorage.setItem("micv_lang", lang); } catch(e){}
+  const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+  apply();
+});
+apply();
+</script>
+</body>
+</html>
