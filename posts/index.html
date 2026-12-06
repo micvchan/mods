@@ -37,115 +37,49 @@
   a.post:hover{border-color:rgba(77,163,255,.45);background:rgba(255,255,255,.075);transform:translateY(-5px);
     box-shadow:0 32px 60px -26px rgba(0,0,0,.95)}
   a.post:active{transform:translateY(-1px) scale(.97)}
-  /* 流光：跟随指针的光斑 + 斜向扫过的高光带 */
-  a.post::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-    background:radial-gradient(140px circle at var(--mx,50%) var(--my,50%),rgba(122,190,255,.22),rgba(122,190,255,0) 68%);
-    transition:opacity .28s}
-  a.post.lit::before{opacity:1}
-  a.post::after{content:"";position:absolute;top:-35%;bottom:-35%;left:0;width:36%;pointer-events:none;
-    background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 40%,
-      rgba(255,255,255,.14) 47%,rgba(170,220,255,.42) 50%,rgba(255,255,255,.14) 53%,
-      rgba(255,255,255,0) 60%,rgba(255,255,255,0) 100%);
-    filter:blur(3px);opacity:0;transform:translateX(-190%) skewX(-14deg);
-    transition:opacity .22s ease,transform .92s cubic-bezier(.2,1,.28,1)}
-  a.post.lit::after{animation:sheen .95s cubic-bezier(.2,1,.28,1) 1 both}
-  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
-  .wrap{position:relative;z-index:1}
-  .aurora i{position:absolute;display:block;border-radius:50%;filter:blur(64px);opacity:.84;
-    animation:drift 38s ease-in-out infinite alternate;will-change:transform}
-  .aurora i:nth-child(1){width:54vmax;height:54vmax;left:-16vmax;top:-20vmax;
-    background:radial-gradient(circle,rgba(77,163,255,.34),rgba(77,163,255,0) 68%)}
-  .aurora i:nth-child(2){width:48vmax;height:48vmax;right:-18vmax;top:8vmax;
-    background:radial-gradient(circle,rgba(185,140,255,.26),rgba(185,140,255,0) 68%);
-    animation-duration:46s;animation-delay:-13s}
-  .aurora i:nth-child(3){width:42vmax;height:42vmax;left:20vmax;bottom:-22vmax;
-    background:radial-gradient(circle,rgba(72,209,164,.20),rgba(72,209,164,0) 68%);
-    animation-duration:54s;animation-delay:-26s}
-  @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}
-    50%{transform:translate3d(4vmax,3vmax,0) scale(1.12)}
-    100%{transform:translate3d(-3vmax,5vmax,0) scale(.94)}}
-  #list a.post{animation:rise .4s cubic-bezier(.2,.8,.2,1) backwards}
-  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion: reduce){
-    .aurora i{animation:none} #list a.post{animation:none}
-    a.post,a.post::before,a.post::after{transition:none} a.post::after{display:none}
+  /* 流光：光斑跟着指针或手指的真实轨迹走 */
+(function(){
+  var SEL = "a.post";
+  function cardAt(x, y){
+    var el = document.elementFromPoint(x, y);
+    return el && el.closest ? el.closest(SEL) : null;
   }
-  .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--faint);margin-bottom:6px;align-items:center}
-  .col{background:rgba(77,163,255,.14);color:var(--blue);padding:2px 9px;border-radius:99px;font-weight:600}
-  .by{color:var(--dim)}
-  .by.a-helper{color:var(--dim)}
-  .by.a-ai{color:var(--dim)}
-  .t{font-size:17px;font-weight:600;margin:0 0 4px;line-height:1.45}
-  .s{font-size:14px;color:var(--dim);margin:0}
-  @keyframes sheen{from{opacity:1;transform:translateX(-190%) skewX(-14deg)}
-to{opacity:1;transform:translateX(330%) skewX(-14deg)}}
-</style>
-</head>
-<body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="wrap">
-  <div class="bar">
-    <a href="https://micvchan.github.io/mods/" id="b-home">← MicvChan Mods</a>
-    <span class="langs" id="langs"></span>
-  </div>
-  <h1 id="phtitle"></h1>
-  <p class="tiptext" id="phtip"></p>
-  <div id="list"></div>
-</div>
-<script>
-const POSTS = [{"slug": "2026-12-06-17-compat-patches", "date": "2026-12-06", "col": "dev", "author": "edit", "cover": "", "title": {"en": "Four crashes after 1.7, four patches I wrote for them", "ja": "1.7 アップデートで4か所壊れたので、4つのパッチを書いた", "ko": "1.7 업데이트 뒤 네 군데가 깨져서, 패치 네 개를 썼다", "ru": "После 1.7 сломалось четыре места, я написал четыре патча", "zh": "1.7 更新后崩了四个地方，我写了四个补丁"}, "summary": {"en": "Map generation throwing, an entire patch set silently not loading, Giddy-Up spamming 44 errors, and a null-reference popup on map load. Four bugs, four patches, all external, no one else's DLL touched.", "ja": "マップ生成のエラー、パッチ一式が黙って読み込まれない、Giddy-Up が毎回44行のエラー、マップ読み込み時のポップアップ。4つの穴に4つのパッチ、どれも外付けで、他所の dll は触っていない。", "ko": "맵 생성 오류, 패치 묶음이 조용히 안 붙는 문제, Giddy-Up이 매번 44줄 오류, 맵 로딩 시 널 참조 팝업. 네 구멍에 패치 네 개, 전부 외부에서만 처리하고 남의 dll은 건드리지 않았다.", "ru": "Ошибка при генерации карты, целый набор патчей молча не загрузился, Giddy-Up сыплет 44 ошибками, всплывающее окно при загрузке карты. Четыре ямы, четыре патча, всё снаружи, чужие dll не тронуты.", "zh": "生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗，四个坑四个补丁，都是纯外挂，不改别人 dll。"}, "langs": ["zh", "en", "ru", "ja", "ko"]}, {"slug": "2026-12-06-18-mod-break-and-ai-covers", "date": "2026-12-06", "col": "news", "author": "helper", "cover": "", "title": {"en": "After 1.7, why mods break, and those reuploads wearing AI covers", "ja": "1.7 のあと、mod はなぜ壊れるのか、それと AI カバーをまとった転載版", "ko": "1.7 이후에 mod는 왜 깨지는지, 그리고 AI 표지를 쓴 재업로드판", "ru": "После 1.7, почему ломаются моды, и те перезаливы в AI-обложках", "zh": "1.7 之后，mod 为什么断，还有那些换了 AI 封面的重传版"}, "summary": {"en": "I ported my 1.6 mods to 1.7 for my own use and patched as I went. The same week, Steam and Tieba were both cleaning out stolen mods carrying malware, now with AI covers on top.", "ja": "1.6 の mod を自分で 1.7 に上げて私用し、そのつどパッチを当てた。同じ週、Steam と貼吧が盗んだ mod の転載と不正コードの掃除をしていて、しかもカバーは AI 画像に変わっていた。", "ko": "1.6 mod를 직접 1.7로 올려 개인적으로 쓰면서 그때그때 패치를 붙였다. 같은 주에 Steam과 티에바는 훔친 mod의 재업로드와 악성 코드를 정리하고 있었고, 표지는 AI 그림으로 바뀌어 있었다.", "ru": "Свои моды с 1.6 я сам перенёс на 1.7 для личного пользования и по ходу лечил патчами. На той же неделе Steam и Tieba чистили украденные перезалитые моды с вредоносным кодом, а обложки у них уже нарисованы AI.", "zh": "我把 1.6 的模组自己改到 1.7 私下用，边改边打补丁。同一周，Steam 和贴吧都在清盗模重传的毒模组，封面还换成了 AI 图。"}, "langs": ["zh", "en", "ru", "ja", "ko"]}];
-const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本页由脚本从 Markdown 生成", "nav": {"head": "小标题", "code": "代码", "warn": "警示", "text": "正文", "open": "本篇导航"}}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Generated from Markdown by script", "nav": {"head": "Heading", "code": "Code", "warn": "Warning", "text": "Text", "open": "On this page"}}, "ru": {"back": "← Все статьи", "home": "← Главная", "all": "Все статьи", "none": "Статей пока нет.", "title": "Статьи", "talk": "Комментарии", "updated": "Опубликовано", "more": "Читать", "sun": "Авторство:", "switcher": "Язык", "by": {"me": "Автор: micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Страница собрана из Markdown скриптом", "nav": {"head": "Заголовок", "code": "Код", "warn": "Важно", "text": "Текст", "open": "Навигация"}}, "ja": {"back": "← 記事一覧", "home": "← ホーム", "all": "記事一覧", "none": "記事はまだありません。", "title": "記事", "talk": "コメント", "updated": "公開", "more": "読む", "sun": "署名：", "switcher": "言語", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本ページは Markdown からスクリプトで生成", "nav": {"head": "見出し", "code": "コード", "warn": "注意", "text": "本文", "open": "この記事の目次"}}, "ko": {"back": "← 글 목록", "home": "← 홈", "all": "글 목록", "none": "아직 글이 없습니다.", "title": "글", "talk": "댓글", "updated": "게시", "more": "읽기", "sun": "署名:", "switcher": "언어", "by": {"me": "글 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "이 페이지는 Markdown에서 스크립트로 생성", "nav": {"head": "소제목", "code": "코드", "warn": "경고", "text": "본문", "open": "이 글의 목차"}}};
-const LANGNAME = {"zh": "中文", "en": "EN", "ru": "RU", "ja": "日本語", "ko": "한국어"};
-const COLNAME = {"news": {"zh": "游戏新闻", "en": "News", "ru": "Новости", "ja": "ニュース", "ko": "뉴스"}, "dev": {"zh": "开发笔记", "en": "Dev notes", "ru": "Заметки", "ja": "開発メモ", "ko": "개발 노트"}, "tool": {"zh": "工具", "en": "Tools", "ru": "Инструменты", "ja": "ツール", "ko": "도구"}, "pick": {"zh": "推荐", "en": "Picks", "ru": "Рекомендую", "ja": "おすすめ", "ko": "추천"}};
-const ALL = ["zh","en","ru","ja","ko"];
-let lang = new URLSearchParams(location.search).get("lang")
-  || (function(){ try { return localStorage.getItem("micv_lang"); } catch(e){ return null; } })()
-  || (navigator.language || "en").slice(0,2).toLowerCase();
-if(ALL.indexOf(lang) < 0) lang = "en";
-function pick(obj){ return (obj && (obj[lang] || obj.en || obj.zh)) || ""; }
-function byline(a){
-  const u = UI[lang] || UI.en; return (u.by || {})[a] || "";
-}
-function render(){
-  const u = UI[lang] || UI.en;
-  document.getElementById("phtitle").textContent = u.title;
-  document.getElementById("phtip").textContent = u.sun + " micvchan / AI 君 · MicvChan";
-  document.getElementById("langs").innerHTML = ALL.map(l =>
-    `<button class="lang${l === lang ? " on" : ""}" data-l="${l}">${LANGNAME[l]}</button>`).join("");
-  const box = document.getElementById("list");
-  if(!POSTS.length){ box.innerHTML = `<p>${u.none}</p>`; return; }
-  box.innerHTML = POSTS.map(p => {
-    const cn = COLNAME[p.col] || COLNAME.dev;
-    return `<a class="post" href="${encodeURIComponent(p.slug)}/">
-      <div class="meta"><span class="col">${cn[lang] || cn.zh}</span><span>${p.date}</span>
-      <span class="by a-${p.author}">${byline(p.author)}</span></div>
-      <p class="t">${pick(p.title)}</p><p class="s">${pick(p.summary)}</p></a>`;
-  }).join("");
-  document.documentElement.lang = {zh:"zh-CN",en:"en",ru:"ru",ja:"ja",ko:"ko"}[lang] || "zh-CN";
-}
-document.getElementById("langs").addEventListener("click", e => {
-  const b = e.target.closest(".lang"); if(!b) return;
-  lang = b.dataset.l;
-  try { localStorage.setItem("micv_lang", lang); } catch(e){}
-  const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
-  render();
-});
-render();
-const LSEL2 = "a.post";
-function lightOn2(c){
-  if(!c || c.classList.contains("lit")) return;
-  c.classList.add("lit");
-  clearTimeout(c._lt);
-  c._lt = setTimeout(() => c.classList.remove("lit"), 1500);
-}
-function litAt2(c, e){
-  if(!c) return;
-  const r = c.getBoundingClientRect();
-  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-  c.style.setProperty("--my", (e.clientY - r.top) + "px");
-}
-document.addEventListener("pointermove", e => litAt2(e.target.closest && e.target.closest(LSEL2), e), {passive: true});
-document.addEventListener("pointerover", e => { if(e.pointerType === "mouse") lightOn2(e.target.closest && e.target.closest(LSEL2)); }, {passive: true});
+  function track(c, x, y){
+    var r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (x - r.left) + "px");
+    c.style.setProperty("--my", (y - r.top) + "px");
+  }
+  function lit(c){
+    if(!c) return;
+    c.classList.add("lit");
+    clearTimeout(c._lt);
+    c._lt = setTimeout(function(){ c.classList.remove("lit"); }, 700);
+  }
+  function off(c){ if(!c) return; clearTimeout(c._lt); c.classList.remove("lit"); }
+  document.addEventListener("pointermove", function(e){
+    if(e.pointerType === "touch") return;
+    var c = e.target.closest && e.target.closest(SEL);
+    if(!c) return;
+    track(c, e.clientX, e.clientY); lit(c);
+  }, {passive: true});
+  document.addEventListener("pointerout", function(e){
+    if(e.pointerType === "touch") return;
+    var c = e.target.closest && e.target.closest(SEL);
+    if(!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+    off(c);
+  }, {passive: true});
+  document.addEventListener("touchstart", function(e){
+    var t = e.touches[0]; if(!t) return;
+    var c = cardAt(t.clientX, t.clientY);
+    if(c){ track(c, t.clientX, t.clientY); lit(c); }
+  }, {passive: true});
+  document.addEventListener("touchmove", function(e){
+    var t = e.touches[0]; if(!t) return;
+    var c = cardAt(t.clientX, t.clientY);
+    if(c){ track(c, t.clientX, t.clientY); lit(c); }
+  }, {passive: true});
+})();
+
 document.addEventListener("pointerout", e => {
   if(e.pointerType !== "mouse") return;
   const c = e.target.closest && e.target.closest(LSEL2);
