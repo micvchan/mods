@@ -20,19 +20,24 @@
 <link rel="alternate" hreflang="en" href="https://micvchan.github.io/mods/posts/2026-12-06-17-compat-patches/">
 <style>
   :root{--bg:#0d151d;--card:#16212b;--line:#25384a;--txt:#e6edf3;--dim:#8ba3b8;--faint:#6b8299;
-    --blue:#4da3ff;--green:#48d1a4;--orange:#ffa94d;--purple:#b98cff}
+    --blue:#4da3ff;--green:#48d1a4;--orange:#ffa94d;--purple:#b98cff;
+    --spring:cubic-bezier(.34,1.46,.44,1);--spring-soft:cubic-bezier(.22,1.2,.36,1)}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);line-height:1.85;font-size:16.5px;
     font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:760px;margin:0 auto;padding:16px 20px 60px}
   .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;
     border-bottom:1px solid var(--line);margin-bottom:22px;font-size:14px}
-  .bar a{color:var(--blue);text-decoration:none}
-  .bar a:hover{text-decoration:underline}
+  .bar a{color:var(--blue);text-decoration:none;display:inline-block;
+    transition:transform .34s var(--spring),opacity .2s}
+  .bar a:hover{transform:translateX(-2px)}
+  .bar a:active{transform:translateX(-2px) scale(.94)}
   .langs{display:flex;gap:4px;flex-wrap:wrap}
   .lang{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;cursor:pointer;
-    background:transparent;border:1px solid var(--line);color:var(--dim)}
-  .lang:hover{border-color:#3d5a75;color:var(--txt)}
+    background:transparent;border:1px solid var(--line);color:var(--dim);
+    transition:transform .34s var(--spring),background .18s,border-color .18s,color .18s}
+  .lang:hover{border-color:#3d5a75;color:var(--txt);transform:translateY(-1.5px)}
+  .lang:active{transform:translateY(-1px) scale(.92)}
   .lang.on{background:#2f7fd4;border-color:#2f7fd4;color:#fff;font-weight:600}
   .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--faint);margin-bottom:10px;align-items:center}
   .col{background:rgba(77,163,255,.14);color:var(--blue);padding:3px 10px;border-radius:99px;font-weight:600}
@@ -57,6 +62,11 @@
   article .card .ct{font-size:12.5px;color:var(--faint);margin:0 0 8px}
   article .card pre{background:none;border:0;padding:0;margin:0}
   article em.hl{font-style:normal;color:#ff7b72;font-weight:600}
+  article a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(77,163,255,.3);
+    transition:transform .3s var(--spring),border-color .2s,color .2s;display:inline}
+  article a:hover{color:#7dbcff;border-bottom-color:#7dbcff}
+  article .card{transition:transform .34s var(--spring),border-color .22s,box-shadow .34s}
+  article .card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.12)}
   article img{max-width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0 16px}
   .giscus{border:1px solid rgba(255,255,255,.07);border-radius:16px;background:rgba(22,33,43,.55);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 12px;margin-top:26px;
@@ -89,16 +99,18 @@
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
   /* 左侧段落导览条 */
-  .navrail{position:fixed;top:50%;transform:translateY(-50%);left:clamp(6px,calc(50% - 470px),300px);
-    display:flex;flex-direction:column;align-items:flex-start;gap:7px;z-index:6;padding:8px 10px 8px 2px;
+  .navrail{position:fixed;top:50%;transform:translateY(-50%);left:clamp(6px,calc(50% - 500px),300px);
+    display:flex;flex-direction:column;align-items:flex-start;gap:9px;z-index:6;padding:12px 16px 12px 2px;
     opacity:0;pointer-events:none;transition:opacity .35s ease}
   .navrail.on{opacity:1;pointer-events:auto}
-  .tick{height:2px;min-width:6px;border:0;padding:0;background:#3c5165;border-radius:99px;cursor:pointer;
-    opacity:.55;transition:width .24s cubic-bezier(.2,.9,.3,1.3),height .24s,background .2s,opacity .2s}
-  .tick:hover{opacity:1;background:#7f9ab3}
-  .tick.act{background:var(--blue);opacity:1;height:3px}
-  .tick.t-code.act{background:var(--green)}
-  .tick.t-warn.act{background:#ff7b72}
+  .tick{height:15px;min-width:13px;border:0;padding:0;border-radius:99px;cursor:pointer;opacity:.55;
+    background:linear-gradient(#3c5165,#3c5165) center/100% 3px no-repeat;
+    transform-origin:left center;
+    transition:background-size .34s var(--spring),background-image .2s,opacity .2s,transform .34s var(--spring)}
+  .tick:hover{opacity:1;background-image:linear-gradient(#8fa9bf,#8fa9bf);background-size:100% 6px;transform:scaleX(1.04)}
+  .tick.act{opacity:1;background-image:linear-gradient(var(--blue),var(--blue));background-size:100% 6px}
+  .tick.t-code.act{background-image:linear-gradient(var(--green),var(--green))}
+  .tick.t-warn.act{background-image:linear-gradient(#ff7b72,#ff7b72)}
   .navcard{position:fixed;z-index:60;max-width:280px;padding:10px 13px;border-radius:13px;
     background:rgba(16,24,32,.94);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);
     border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 44px -20px rgba(0,0,0,.9);
@@ -117,7 +129,9 @@
     background:rgba(13,21,29,.88);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px);
     border-bottom:1px solid rgba(255,255,255,.06)}
   .navtop button{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:var(--dim);
-    font:inherit;font-size:12.5px;padding:9px 20px;cursor:pointer;text-align:left}
+    font:inherit;font-size:12.5px;padding:9px 20px;cursor:pointer;text-align:left;
+    transition:transform .34s var(--spring),color .2s}
+  .navtop button:active{transform:scale(.99)}
   .navtop .lbl{color:var(--faint);flex:none}
   .navtop #navnow{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c9d8e5}
   .navtop .chev{color:var(--faint);transition:transform .25s ease}
@@ -133,7 +147,9 @@
   body.sheet .navsheet{transform:none}
   .nsitem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;
     border-bottom:1px solid rgba(255,255,255,.05);padding:11px 4px;color:#c9d8e5;font:inherit;font-size:13.5px;
-    line-height:1.55;cursor:pointer}
+    line-height:1.55;cursor:pointer;transition:transform .3s var(--spring),color .2s,background .2s}
+  .nsitem:hover{color:#fff;background:rgba(255,255,255,.03)}
+  .nsitem:active{transform:scale(.96)}
   .nsitem:last-child{border-bottom:0}
   .nsitem .k{color:var(--faint);font-size:11.5px;min-width:54px;flex:none;padding-top:2px}
 
@@ -145,7 +161,9 @@
     html{scroll-behavior:auto}
     .aurora i{animation:none}
     .v:not([hidden]){animation:none}
-    .tick,.navcard,.navsheet,.navtop .chev,.navtop .pg b{transition:none}
+    .tick,.navcard,.navsheet,.navtop .chev,.navtop .pg b,
+    .lang,.bar a,.nsitem,.navtop button,article a,article .card{transition:none}
+    .lang:hover,.bar a:hover,.nsitem:active,.tick:hover,article .card:hover{transform:none}
   }
 </style>
 </head>
@@ -368,7 +386,7 @@ function buildNav(){
     const b = document.createElement("button");
     b.type = "button";
     b.className = "tick t-" + it.t;
-    b.style.width = (8 + Math.min(13, Math.round(it.w / 15))) + "px";
+    b.style.width = (13 + Math.min(21, Math.round(it.w / 8))) + "px";
     b.setAttribute("aria-label", it.x || "");
     b.title = "";
     b.addEventListener("click", () => jump(el));
