@@ -73,10 +73,10 @@
     transition:transform .3s var(--spring),border-color .2s,color .2s;display:inline}
   article a:hover{color:#7dbcff;border-bottom-color:#7dbcff}
   article a:active{transform:translateY(1px);transition:transform .13s var(--press),border-color .2s,color .2s}
-  article .card{transition:transform .52s var(--spring),border-color .22s,box-shadow .34s}
-  article .card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.14)}
-  article .card:active{transform:translateY(-1px) scale(.974,.964);
-    transition:transform .13s var(--press),border-color .22s,box-shadow .34s}
+  article .card{transition:transform .16s ease-out,translate .52s var(--spring),scale .52s var(--spring),border-color .22s,box-shadow .34s}
+  article .card:hover{translate:0 -4px;border-color:rgba(255,255,255,.14)}
+  article .card:active{translate:0 -1px;scale:.974 .964;
+    transition:transform .16s ease-out,translate .13s var(--press),scale .13s var(--press),border-color .22s,box-shadow .34s}
   article img{max-width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0 16px}
   .giscus{border:1px solid rgba(255,255,255,.07);border-radius:16px;background:rgba(255,255,255,.045);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 12px;margin-top:26px}
@@ -162,6 +162,25 @@
   .nsitem:active{transform:scale(.96);transition:transform .13s var(--press),color .2s,background .2s}
   .nsitem:last-child{border-bottom:0}
   .nsitem .k{color:var(--faint);font-size:11.5px;min-width:54px;flex:none;padding-top:2px}
+
+  /* 阅读进度环 + 回到顶部 */
+  .tops{position:fixed;right:14px;bottom:18px;z-index:8;width:46px;height:46px;padding:0;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;color:var(--dim);
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);
+    backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+    box-shadow:0 14px 34px -18px rgba(0,0,0,.9);opacity:0;translate:0 10px;pointer-events:none;
+    transition:opacity .3s,translate .5s var(--spring),scale .5s var(--spring),border-color .2s,color .2s}
+  .tops.on{opacity:1;translate:0 0;pointer-events:auto}
+  .tops:hover{color:var(--txt);border-color:rgba(77,163,255,.45);translate:0 -2px}
+  .tops:active{translate:0 0;scale:.92;
+    transition:translate .13s var(--press),scale .13s var(--press),opacity .3s,border-color .2s,color .2s}
+  .tops svg{position:absolute;inset:0;width:46px;height:46px;transform:rotate(-90deg);pointer-events:none}
+  .tops circle{fill:none;stroke-width:2}
+  .tops .tk-bg{stroke:rgba(255,255,255,.08)}
+  .tops .tk-fg{stroke:url(#tg);stroke-dasharray:119.4;stroke-dashoffset:119.4;stroke-linecap:round;
+    transition:stroke-dashoffset .1s linear}
+  .tops .ar{font-size:15px;line-height:1;transform:translateY(-1px)}
+  body.sheet .tops{opacity:0;pointer-events:none}
 
   @media(max-width:899px){ .navrail,.navcard{display:none!important} .navtop{display:block} }
   .navtop[hidden]{display:none!important}
@@ -432,6 +451,16 @@ loads before the real one (3.0)
 <div class="navrail" id="navrail" aria-hidden="true"></div>
 <div class="navcard" id="navcard" role="tooltip"></div>
 <div class="navsheet" id="navsheet"></div>
+<button class="tops" id="tops" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 46 46" aria-hidden="true">
+    <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#b98cff"/>
+    </linearGradient></defs>
+    <circle class="tk-bg" cx="23" cy="23" r="19"/>
+    <circle class="tk-fg" id="tkfg" cx="23" cy="23" r="19"/>
+  </svg>
+  <span class="ar">↑</span>
+</button>
 <script>
 const NAV = {"zh": [{"id": "s-zh-1", "t": "head", "x": "我先自己动的手", "w": 46}, {"id": "s-zh-2", "t": "text", "x": "1.7 还在测试版的时候我就开始改了。我没看什么公告，就是想先享受一下新引擎的流畅。把 1.6 的模组改成 1.…", "w": 86}, {"id": "s-zh-3", "t": "text", "x": "我知道肯定会出问题，新引擎怎么可能一点事没有。真改起来也确实是，有些模组要重新写，有些改一点点就行。要不是有 A…", "w": 86}, {"id": "s-zh-4", "t": "head", "x": "为什么只打补丁，不改人家本体", "w": 46}, {"id": "s-zh-5", "t": "text", "x": "我不希望去冒犯别人，直接改人家模组的本体。补丁比较安全，他们更新了也不会影响我改过的份。有几种模组是从零开始重做…", "w": 86}, {"id": "s-zh-6", "t": "warn", "x": "红字原文，取自 Player.log", "w": 223}, {"id": "s-zh-7", "t": "text", "x": "第一行是最难受的那种。补丁没挂上，对应的功能就是缺的，玩家看到的不是崩溃，是「这功能怎么没了」。", "w": 86}, {"id": "s-zh-8", "t": "head", "x": "公告说绝大多数不用改，可我这边还是断了", "w": 46}, {"id": "s-zh-9", "t": "text", "x": "官方的原话是绝大多数 mod 在 1.7 上不用作者做任何改动，有些显示黄色只是版本号变了。这话是对整体说的，不…", "w": 86}, {"id": "s-zh-10", "t": "text", "x": "Steam 上现在最热的一条争论就是《40 of my 98 mods broke after 1.7 upda…", "w": 86}, {"id": "s-zh-11", "t": "text", "x": "再说个具体的。Prepatcher 的留言区有人说，1.7 已经自带 prepatcher 的功能了，这个旧 m…", "w": 86}, {"id": "s-zh-12", "t": "code", "x": "Steam 讨论区的原话", "w": 175}, {"id": "s-zh-13", "t": "text", "x": "我自己的修法是不动人家逻辑，只给空值兜底。", "w": 86}, {"id": "s-zh-14", "t": "code", "x": "取自 MicvChanDebugFixStaticCtor 的 DefRepair", "w": 206}, {"id": "s-zh-15", "t": "text", "x": "modContentPack 这个字段本来就是 public，原版自己都在判空，可有的模组直接解引用，静态构造那…", "w": 86}, {"id": "s-zh-16", "t": "head", "x": "毒模组和 AI 封面", "w": 46}, {"id": "s-zh-17", "t": "text", "x": "Steam 讨论区有一条置顶《PSA regarding malicious mods》。里面说有人反复注册新号…", "w": 86}, {"id": "s-zh-18", "t": "text", "x": "贴吧那边是另一面。rimworld吧 的置顶就是《工坊含毒MOD避雷收集站》，让吧友把封面、工坊 id、mod …", "w": 86}, {"id": "s-zh-19", "t": "text", "x": "这些只是嫌疑特征，不是证据。Steam 那条公告自己也写了不代表百分之百，别拿这个去骚扰正常的新作者。", "w": 86}, {"id": "s-zh-20", "t": "head", "x": "安不安全，看结构就够了", "w": 46}, {"id": "s-zh-21", "t": "text", "x": "我才刚开始上传模组，目前还没被谁注意到。搬的人盯的是热门模组，暂时轮不到我。工坊里同名的 mod 我觉得正常，有…", "w": 86}, {"id": "s-zh-22", "t": "text", "x": "安不安全看结构就行。我把源码直接打包在模组里，谁都能翻，看我有没有乱塞东西。做坏事的人也不会承认自己做坏事。比起…", "w": 86}, {"id": "s-zh-23", "t": "head", "x": "封面我自己截", "w": 46}, {"id": "s-zh-24", "t": "text", "x": "我不会画画，也不会用 Photoshop 这类软件。我直接截游戏画面，把对应功能展示出来，比画一张省事。AI 做…", "w": 86}, {"id": "s-zh-25", "t": "text", "x": "正经作者的封面要不就是自己截的，要不就是用修图软件画或是做出来，可对照的。他们那些病毒佬的封面是生成出来的，跟内…", "w": 86}, {"id": "s-zh-26", "t": "head", "x": "自己能做的自查", "w": 46}, {"id": "s-zh-27", "t": "text", "x": "下载之前先看来源，是原来那个作者发的，还是写着重传版、重写版。再看账号，病毒佬通常用的账号是刚注册、等级 0、资…", "w": 86}, {"id": "s-zh-28", "t": "text", "x": "实在拿不准就看作者有没有把源码摊开。源码在，结构清清楚楚，你至少能自己判断。", "w": 86}], "en": [{"id": "s-en-1", "t": "head", "x": "I started on my own first", "w": 46}, {"id": "s-en-2", "t": "text", "x": "I began while 1.7 was still on the beta branch. Not beca…", "w": 86}, {"id": "s-en-3", "t": "text", "x": "I knew it would break somewhere. A new engine does not c…", "w": 86}, {"id": "s-en-4", "t": "head", "x": "Patches only, other people's mods stay untouched", "w": 46}, {"id": "s-en-5", "t": "text", "x": "I do not want to step on anyone, editing another author&…", "w": 86}, {"id": "s-en-6", "t": "warn", "x": "Red error text, from Player.log", "w": 223}, {"id": "s-en-7", "t": "text", "x": "The first line is the nasty kind. The patch never applie…", "w": 86}, {"id": "s-en-8", "t": "head", "x": "The announcement says almost nothing needs changing, min…", "w": 46}, {"id": "s-en-9", "t": "text", "x": "The official wording is that the vast majority of mods w…", "w": 86}, {"id": "s-en-10", "t": "text", "x": "The hottest argument on Steam right now is &quot;40 of m…", "w": 86}, {"id": "s-en-11", "t": "text", "x": "A concrete one. In the comments under Prepatcher, someon…", "w": 86}, {"id": "s-en-12", "t": "code", "x": "Steam comment, verbatim", "w": 175}, {"id": "s-en-13", "t": "text", "x": "My own fix does not touch their logic, it only fills in …", "w": 86}, {"id": "s-en-14", "t": "code", "x": "From DefRepair in MicvChanDebugFixStaticCtor", "w": 206}, {"id": "s-en-15", "t": "text", "x": "modContentPack is a public field and vanilla checks it f…", "w": 86}, {"id": "s-en-16", "t": "head", "x": "Malware mods and AI covers", "w": 46}, {"id": "s-en-17", "t": "text", "x": "There is a pinned thread on Steam called &quot;PSA regar…", "w": 86}, {"id": "s-en-18", "t": "text", "x": "Tieba is the other half. The pinned thread in rimworld吧 …", "w": 86}, {"id": "s-en-19", "t": "text", "x": "These are suspicion signals, not evidence. Steam&#x27;s …", "w": 86}, {"id": "s-en-20", "t": "head", "x": "Safety is in the structure", "w": 46}, {"id": "s-en-21", "t": "text", "x": "I only started uploading recently, nobody has noticed me…", "w": 86}, {"id": "s-en-22", "t": "text", "x": "Structure is enough to judge. I ship the source inside t…", "w": 86}, {"id": "s-en-23", "t": "head", "x": "I take my own covers", "w": 46}, {"id": "s-en-24", "t": "text", "x": "I cannot draw, and I do not use Photoshop or anything li…", "w": 86}, {"id": "s-en-25", "t": "text", "x": "Serious authors either screenshot their own game or draw…", "w": 86}, {"id": "s-en-26", "t": "head", "x": "What you can check yourself", "w": 46}, {"id": "s-en-27", "t": "text", "x": "Before downloading, look at the source. Is it the origin…", "w": 86}, {"id": "s-en-28", "t": "text", "x": "If you still cannot tell, check whether the author lays …", "w": 86}], "ru": [{"id": "s-ru-1", "t": "head", "x": "Сначала я сделал это для себя", "w": 46}, {"id": "s-ru-2", "t": "text", "x": "Я начал, пока 1.7 была в бете. Не из-за объявлений, прос…", "w": 86}, {"id": "s-ru-3", "t": "text", "x": "Я знал, что что-то сломается. Новый движок не бывает без…", "w": 86}, {"id": "s-ru-4", "t": "head", "x": "Только патчи, чужой мод не трогаю", "w": 46}, {"id": "s-ru-5", "t": "text", "x": "Я не хочу задевать других и лезть прямо в тело чужого мо…", "w": 86}, {"id": "s-ru-6", "t": "warn", "x": "Красная строка, из Player.log", "w": 223}, {"id": "s-ru-7", "t": "text", "x": "Первая строка самая неприятная. Патч не встал, значит фу…", "w": 86}, {"id": "s-ru-8", "t": "head", "x": "В объявлении сказано, что почти ничего менять не нужно, …", "w": 46}, {"id": "s-ru-9", "t": "text", "x": "Официальная формулировка такая, подавляющее большинство …", "w": 86}, {"id": "s-ru-10", "t": "text", "x": "Самый горячий спор в Steam сейчас это «40 of my 98 mods …", "w": 86}, {"id": "s-ru-11", "t": "text", "x": "Вот конкретный случай. В комментариях под Prepatcher чел…", "w": 86}, {"id": "s-ru-12", "t": "code", "x": "Цитата из обсуждения в Steam", "w": 175}, {"id": "s-ru-13", "t": "text", "x": "Моё исправление не трогает их логику, только подставляет…", "w": 86}, {"id": "s-ru-14", "t": "code", "x": "Из DefRepair в MicvChanDebugFixStaticCtor", "w": 206}, {"id": "s-ru-15", "t": "text", "x": "Поле modContentPack публичное, ваниль сама проверяет его…", "w": 86}, {"id": "s-ru-16", "t": "head", "x": "Вредоносные моды и AI-обложки", "w": 46}, {"id": "s-ru-17", "t": "text", "x": "В Steam есть закреплённая тема «PSA regarding malicious …", "w": 86}, {"id": "s-ru-18", "t": "text", "x": "В Tieba другая сторона. В rimworld吧 закреплена тема со с…", "w": 86}, {"id": "s-ru-19", "t": "text", "x": "Всё это признаки подозрения, не доказательства. В самом …", "w": 86}, {"id": "s-ru-20", "t": "head", "x": "Безопасность видна по структуре", "w": 46}, {"id": "s-ru-21", "t": "text", "x": "Я только начал выкладывать моды, меня пока никто не заме…", "w": 86}, {"id": "s-ru-22", "t": "text", "x": "Безопасность видно по структуре. Я кладу исходники прямо…", "w": 86}, {"id": "s-ru-23", "t": "head", "x": "Обложки я снимаю сам", "w": 46}, {"id": "s-ru-24", "t": "text", "x": "Я не умею рисовать и не пользуюсь Photoshop и подобным. …", "w": 86}, {"id": "s-ru-25", "t": "text", "x": "У нормальных авторов обложка либо скриншот своей игры, л…", "w": 86}, {"id": "s-ru-26", "t": "head", "x": "Что можно проверить самому", "w": 46}, {"id": "s-ru-27", "t": "text", "x": "Перед скачиванием смотрите на источник. Это тот же автор…", "w": 86}, {"id": "s-ru-28", "t": "text", "x": "Если всё равно не уверены, посмотрите, открывает ли авто…", "w": 86}], "ja": [{"id": "s-ja-1", "t": "head", "x": "まず自分でやってみた", "w": 46}, {"id": "s-ja-2", "t": "text", "x": "1.7 がまだテスト版だったころに手を付けました。告知を見たからではなく、新しいエンジンの滑らかさを先に味わいた…", "w": 86}, {"id": "s-ja-3", "t": "text", "x": "壊れるだろうとは分かっていました。新しいエンジンで何も起きないわけがありません。実際そのとおりで、書き直しが必要…", "w": 86}, {"id": "s-ja-4", "t": "head", "x": "パッチだけ、他人の本体は触らない", "w": 46}, {"id": "s-ja-5", "t": "text", "x": "人を不快にさせたくないので、他人の mod の本体を直接書き換えることはしません。パッチのほうが安全で、相手が更…", "w": 86}, {"id": "s-ja-6", "t": "warn", "x": "Player.log から取った赤い行", "w": 223}, {"id": "s-ja-7", "t": "text", "x": "1行目がいちばんつらい種類です。パッチが付いていないので、その機能は単に存在しません。プレイヤーが見るのはクラッ…", "w": 86}, {"id": "s-ja-8", "t": "head", "x": "ほとんど変更不要と告知されていても、こちらでは壊れる", "w": 46}, {"id": "s-ja-9", "t": "text", "x": "公式の言い方は、大半の mod は 1.7 で作者の手を借りずに動く、黄色くなるのはバージョン番号が変わっただけ…", "w": 86}, {"id": "s-ja-10", "t": "text", "x": "いま Steam でいちばん熱い議論が「40 of my 98 mods broke after 1.7 upd…", "w": 86}, {"id": "s-ja-11", "t": "text", "x": "具体例をひとつ。Prepatcher のコメント欄に、1.7 は prepatcher の機能を標準で持っている…", "w": 86}, {"id": "s-ja-12", "t": "code", "x": "Steam の議論からの引用", "w": 175}, {"id": "s-ja-13", "t": "text", "x": "自分の直し方は相手のロジックに触らず、空の値を埋めるだけです。", "w": 86}, {"id": "s-ja-14", "t": "code", "x": "MicvChanDebugFixStaticCtor の DefRepair から", "w": 206}, {"id": "s-ja-15", "t": "text", "x": "modContentPack は public なフィールドで、バニラ自身も null を確認しています。それで…", "w": 86}, {"id": "s-ja-16", "t": "head", "x": "不正 mod と AI カバー", "w": 46}, {"id": "s-ja-17", "t": "text", "x": "Steam には「PSA regarding malicious mods」という固定スレッドがあります。新しい…", "w": 86}, {"id": "s-ja-18", "t": "text", "x": "貼吧のほうは裏側です。rimworld吧 の固定スレッドはワークショップの不正 mod 避雷リストで、カバー画像…", "w": 86}, {"id": "s-ja-19", "t": "text", "x": "これらは疑わしい特徴であって証拠ではありません。Steam の告知にも百分の百ではないと書かれています。これで普…", "w": 86}, {"id": "s-ja-20", "t": "head", "x": "安全かどうかは構造で分かる", "w": 46}, {"id": "s-ja-21", "t": "text", "x": "私はまだ mod を上げ始めたばかりで、誰にも気付かれていません。転載する側は人気作を狙うので、しばらく順番は回…", "w": 86}, {"id": "s-ja-22", "t": "text", "x": "安全かどうかは構造で十分です。私はソースをそのまま mod に入れているので、誰でも開いて、変なものを入れていな…", "w": 86}, {"id": "s-ja-23", "t": "head", "x": "カバーは自分で撮る", "w": 46}, {"id": "s-ja-24", "t": "text", "x": "絵は描けませんし、Photoshop の類も使いません。ゲーム画面をそのまま撮って、その機能を見せます。一枚描く…", "w": 86}, {"id": "s-ja-25", "t": "text", "x": "まともな作者のカバーは、自分で撮った画面か、画像ソフトで描いたり作ったりしたもので、中身と照合できます。あちら側…", "w": 86}, {"id": "s-ja-26", "t": "head", "x": "自分でできる確認", "w": 46}, {"id": "s-ja-27", "t": "text", "x": "落とす前に出どころを見ます。元の作者か、転載版とか書き直し版と書かれていないか。次にアカウント。不正を配る側のア…", "w": 86}, {"id": "s-ja-28", "t": "text", "x": "それでも分からなければ、作者がソースを開いているかを見てください。ソースがあり、構造が読めれば、少なくとも自分で…", "w": 86}], "ko": [{"id": "s-ko-1", "t": "head", "x": "먼저 혼자 해 봤다", "w": 46}, {"id": "s-ko-2", "t": "text", "x": "1.7이 아직 테스트 브랜치일 때 시작했습니다. 공지를 보고 움직인 게 아니라, 새 엔진의 부드러움을…", "w": 86}, {"id": "s-ko-3", "t": "text", "x": "뭔가 깨질 거라는 건 알고 있었습니다. 새 엔진이 아무 일 없이 넘어가지는 않으니까요. 실제로도 그랬…", "w": 86}, {"id": "s-ko-4", "t": "head", "x": "패치만, 남의 본체는 건드리지 않는다", "w": 46}, {"id": "s-ko-5", "t": "text", "x": "다른 사람을 불편하게 만들고 싶지 않아서 남의 mod 본체를 직접 고치지는 않습니다. 패치가 더 안전…", "w": 86}, {"id": "s-ko-6", "t": "warn", "x": "Player.log에서 가져온 빨간 줄", "w": 223}, {"id": "s-ko-7", "t": "text", "x": "첫 줄이 제일 괴로운 종류입니다. 패치가 안 붙었으니 그 기능은 그냥 없습니다. 플레이어가 보는 건 …", "w": 86}, {"id": "s-ko-8", "t": "head", "x": "대부분 고칠 필요 없다는데, 제 쪽은 깨졌다", "w": 46}, {"id": "s-ko-9", "t": "text", "x": "공식 표현은 대다수 mod가 1.7에서 작성자의 손을 빌리지 않고 돌아가고, 노란 표시는 버전 번호가…", "w": 86}, {"id": "s-ko-10", "t": "text", "x": "지금 Steam에서 가장 뜨거운 논쟁이 &quot;40 of my 98 mods broke after…", "w": 86}, {"id": "s-ko-11", "t": "text", "x": "구체적인 예를 하나. Prepatcher 댓글에 1.7은 prepatcher 기능을 이미 갖고 있는데…", "w": 86}, {"id": "s-ko-12", "t": "code", "x": "Steam 토론의 원문", "w": 175}, {"id": "s-ko-13", "t": "text", "x": "제 수정 방식은 상대 로직을 건드리지 않고 빈 값만 채우는 것입니다.", "w": 86}, {"id": "s-ko-14", "t": "code", "x": "MicvChanDebugFixStaticCtor의 DefRepair에서", "w": 206}, {"id": "s-ko-15", "t": "text", "x": "modContentPack은 public 필드이고 바닐라도 null을 확인합니다. 그런데 어떤 mod…", "w": 86}, {"id": "s-ko-16", "t": "head", "x": "악성 mod와 AI 표지", "w": 46}, {"id": "s-ko-17", "t": "text", "x": "Steam에 &quot;PSA regarding malicious mods&quot; 고정 글이 있습…", "w": 86}, {"id": "s-ko-18", "t": "text", "x": "티에바는 반대쪽입니다. rimworld吧 고정 글은 창작마당 악성 mod 신고 모음이고, 표지, 창작…", "w": 86}, {"id": "s-ko-19", "t": "text", "x": "이건 의심 신호이지 증거가 아닙니다. Steam 공지에도 백 퍼센트는 아니라고 적혀 있습니다. 이걸로…", "w": 86}, {"id": "s-ko-20", "t": "head", "x": "안전한지는 구조로 판단한다", "w": 46}, {"id": "s-ko-21", "t": "text", "x": "저는 이제 막 mod를 올리기 시작해서 아직 아무도 저를 모릅니다. 재업로드하는 쪽은 인기작을 노리니…", "w": 86}, {"id": "s-ko-22", "t": "text", "x": "안전한지는 구조로 충분합니다. 저는 소스를 mod 안에 그대로 넣어 두어서 누구나 열어 보고 제가 뭘…", "w": 86}, {"id": "s-ko-23", "t": "head", "x": "표지는 직접 찍는다", "w": 46}, {"id": "s-ko-24", "t": "text", "x": "그림을 못 그리고 Photoshop 같은 것도 쓰지 않습니다. 게임 화면을 그대로 찍어 해당 기능을 …", "w": 86}, {"id": "s-ko-25", "t": "text", "x": "제대로 하는 작성자의 표지는 직접 찍은 화면이거나 이미지 편집으로 그리거나 만든 것이어서 내용과 대조…", "w": 86}, {"id": "s-ko-26", "t": "head", "x": "직접 할 수 있는 확인", "w": 46}, {"id": "s-ko-27", "t": "text", "x": "받기 전에 출처를 봅니다. 원래 작성자인지, 재업로드판이나 다시 쓴 판이라고 적혀 있는지. 다음은 계…", "w": 86}, {"id": "s-ko-28", "t": "text", "x": "그래도 모르겠으면 작성자가 소스를 열어 두었는지 보세요. 소스가 있고 구조가 읽히면 적어도 스스로 판…", "w": 86}]};
 const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本页由脚本从 Markdown 生成", "nav": {"head": "小标题", "code": "代码", "warn": "警示", "text": "正文", "open": "本篇导航"}}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Generated from Markdown by script", "nav": {"head": "Heading", "code": "Code", "warn": "Warning", "text": "Text", "open": "On this page"}}, "ru": {"back": "← Все статьи", "home": "← Главная", "all": "Все статьи", "none": "Статей пока нет.", "title": "Статьи", "talk": "Комментарии", "updated": "Опубликовано", "more": "Читать", "sun": "Авторство:", "switcher": "Язык", "by": {"me": "Автор: micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Страница собрана из Markdown скриптом", "nav": {"head": "Заголовок", "code": "Код", "warn": "Важно", "text": "Текст", "open": "Навигация"}}, "ja": {"back": "← 記事一覧", "home": "← ホーム", "all": "記事一覧", "none": "記事はまだありません。", "title": "記事", "talk": "コメント", "updated": "公開", "more": "読む", "sun": "署名：", "switcher": "言語", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本ページは Markdown からスクリプトで生成", "nav": {"head": "見出し", "code": "コード", "warn": "注意", "text": "本文", "open": "この記事の目次"}}, "ko": {"back": "← 글 목록", "home": "← 홈", "all": "글 목록", "none": "아직 글이 없습니다.", "title": "글", "talk": "댓글", "updated": "게시", "more": "읽기", "sun": "署名:", "switcher": "언어", "by": {"me": "글 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "이 페이지는 Markdown에서 스크립트로 생성", "nav": {"head": "소제목", "code": "코드", "warn": "경고", "text": "본문", "open": "이 글의 목차"}}};
@@ -462,6 +491,7 @@ function apply(){
   const p2 = pick();
   document.documentElement.lang = LOCALE[p2] || "zh-CN";
   buildNav();
+  if(window.__topsUpd) window.__topsUpd();
 }
 document.getElementById("langs").addEventListener("click", e => {
   const b = e.target.closest(".lang"); if(!b) return;
@@ -571,27 +601,56 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeSheet(); hideCard(); } });
 apply();
+/* 阅读进度环 + 回到顶部 */
+(function(){
+  var btn = document.getElementById("tops"), fg = document.getElementById("tkfg");
+  if(!btn || !fg) return;
+  var LEN = 119.4, tick = 0;
+  function upd(){
+    tick = 0;
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 8 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
+    fg.style.strokeDashoffset = (LEN * (1 - p)).toFixed(1);
+    btn.classList.toggle("on", h.scrollTop > 240);
+  }
+  function kick(){ if(!tick) tick = requestAnimationFrame(upd); }
+  window.addEventListener("scroll", kick, {passive: true});
+  window.addEventListener("resize", kick);
+  btn.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  window.__topsUpd = kick;
+  upd();
+})();
 /* 流光：光斑跟着指针或手指的真实轨迹走 */
 (function(){
   var SEL = "article .card, a.post";
   var card = null, finger = null, raf = 0, fadeT = 0;
+  var TILT = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? 0 : 5;
   function cardAt(x, y){
     var el = document.elementFromPoint(x, y);
     return el && el.closest ? el.closest(SEL) : null;
   }
   function paint(c, x, y){
     var r = c.getBoundingClientRect();
-    c.style.setProperty("--mx", (x - r.left) + "px");
-    c.style.setProperty("--my", (y - r.top) + "px");
+    var px = x - r.left, py = y - r.top;
+    c.style.setProperty("--mx", px + "px");
+    c.style.setProperty("--my", py + "px");
+    c.style.setProperty("--ry", (((px / r.width) - .5) * TILT).toFixed(2) + "deg");
+    c.style.setProperty("--rx", (((py / r.height) - .5) * -TILT).toFixed(2) + "deg");
+  }
+  function untilt(c){
+    if(!c) return;
+    c.style.setProperty("--rx", "0deg");
+    c.style.setProperty("--ry", "0deg");
   }
   function hold(c){
     if(!c || c === card) return;
-    if(card) card.classList.remove("lit");
+    if(card){ card.classList.remove("lit"); untilt(card); }
     card = c; c.classList.add("lit");
   }
   function fadeOut(){
     clearTimeout(fadeT);
-    fadeT = setTimeout(function(){ if(card){ card.classList.remove("lit"); card = null; } }, 600);
+    fadeT = setTimeout(function(){ if(card){ card.classList.remove("lit"); untilt(card); card = null; } }, 600);
   }
   document.addEventListener("pointermove", function(e){
     if(e.pointerType === "touch") return;
@@ -603,7 +662,7 @@ apply();
     if(e.pointerType === "touch") return;
     var c = e.target.closest && e.target.closest(SEL);
     if(!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
-    fadeOut();
+    untilt(c); fadeOut();
   }, {passive: true});
   function loop(){
     raf = 0;
@@ -621,8 +680,8 @@ apply();
     var t = e.touches[0]; if(!t) return;
     finger = {x: t.clientX, y: t.clientY}; kick();
   }, {passive: true});
-  document.addEventListener("touchend", function(){ finger = null; fadeOut(); }, {passive: true});
-  document.addEventListener("touchcancel", function(){ finger = null; fadeOut(); }, {passive: true});
+  document.addEventListener("touchend", function(){ finger = null; untilt(card); fadeOut(); }, {passive: true});
+  document.addEventListener("touchcancel", function(){ finger = null; untilt(card); fadeOut(); }, {passive: true});
 })();
 </script>
 </body>
