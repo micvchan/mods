@@ -51,132 +51,223 @@
   article code{font-family:Consolas,monospace;font-size:14px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
   article pre{background:#0b1219;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;margin:0 0 16px}
   article pre code{background:none;padding:0;font-size:13.5px;line-height:1.6}
-  article .card{border:1px solid var(--line);border-radius:10px;background:#0f1922;padding:10px 14px;margin:0 0 18px}
+  article .card{background:rgba(22,33,43,.55);backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);
+    border:1px solid rgba(255,255,255,.075);border-radius:14px;padding:12px 16px;margin:0 0 18px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -26px rgba(0,0,0,.9)}
   article .card .ct{font-size:12.5px;color:var(--faint);margin:0 0 8px}
   article .card pre{background:none;border:0;padding:0;margin:0}
   article em.hl{font-style:normal;color:#ff7b72;font-weight:600}
-  article img{max-width:100%;border-radius:10px;border:1px solid var(--line);margin:6px 0 16px}
-  .giscus{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;margin-top:26px}
+  article img{max-width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0 16px}
+  .giscus{border:1px solid rgba(255,255,255,.07);border-radius:16px;background:rgba(22,33,43,.55);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 12px;margin-top:26px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
   .netnote{font-size:12.5px;color:var(--faint);line-height:1.75;margin:24px 0 10px;padding:8px 12px;
-    background:rgba(255,255,255,.022);border-left:2px solid #33465a;border-radius:0 6px 6px 0}
+    background:rgba(255,255,255,.022);border-left:2px solid #33465a;border-radius:0 8px 8px 0}
   footer{color:var(--faint);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
-  @media(max-width:660px){ .wrap{padding:12px 14px 44px} h1{font-size:22px} body{font-size:16px} }
+
+  /* 背景光斑：很慢，几乎察觉不到，但截图比纯色活 */
+  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+  .wrap{position:relative;z-index:1}
+  .aurora i{position:absolute;display:block;border-radius:50%;filter:blur(64px);opacity:.7;
+    animation:drift 38s ease-in-out infinite alternate;will-change:transform}
+  .aurora i:nth-child(1){width:54vmax;height:54vmax;left:-16vmax;top:-20vmax;
+    background:radial-gradient(circle,rgba(77,163,255,.34),rgba(77,163,255,0) 68%)}
+  .aurora i:nth-child(2){width:48vmax;height:48vmax;right:-18vmax;top:10vmax;
+    background:radial-gradient(circle,rgba(185,140,255,.26),rgba(185,140,255,0) 68%);
+    animation-duration:46s;animation-delay:-13s}
+  .aurora i:nth-child(3){width:42vmax;height:42vmax;left:20vmax;bottom:-22vmax;
+    background:radial-gradient(circle,rgba(72,209,164,.20),rgba(72,209,164,0) 68%);
+    animation-duration:54s;animation-delay:-26s}
+  @keyframes drift{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(4vmax,3vmax,0) scale(1.12)}
+    100%{transform:translate3d(-3vmax,5vmax,0) scale(.94)}
+  }
+
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  .v:not([hidden]){animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* 左侧段落导览条 */
+  .navrail{position:fixed;top:50%;transform:translateY(-50%);left:clamp(6px,calc(50% - 470px),300px);
+    display:flex;flex-direction:column;align-items:flex-start;gap:7px;z-index:6;padding:8px 10px 8px 2px;
+    opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .navrail.on{opacity:1;pointer-events:auto}
+  .tick{height:2px;min-width:6px;border:0;padding:0;background:#3c5165;border-radius:99px;cursor:pointer;
+    opacity:.55;transition:width .24s cubic-bezier(.2,.9,.3,1.3),height .24s,background .2s,opacity .2s}
+  .tick:hover{opacity:1;background:#7f9ab3}
+  .tick.act{background:var(--blue);opacity:1;height:3px}
+  .tick.t-code.act{background:var(--green)}
+  .tick.t-warn.act{background:#ff7b72}
+  .navcard{position:fixed;z-index:60;max-width:280px;padding:10px 13px;border-radius:13px;
+    background:rgba(16,24,32,.94);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);
+    border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 44px -20px rgba(0,0,0,.9);
+    opacity:0;pointer-events:none;transform:translateX(-6px) scale(.94);transform-origin:left center;
+    transition:opacity .16s ease,transform .24s cubic-bezier(.2,.9,.3,1.3)}
+  .navcard.on{opacity:1;transform:translateX(0) scale(1)}
+  .navcard .k{display:flex;align-items:center;gap:6px;font-size:11px;color:#8fb4d4;letter-spacing:.3px;margin-bottom:5px}
+  .navcard .k i{width:6px;height:6px;border-radius:99px;background:var(--blue);flex:none}
+  .navcard .k i.d-code{background:var(--green)}
+  .navcard .k i.d-warn{background:#ff7b72}
+  .navcard .k i.d-text{background:#7f9ab3}
+  .navcard .x{font-size:13px;line-height:1.6;color:#ccdbe8}
+
+  /* 窄屏：顶部进度条 + 展开列表 */
+  .navtop{display:none;position:sticky;top:0;z-index:9;margin:-8px -20px 14px;
+    background:rgba(13,21,29,.88);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.06)}
+  .navtop button{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:var(--dim);
+    font:inherit;font-size:12.5px;padding:9px 20px;cursor:pointer;text-align:left}
+  .navtop .lbl{color:var(--faint);flex:none}
+  .navtop #navnow{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c9d8e5}
+  .navtop .chev{color:var(--faint);transition:transform .25s ease}
+  body.sheet .navtop .chev{transform:rotate(180deg)}
+  .navtop .pg{height:2px;background:rgba(255,255,255,.05)}
+  .navtop .pg b{display:block;height:100%;width:0;background:linear-gradient(90deg,#4da3ff,#b98cff);
+    transition:width .12s linear}
+  .navsheet{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:62vh;overflow:auto;
+    padding:12px 16px 22px;background:rgba(16,24,32,.93);backdrop-filter:blur(24px) saturate(1.2);
+    -webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(255,255,255,.08);border-radius:20px 20px 0 0;
+    transform:translateY(102%);transition:transform .34s cubic-bezier(.2,.9,.25,1.04);
+    box-shadow:0 -24px 60px -24px rgba(0,0,0,.95)}
+  body.sheet .navsheet{transform:none}
+  .nsitem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;
+    border-bottom:1px solid rgba(255,255,255,.05);padding:11px 4px;color:#c9d8e5;font:inherit;font-size:13.5px;
+    line-height:1.55;cursor:pointer}
+  .nsitem:last-child{border-bottom:0}
+  .nsitem .k{color:var(--faint);font-size:11.5px;min-width:54px;flex:none;padding-top:2px}
+
+  @media(max-width:899px){ .navrail{display:none} .navtop{display:block} }
+  .navtop[hidden]{display:none!important}
+  @media(max-width:660px){ .wrap{padding:12px 14px 44px} h1{font-size:22px} body{font-size:16px}
+    .navtop{margin:-8px -14px 12px} .aurora i{filter:blur(48px)} }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .aurora i{animation:none}
+    .v:not([hidden]){animation:none}
+    .tick,.navcard,.navsheet,.navtop .chev,.navtop .pg b{transition:none}
+  }
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wrap">
   <div class="bar">
     <span><a href="https://micvchan.github.io/mods/" id="bl-home">←</a> · <a href="https://micvchan.github.io/mods/posts/" id="bl-all">←</a></span>
     <span class="langs" id="langs"></span>
   </div>
+  <div class="navtop" id="navtop" hidden>
+    <button type="button" id="navbtn"><span class="lbl" id="navlbl"></span><span id="navnow"></span><b class="chev">⌄</b></button>
+    <div class="pg"><b id="navpg"></b></div>
+  </div>
   <section class="v" data-lg="zh" hidden>
   <div class="meta"><span class="col">开发笔记</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
   <h1>1.7 更新后崩了四个地方，我写了四个补丁</h1>
   <p class="summary">生成地图报错、整套补丁没挂上、Giddy-Up 刷 44 条报错、载入地图弹窗，四个坑四个补丁，都是纯外挂，不改别人 dll。</p>
-  <article><p>RimWorld 1.7 上线之后，我自己的存档连着踩了四次错，每次的根因都不一样。这篇把四个补丁的来龙去脉写清楚，方便别人遇到同样的红字时对照。</p>
-<h2><code>SameOrSubclassOf</code> 收到空 Type</h2>
-<p>1.7 生成起始方案的时候，会遍历所有 def 去调 <code>GenTypes.SameOrSubclassOf</code>。只要有一个 def 的 <code>class</code> 字段是空的，这个方法就直接空引用，玩家看到的是「生成地图时出错」。</p>
-<p>修法不碰别人任何文件，只在 Harmony 里挡一层：收到空 <code>Type</code> 时返回 <code>false</code>。另外把 <code>modContentPack</code> 为空的 <code>OptionCategoryDef</code> 挂回 Core，避免选项列表整个不显示。</p>
-<h2>补丁类静态构造抛异常，整套补丁静默失效</h2>
-<p>这个最阴。第三方模组的补丁类静态构造里抛了 <code>TypeInitializationException</code>，Harmony 不会报错中断，而是整套补丁都没挂上，游戏照常进，加的东西全没有。</p>
-<p>现在已知会踩的三个：No Burn Metal（<code>modContentPack</code> 为空直接解引用）、Vanilla Events Expanded（<code>targetTags</code> 为空的 LINQ 谓词）、妖怪村。做法是统一把 <code>modContentPack</code> 为空的 Def 补成 Core 包、给空集合补个空值，对面 dll 一行不动。</p>
-<h2>Giddy-Up 每次启动刷 44 条</h2>
-<p>有模组留下 <code>race</code> 为空的 <code>PawnKindDef</code>，而 <code>BiomeDef.CommonalityOfAnimal</code> 直接读 <code>RaceProps</code>，于是整条野生动物枚举挂掉，骑乘用的生物群系缓存也建不起来。</p>
-<p>补丁把这类定义当作「不产该动物」跳过，同时把 <code>defName</code> 写进日志——哪天作者修了，我能从日志里确认是哪一个。</p>
-<h2>载入地图时的空引用弹窗</h2>
-<p><code>FlushPendingStart</code> 会把 <code>Root_Play_Start</code> 跑两次，两次都往长事件队列排同一个载入回调。第一次正常载入并清空参数，七八秒后第二次轮到时参数已经空了，于是空引用、被错误处理器接住、弹窗。</p>
-<p>修法是把重复排队的回调认出来并丢掉，不拦第一次。</p>
-<h2>一句总结</h2>
-<p>四个补丁共用一条原则，<b>只在系统边界挡，不改别人的 dll，不改存档结构</b>。停用任何一个，游戏立刻回到原版行为。</p>
-<p>后续这几个补丁会单独开页写细节，也会把日志里的判定逻辑贴出来。有想细看的，在下面留言。</p></article>
+  <article><p id="s-zh-1">RimWorld 1.7 上线之后，我自己的存档连着踩了四次错，每次的根因都不一样。这篇把四个补丁的来龙去脉写清楚，方便别人遇到同样的红字时对照。</p>
+<h2 id="s-zh-2"><code>SameOrSubclassOf</code> 收到空 Type</h2>
+<p id="s-zh-3">1.7 生成起始方案的时候，会遍历所有 def 去调 <code>GenTypes.SameOrSubclassOf</code>。只要有一个 def 的 <code>class</code> 字段是空的，这个方法就直接空引用，玩家看到的是「生成地图时出错」。</p>
+<p id="s-zh-4">修法不碰别人任何文件，只在 Harmony 里挡一层：收到空 <code>Type</code> 时返回 <code>false</code>。另外把 <code>modContentPack</code> 为空的 <code>OptionCategoryDef</code> 挂回 Core，避免选项列表整个不显示。</p>
+<h2 id="s-zh-5">补丁类静态构造抛异常，整套补丁静默失效</h2>
+<p id="s-zh-6">这个最阴。第三方模组的补丁类静态构造里抛了 <code>TypeInitializationException</code>，Harmony 不会报错中断，而是整套补丁都没挂上，游戏照常进，加的东西全没有。</p>
+<p id="s-zh-7">现在已知会踩的三个：No Burn Metal（<code>modContentPack</code> 为空直接解引用）、Vanilla Events Expanded（<code>targetTags</code> 为空的 LINQ 谓词）、妖怪村。做法是统一把 <code>modContentPack</code> 为空的 Def 补成 Core 包、给空集合补个空值，对面 dll 一行不动。</p>
+<h2 id="s-zh-8">Giddy-Up 每次启动刷 44 条</h2>
+<p id="s-zh-9">有模组留下 <code>race</code> 为空的 <code>PawnKindDef</code>，而 <code>BiomeDef.CommonalityOfAnimal</code> 直接读 <code>RaceProps</code>，于是整条野生动物枚举挂掉，骑乘用的生物群系缓存也建不起来。</p>
+<p id="s-zh-10">补丁把这类定义当作「不产该动物」跳过，同时把 <code>defName</code> 写进日志——哪天作者修了，我能从日志里确认是哪一个。</p>
+<h2 id="s-zh-11">载入地图时的空引用弹窗</h2>
+<p id="s-zh-12"><code>FlushPendingStart</code> 会把 <code>Root_Play_Start</code> 跑两次，两次都往长事件队列排同一个载入回调。第一次正常载入并清空参数，七八秒后第二次轮到时参数已经空了，于是空引用、被错误处理器接住、弹窗。</p>
+<p id="s-zh-13">修法是把重复排队的回调认出来并丢掉，不拦第一次。</p>
+<h2 id="s-zh-14">一句总结</h2>
+<p id="s-zh-15">四个补丁共用一条原则，<b>只在系统边界挡，不改别人的 dll，不改存档结构</b>。停用任何一个，游戏立刻回到原版行为。</p>
+<p id="s-zh-16">后续这几个补丁会单独开页写细节，也会把日志里的判定逻辑贴出来。有想细看的，在下面留言。</p></article>
   <p class="netnote"></p>
 </section>
 <section class="v" data-lg="en" hidden>
   <div class="meta"><span class="col">Dev notes</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
   <h1>Four crashes after 1.7, four patches I wrote for them</h1>
   <p class="summary">Map generation throwing, an entire patch set silently not loading, Giddy-Up spamming 44 errors, and a null-reference popup on map load. Four bugs, four patches, all external, no one else&#x27;s DLL touched.</p>
-  <article><p>After RimWorld 1.7 landed, my own saves hit four different errors, each with a different root cause. This post lays out all four so anyone seeing the same red text has something to compare against.</p>
-<h2><code>SameOrSubclassOf</code> receiving a null Type</h2>
-<p>When 1.7 generates the starting scenario it walks every def and calls <code>GenTypes.SameOrSubclassOf</code>. If any def has an empty <code>class</code> field, that call throws a null reference, and what the player sees is &quot;error while generating map&quot;.</p>
-<p>The fix touches no one else&#x27;s files — it just puts a guard in Harmony: return <code>false</code> when handed a null <code>Type</code>. It also reattaches <code>OptionCategoryDef</code>s with an empty <code>modContentPack</code> back to Core, otherwise the whole options list disappears.</p>
-<h2>A static constructor in a patch class throwing, the entire patch set goes silent</h2>
-<p>This one is the nastiest. A third-party mod&#x27;s patch class threw <code>TypeInitializationException</code> in its static constructor. Harmony doesn&#x27;t abort loudly; the whole patch set simply doesn&#x27;t get applied. The game boots fine, and none of the added content is there.</p>
-<p>Three known offenders: No Burn Metal (dereferences an empty <code>modContentPack</code>), Vanilla Events Expanded (a LINQ predicate over an empty <code>targetTags</code>), and Yokai Village. The approach: fill empty <code>modContentPack</code> back to Core, give empty collections an empty value, and leave the other DLL untouched.</p>
-<h2>Giddy-Up printing 44 lines on every launch</h2>
-<p>Some mod leaves <code>PawnKindDef</code>s with an empty <code>race</code>, and <code>BiomeDef.CommonalityOfAnimal</code> reads <code>RaceProps</code> directly. The whole wildlife enumeration falls over, and the biome cache Giddy-Up uses for riding never gets built.</p>
-<p>The patch treats those defs as &quot;this animal doesn&#x27;t spawn here&quot; and skips them, while writing the <code>defName</code> into the log — so when the author fixes it, I can tell from the log which one it was.</p>
-<h2>A null-reference popup on map load</h2>
-<p><code>FlushPendingStart</code> runs <code>Root_Play_Start</code> twice, and both runs enqueue the same load callback into the long-event queue. The first one loads normally and clears its arguments; seven or eight seconds later the second one fires with nothing left, throws, gets caught by the error handler, and pops a dialog.</p>
-<p>The fix identifies the duplicate enqueue and drops it, without blocking the first one.</p>
-<h2>The one-line summary</h2>
-<p>All four patches share a single rule: <b>guard at the system boundary, don&#x27;t modify anyone&#x27;s DLL, don&#x27;t change save structure</b>. Disable any of them and the game is back to vanilla behaviour immediately.</p>
-<p>Each patch will get its own page with the details later, including the decision logic that reads the log. If you want a closer look at any of them, leave a comment below.</p></article>
+  <article><p id="s-en-1">After RimWorld 1.7 landed, my own saves hit four different errors, each with a different root cause. This post lays out all four so anyone seeing the same red text has something to compare against.</p>
+<h2 id="s-en-2"><code>SameOrSubclassOf</code> receiving a null Type</h2>
+<p id="s-en-3">When 1.7 generates the starting scenario it walks every def and calls <code>GenTypes.SameOrSubclassOf</code>. If any def has an empty <code>class</code> field, that call throws a null reference, and what the player sees is &quot;error while generating map&quot;.</p>
+<p id="s-en-4">The fix touches no one else&#x27;s files — it just puts a guard in Harmony: return <code>false</code> when handed a null <code>Type</code>. It also reattaches <code>OptionCategoryDef</code>s with an empty <code>modContentPack</code> back to Core, otherwise the whole options list disappears.</p>
+<h2 id="s-en-5">A static constructor in a patch class throwing, the entire patch set goes silent</h2>
+<p id="s-en-6">This one is the nastiest. A third-party mod&#x27;s patch class threw <code>TypeInitializationException</code> in its static constructor. Harmony doesn&#x27;t abort loudly; the whole patch set simply doesn&#x27;t get applied. The game boots fine, and none of the added content is there.</p>
+<p id="s-en-7">Three known offenders: No Burn Metal (dereferences an empty <code>modContentPack</code>), Vanilla Events Expanded (a LINQ predicate over an empty <code>targetTags</code>), and Yokai Village. The approach: fill empty <code>modContentPack</code> back to Core, give empty collections an empty value, and leave the other DLL untouched.</p>
+<h2 id="s-en-8">Giddy-Up printing 44 lines on every launch</h2>
+<p id="s-en-9">Some mod leaves <code>PawnKindDef</code>s with an empty <code>race</code>, and <code>BiomeDef.CommonalityOfAnimal</code> reads <code>RaceProps</code> directly. The whole wildlife enumeration falls over, and the biome cache Giddy-Up uses for riding never gets built.</p>
+<p id="s-en-10">The patch treats those defs as &quot;this animal doesn&#x27;t spawn here&quot; and skips them, while writing the <code>defName</code> into the log — so when the author fixes it, I can tell from the log which one it was.</p>
+<h2 id="s-en-11">A null-reference popup on map load</h2>
+<p id="s-en-12"><code>FlushPendingStart</code> runs <code>Root_Play_Start</code> twice, and both runs enqueue the same load callback into the long-event queue. The first one loads normally and clears its arguments; seven or eight seconds later the second one fires with nothing left, throws, gets caught by the error handler, and pops a dialog.</p>
+<p id="s-en-13">The fix identifies the duplicate enqueue and drops it, without blocking the first one.</p>
+<h2 id="s-en-14">The one-line summary</h2>
+<p id="s-en-15">All four patches share a single rule: <b>guard at the system boundary, don&#x27;t modify anyone&#x27;s DLL, don&#x27;t change save structure</b>. Disable any of them and the game is back to vanilla behaviour immediately.</p>
+<p id="s-en-16">Each patch will get its own page with the details later, including the decision logic that reads the log. If you want a closer look at any of them, leave a comment below.</p></article>
   <p class="netnote"></p>
 </section>
 <section class="v" data-lg="ru" hidden>
   <div class="meta"><span class="col">Заметки</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
   <h1>После 1.7 сломалось четыре места, я написал четыре патча</h1>
   <p class="summary">Ошибка при генерации карты, целый набор патчей молча не загрузился, Giddy-Up сыплет 44 ошибками, всплывающее окно при загрузке карты. Четыре ямы, четыре патча, всё снаружи, чужие dll не тронуты.</p>
-  <article><p>После выхода RimWorld 1.7 мой сейв четыре раза подряд поймал ошибку, и каждый раз причина была своя. Здесь я разбираю все четыре патча по порядку, чтобы было с чем сверяться, если увидите такие же красные строки.</p>
-<h2><code>SameOrSubclassOf</code> получает пустой Type</h2>
-<p>Когда 1.7 генерирует стартовый набор, он обходит все def и вызывает <code>GenTypes.SameOrSubclassOf</code>. Достаточно одного def с пустым полем <code>class</code>, и метод падает с null reference. Игрок видит «ошибка при генерации карты».</p>
-<p>Исправление не трогает чужие файлы, только ставит слой в Harmony. На пустой <code>Type</code> возвращаем <code>false</code>. Отдельно возвращаем <code>OptionCategoryDef</code> с пустым <code>modContentPack</code> обратно в Core, иначе список опций пропадает целиком.</p>
-<h2>Статический конструктор в классе патча бросает исключение, весь набор патчей молча не работает</h2>
-<p>Это самое неприятное. В статическом конструкторе класса патча чужого мода вылетает <code>TypeInitializationException</code>, Harmony не прерывается с ошибкой, а весь набор патчей просто не подключается. Игра запускается как обычно, добавленного нет ничего.</p>
-<p>Известных три: No Burn Metal (разыменование пустого <code>modContentPack</code>), Vanilla Events Expanded (LINQ по пустому <code>targetTags</code>) и 妖怪村. Лечим одинаково. Def с пустым <code>modContentPack</code> привязываем к пакету Core, пустым коллекциям подставляем значение. В чужой dll не правим ни строки.</p>
-<h2>Giddy-Up пишет 44 строки при каждом запуске</h2>
-<p>Один мод оставляет <code>PawnKindDef</code> с пустым <code>race</code>, а <code>BiomeDef.CommonalityOfAnimal</code> читает <code>RaceProps</code> напрямую. В итоге весь перебор диких животных падает, и кеш биомов для верховой езды не строится.</p>
-<p>Патч считает такие определения «этого животного здесь нет» и пропускает, а <code>defName</code> пишет в лог. Когда автор починит, я по логу пойму, какой именно.</p>
-<h2>Пустое всплывающее окно при загрузке карты</h2>
-<p><code>FlushPendingStart</code> запускает <code>Root_Play_Start</code> дважды, и оба раза в длинную очередь событий ставится один и тот же колбэк загрузки. Первый раз карта грузится нормально и аргументы очищаются. Через семь-восемь секунд приходит второй, аргументы уже пустые, отсюда null reference, его ловит обработчик и показывает окно.</p>
-<p>Лечим так. Узнаём повторно поставленный колбэк и выбрасываем его, первый не трогаем.</p>
-<h2>Одной строкой</h2>
-<p>Все четыре патча держатся одного правила, <b>стоять только на границе системы, не трогать чужие dll, не трогать структуру сейва</b>. Отключите любой из них, игра сразу вернётся к ванильному поведению.</p>
-<p>Позже сделаю отдельные страницы по каждому патчу с деталями и выложу логику проверок из лога. Кому интересно, пишите в комментариях.</p></article>
+  <article><p id="s-ru-1">После выхода RimWorld 1.7 мой сейв четыре раза подряд поймал ошибку, и каждый раз причина была своя. Здесь я разбираю все четыре патча по порядку, чтобы было с чем сверяться, если увидите такие же красные строки.</p>
+<h2 id="s-ru-2"><code>SameOrSubclassOf</code> получает пустой Type</h2>
+<p id="s-ru-3">Когда 1.7 генерирует стартовый набор, он обходит все def и вызывает <code>GenTypes.SameOrSubclassOf</code>. Достаточно одного def с пустым полем <code>class</code>, и метод падает с null reference. Игрок видит «ошибка при генерации карты».</p>
+<p id="s-ru-4">Исправление не трогает чужие файлы, только ставит слой в Harmony. На пустой <code>Type</code> возвращаем <code>false</code>. Отдельно возвращаем <code>OptionCategoryDef</code> с пустым <code>modContentPack</code> обратно в Core, иначе список опций пропадает целиком.</p>
+<h2 id="s-ru-5">Статический конструктор в классе патча бросает исключение, весь набор патчей молча не работает</h2>
+<p id="s-ru-6">Это самое неприятное. В статическом конструкторе класса патча чужого мода вылетает <code>TypeInitializationException</code>, Harmony не прерывается с ошибкой, а весь набор патчей просто не подключается. Игра запускается как обычно, добавленного нет ничего.</p>
+<p id="s-ru-7">Известных три: No Burn Metal (разыменование пустого <code>modContentPack</code>), Vanilla Events Expanded (LINQ по пустому <code>targetTags</code>) и 妖怪村. Лечим одинаково. Def с пустым <code>modContentPack</code> привязываем к пакету Core, пустым коллекциям подставляем значение. В чужой dll не правим ни строки.</p>
+<h2 id="s-ru-8">Giddy-Up пишет 44 строки при каждом запуске</h2>
+<p id="s-ru-9">Один мод оставляет <code>PawnKindDef</code> с пустым <code>race</code>, а <code>BiomeDef.CommonalityOfAnimal</code> читает <code>RaceProps</code> напрямую. В итоге весь перебор диких животных падает, и кеш биомов для верховой езды не строится.</p>
+<p id="s-ru-10">Патч считает такие определения «этого животного здесь нет» и пропускает, а <code>defName</code> пишет в лог. Когда автор починит, я по логу пойму, какой именно.</p>
+<h2 id="s-ru-11">Пустое всплывающее окно при загрузке карты</h2>
+<p id="s-ru-12"><code>FlushPendingStart</code> запускает <code>Root_Play_Start</code> дважды, и оба раза в длинную очередь событий ставится один и тот же колбэк загрузки. Первый раз карта грузится нормально и аргументы очищаются. Через семь-восемь секунд приходит второй, аргументы уже пустые, отсюда null reference, его ловит обработчик и показывает окно.</p>
+<p id="s-ru-13">Лечим так. Узнаём повторно поставленный колбэк и выбрасываем его, первый не трогаем.</p>
+<h2 id="s-ru-14">Одной строкой</h2>
+<p id="s-ru-15">Все четыре патча держатся одного правила, <b>стоять только на границе системы, не трогать чужие dll, не трогать структуру сейва</b>. Отключите любой из них, игра сразу вернётся к ванильному поведению.</p>
+<p id="s-ru-16">Позже сделаю отдельные страницы по каждому патчу с деталями и выложу логику проверок из лога. Кому интересно, пишите в комментариях.</p></article>
   <p class="netnote"></p>
 </section>
 <section class="v" data-lg="ja" hidden>
   <div class="meta"><span class="col">開発メモ</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
   <h1>1.7 アップデートで4か所壊れたので、4つのパッチを書いた</h1>
   <p class="summary">マップ生成のエラー、パッチ一式が黙って読み込まれない、Giddy-Up が毎回44行のエラー、マップ読み込み時のポップアップ。4つの穴に4つのパッチ、どれも外付けで、他所の dll は触っていない。</p>
-  <article><p>RimWorld 1.7 が公開されてから、自分のセーブで4回続けてエラーを踏みました。原因は毎回違います。ここでは4つのパッチを順に書いておくので、同じ赤い行が出たときの照合に使ってください。</p>
-<h2><code>SameOrSubclassOf</code> に空の Type が渡ってくる</h2>
-<p>1.7 が初期構成を作るとき、すべての def を回って <code>GenTypes.SameOrSubclassOf</code> を呼びます。<code>class</code> フィールドが空の def が1つでもあると、その場で null 参照になり、プレイヤーには「マップ生成中のエラー」と出ます。</p>
-<p>直し方は他所のファイルを一切触らず、Harmony で一段だけ挟む形です。空の <code>Type</code> が来たら <code>false</code> を返します。あわせて <code>modContentPack</code> が空の <code>OptionCategoryDef</code> を Core に戻します。そうしないとオプション一覧が丸ごと出なくなります。</p>
-<h2>パッチクラスの静的コンストラクタが例外を投げると、パッチ一式が黙って無効になる</h2>
-<p>これが一番たちが悪い。他社 mod のパッチクラスの静的コンストラクタで <code>TypeInitializationException</code> が出ると、Harmony はエラーで止まらず、パッチ一式が読み込まれないままゲームは普通に起動します。追加されたものは何もありません。</p>
-<p>いま分かっているのは3つ。No Burn Metal（空の <code>modContentPack</code> をそのまま参照）、Vanilla Events Expanded（空の <code>targetTags</code> に対する LINQ）、妖怪村です。扱いは共通で、<code>modContentPack</code> が空の Def に Core パッケージを入れ、空のコレクションには値を入れます。相手の dll は一行も触りません。</p>
-<h2>Giddy-Up が起動のたびに44行出す</h2>
-<p>ある mod が <code>race</code> の空の <code>PawnKindDef</code> を残していて、<code>BiomeDef.CommonalityOfAnimal</code> が <code>RaceProps</code> を直接読むため、野生動物の列挙ごと落ちます。騎乗用のバイオームキャッシュも作れません。</p>
-<p>パッチはそういう定義を「その動物は出ない」として飛ばし、<code>defName</code> をログに書きます。作者が直したときに、ログでどれだったか確認できます。</p>
-<h2>マップ読み込み時の null 参照ポップアップ</h2>
-<p><code>FlushPendingStart</code> は <code>Root_Play_Start</code> を2回走らせ、どちらも同じ読み込みコールバックを長いイベントキューに入れます。1回目は普通に読み込んで引数を空にし、7、8秒後に2回目が来たときには引数が空です。そこで null 参照になり、エラーハンドラに拾われてポップアップが出ます。</p>
-<p>直し方は、二重に入ったコールバックを見分けて捨てるだけです。1回目は止めません。</p>
-<h2>ひとことで</h2>
-<p>4つのパッチは同じ原則で動いています。<b>システムの境界でだけ止める、他所の dll は変えない、セーブ構造も変えない</b>。どれか1つを切れば、ゲームはすぐ元の挙動に戻ります。</p>
-<p>この先、それぞれのパッチは個別ページで細部を書き、ログ側の判定ロジックも載せます。詳しく見たい人は下にコメントしてください。</p></article>
+  <article><p id="s-ja-1">RimWorld 1.7 が公開されてから、自分のセーブで4回続けてエラーを踏みました。原因は毎回違います。ここでは4つのパッチを順に書いておくので、同じ赤い行が出たときの照合に使ってください。</p>
+<h2 id="s-ja-2"><code>SameOrSubclassOf</code> に空の Type が渡ってくる</h2>
+<p id="s-ja-3">1.7 が初期構成を作るとき、すべての def を回って <code>GenTypes.SameOrSubclassOf</code> を呼びます。<code>class</code> フィールドが空の def が1つでもあると、その場で null 参照になり、プレイヤーには「マップ生成中のエラー」と出ます。</p>
+<p id="s-ja-4">直し方は他所のファイルを一切触らず、Harmony で一段だけ挟む形です。空の <code>Type</code> が来たら <code>false</code> を返します。あわせて <code>modContentPack</code> が空の <code>OptionCategoryDef</code> を Core に戻します。そうしないとオプション一覧が丸ごと出なくなります。</p>
+<h2 id="s-ja-5">パッチクラスの静的コンストラクタが例外を投げると、パッチ一式が黙って無効になる</h2>
+<p id="s-ja-6">これが一番たちが悪い。他社 mod のパッチクラスの静的コンストラクタで <code>TypeInitializationException</code> が出ると、Harmony はエラーで止まらず、パッチ一式が読み込まれないままゲームは普通に起動します。追加されたものは何もありません。</p>
+<p id="s-ja-7">いま分かっているのは3つ。No Burn Metal（空の <code>modContentPack</code> をそのまま参照）、Vanilla Events Expanded（空の <code>targetTags</code> に対する LINQ）、妖怪村です。扱いは共通で、<code>modContentPack</code> が空の Def に Core パッケージを入れ、空のコレクションには値を入れます。相手の dll は一行も触りません。</p>
+<h2 id="s-ja-8">Giddy-Up が起動のたびに44行出す</h2>
+<p id="s-ja-9">ある mod が <code>race</code> の空の <code>PawnKindDef</code> を残していて、<code>BiomeDef.CommonalityOfAnimal</code> が <code>RaceProps</code> を直接読むため、野生動物の列挙ごと落ちます。騎乗用のバイオームキャッシュも作れません。</p>
+<p id="s-ja-10">パッチはそういう定義を「その動物は出ない」として飛ばし、<code>defName</code> をログに書きます。作者が直したときに、ログでどれだったか確認できます。</p>
+<h2 id="s-ja-11">マップ読み込み時の null 参照ポップアップ</h2>
+<p id="s-ja-12"><code>FlushPendingStart</code> は <code>Root_Play_Start</code> を2回走らせ、どちらも同じ読み込みコールバックを長いイベントキューに入れます。1回目は普通に読み込んで引数を空にし、7、8秒後に2回目が来たときには引数が空です。そこで null 参照になり、エラーハンドラに拾われてポップアップが出ます。</p>
+<p id="s-ja-13">直し方は、二重に入ったコールバックを見分けて捨てるだけです。1回目は止めません。</p>
+<h2 id="s-ja-14">ひとことで</h2>
+<p id="s-ja-15">4つのパッチは同じ原則で動いています。<b>システムの境界でだけ止める、他所の dll は変えない、セーブ構造も変えない</b>。どれか1つを切れば、ゲームはすぐ元の挙動に戻ります。</p>
+<p id="s-ja-16">この先、それぞれのパッチは個別ページで細部を書き、ログ側の判定ロジックも載せます。詳しく見たい人は下にコメントしてください。</p></article>
   <p class="netnote"></p>
 </section>
 <section class="v" data-lg="ko" hidden>
   <div class="meta"><span class="col">개발 노트</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
   <h1>1.7 업데이트 뒤 네 군데가 깨져서, 패치 네 개를 썼다</h1>
   <p class="summary">맵 생성 오류, 패치 묶음이 조용히 안 붙는 문제, Giddy-Up이 매번 44줄 오류, 맵 로딩 시 널 참조 팝업. 네 구멍에 패치 네 개, 전부 외부에서만 처리하고 남의 dll은 건드리지 않았다.</p>
-  <article><p>RimWorld 1.7이 나온 뒤로 제 세이브에서 오류를 네 번 연달아 밟았습니다. 원인은 매번 달랐습니다. 여기서 네 패치를 차례로 정리해 두니 같은 빨간 줄을 만났을 때 대조해 보세요.</p>
-<h2><code>SameOrSubclassOf</code>에 빈 Type이 들어온다</h2>
-<p>1.7이 시작 구성을 만들 때 모든 def를 돌면서 <code>GenTypes.SameOrSubclassOf</code>를 호출합니다. <code>class</code> 필드가 빈 def가 하나라도 있으면 그 자리에서 널 참조가 나고, 플레이어에게는 &quot;맵 생성 중 오류&quot;로 보입니다.</p>
-<p>고치는 방식은 남의 파일을 하나도 건드리지 않고 Harmony에 한 겹만 두는 것입니다. 빈 <code>Type</code>이 오면 <code>false</code>를 돌려줍니다. 함께 <code>modContentPack</code>이 빈 <code>OptionCategoryDef</code>를 Core로 되돌립니다. 그러지 않으면 옵션 목록이 통째로 사라집니다.</p>
-<h2>패치 클래스의 정적 생성자가 예외를 던지면 패치 묶음이 조용히 죽는다</h2>
-<p>이게 제일 고약합니다. 다른 모드의 패치 클래스 정적 생성자에서 <code>TypeInitializationException</code>이 나면 Harmony는 오류로 멈추지 않고 패치 묶음을 아예 붙이지 않습니다. 게임은 평소처럼 켜지고, 더해진 것은 없습니다.</p>
-<p>지금까지 확인된 셋은 No Burn Metal(빈 <code>modContentPack</code>을 그대로 역참조), Vanilla Events Expanded(빈 <code>targetTags</code>에 대한 LINQ), 妖怪村입니다. 처리는 같습니다. <code>modContentPack</code>이 빈 Def에 Core 패키지를 넣고, 빈 컬렉션에는 값을 넣습니다. 상대 dll은 한 줄도 고치지 않습니다.</p>
-<h2>Giddy-Up이 켤 때마다 44줄을 뱉는다</h2>
-<p>어떤 모드가 <code>race</code>가 빈 <code>PawnKindDef</code>를 남기고, <code>BiomeDef.CommonalityOfAnimal</code>이 <code>RaceProps</code>를 바로 읽어서 야생 동물 열거가 통째로 죽습니다. 승마용 바이옴 캐시도 만들어지지 않습니다.</p>
-<p>패치는 그런 정의를 &quot;여기엔 그 동물이 안 나온다&quot;로 보고 건너뛰고, <code>defName</code>을 로그에 남깁니다. 나중에 작성자가 고치면 로그로 어느 것이었는지 확인할 수 있습니다.</p>
-<h2>맵을 불러올 때 뜨는 널 참조 팝업</h2>
-<p><code>FlushPendingStart</code>는 <code>Root_Play_Start</code>를 두 번 돌리고, 두 번 다 같은 로딩 콜백을 긴 이벤트 큐에 넣습니다. 첫 번째는 정상적으로 불러오고 인자를 비웁니다. 칠팔 초 뒤 두 번째 차례에는 인자가 이미 비어 있어 널 참조가 나고, 오류 처리기가 받아 팝업을 띄웁니다.</p>
-<p>고치는 방식은 중복으로 들어간 콜백을 알아보고 버리는 것입니다. 첫 번째는 막지 않습니다.</p>
-<h2>한 줄 정리</h2>
-<p>네 패치는 같은 원칙을 씁니다. <b>시스템 경계에서만 막고, 남의 dll은 바꾸지 않고, 세이브 구조도 바꾸지 않는다</b>. 하나라도 끄면 게임은 바로 원래 동작으로 돌아갑니다.</p>
-<p>앞으로 패치마다 개별 페이지로 세부를 쓰고, 로그 쪽 판정 로직도 올릴 예정입니다. 자세히 보고 싶으면 아래에 댓글 남겨 주세요.</p></article>
+  <article><p id="s-ko-1">RimWorld 1.7이 나온 뒤로 제 세이브에서 오류를 네 번 연달아 밟았습니다. 원인은 매번 달랐습니다. 여기서 네 패치를 차례로 정리해 두니 같은 빨간 줄을 만났을 때 대조해 보세요.</p>
+<h2 id="s-ko-2"><code>SameOrSubclassOf</code>에 빈 Type이 들어온다</h2>
+<p id="s-ko-3">1.7이 시작 구성을 만들 때 모든 def를 돌면서 <code>GenTypes.SameOrSubclassOf</code>를 호출합니다. <code>class</code> 필드가 빈 def가 하나라도 있으면 그 자리에서 널 참조가 나고, 플레이어에게는 &quot;맵 생성 중 오류&quot;로 보입니다.</p>
+<p id="s-ko-4">고치는 방식은 남의 파일을 하나도 건드리지 않고 Harmony에 한 겹만 두는 것입니다. 빈 <code>Type</code>이 오면 <code>false</code>를 돌려줍니다. 함께 <code>modContentPack</code>이 빈 <code>OptionCategoryDef</code>를 Core로 되돌립니다. 그러지 않으면 옵션 목록이 통째로 사라집니다.</p>
+<h2 id="s-ko-5">패치 클래스의 정적 생성자가 예외를 던지면 패치 묶음이 조용히 죽는다</h2>
+<p id="s-ko-6">이게 제일 고약합니다. 다른 모드의 패치 클래스 정적 생성자에서 <code>TypeInitializationException</code>이 나면 Harmony는 오류로 멈추지 않고 패치 묶음을 아예 붙이지 않습니다. 게임은 평소처럼 켜지고, 더해진 것은 없습니다.</p>
+<p id="s-ko-7">지금까지 확인된 셋은 No Burn Metal(빈 <code>modContentPack</code>을 그대로 역참조), Vanilla Events Expanded(빈 <code>targetTags</code>에 대한 LINQ), 妖怪村입니다. 처리는 같습니다. <code>modContentPack</code>이 빈 Def에 Core 패키지를 넣고, 빈 컬렉션에는 값을 넣습니다. 상대 dll은 한 줄도 고치지 않습니다.</p>
+<h2 id="s-ko-8">Giddy-Up이 켤 때마다 44줄을 뱉는다</h2>
+<p id="s-ko-9">어떤 모드가 <code>race</code>가 빈 <code>PawnKindDef</code>를 남기고, <code>BiomeDef.CommonalityOfAnimal</code>이 <code>RaceProps</code>를 바로 읽어서 야생 동물 열거가 통째로 죽습니다. 승마용 바이옴 캐시도 만들어지지 않습니다.</p>
+<p id="s-ko-10">패치는 그런 정의를 &quot;여기엔 그 동물이 안 나온다&quot;로 보고 건너뛰고, <code>defName</code>을 로그에 남깁니다. 나중에 작성자가 고치면 로그로 어느 것이었는지 확인할 수 있습니다.</p>
+<h2 id="s-ko-11">맵을 불러올 때 뜨는 널 참조 팝업</h2>
+<p id="s-ko-12"><code>FlushPendingStart</code>는 <code>Root_Play_Start</code>를 두 번 돌리고, 두 번 다 같은 로딩 콜백을 긴 이벤트 큐에 넣습니다. 첫 번째는 정상적으로 불러오고 인자를 비웁니다. 칠팔 초 뒤 두 번째 차례에는 인자가 이미 비어 있어 널 참조가 나고, 오류 처리기가 받아 팝업을 띄웁니다.</p>
+<p id="s-ko-13">고치는 방식은 중복으로 들어간 콜백을 알아보고 버리는 것입니다. 첫 번째는 막지 않습니다.</p>
+<h2 id="s-ko-14">한 줄 정리</h2>
+<p id="s-ko-15">네 패치는 같은 원칙을 씁니다. <b>시스템 경계에서만 막고, 남의 dll은 바꾸지 않고, 세이브 구조도 바꾸지 않는다</b>. 하나라도 끄면 게임은 바로 원래 동작으로 돌아갑니다.</p>
+<p id="s-ko-16">앞으로 패치마다 개별 페이지로 세부를 쓰고, 로그 쪽 판정 로직도 올릴 예정입니다. 자세히 보고 싶으면 아래에 댓글 남겨 주세요.</p></article>
   <p class="netnote"></p>
 </section>
   <div class="giscus">
@@ -189,8 +280,12 @@
   </div>
   <footer>micvchan · <span id="ft-gen"></span></footer>
 </div>
+<div class="navrail" id="navrail" aria-hidden="true"></div>
+<div class="navcard" id="navcard" role="tooltip"></div>
+<div class="navsheet" id="navsheet"></div>
 <script>
-const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本页由脚本从 Markdown 生成"}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Generated from Markdown by script"}, "ru": {"back": "← Все статьи", "home": "← Главная", "all": "Все статьи", "none": "Статей пока нет.", "title": "Статьи", "talk": "Комментарии", "updated": "Опубликовано", "more": "Читать", "sun": "Авторство:", "switcher": "Язык", "by": {"me": "Автор: micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Страница собрана из Markdown скриптом"}, "ja": {"back": "← 記事一覧", "home": "← ホーム", "all": "記事一覧", "none": "記事はまだありません。", "title": "記事", "talk": "コメント", "updated": "公開", "more": "読む", "sun": "署名：", "switcher": "言語", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本ページは Markdown からスクリプトで生成"}, "ko": {"back": "← 글 목록", "home": "← 홈", "all": "글 목록", "none": "아직 글이 없습니다.", "title": "글", "talk": "댓글", "updated": "게시", "more": "읽기", "sun": "署名:", "switcher": "언어", "by": {"me": "글 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "이 페이지는 Markdown에서 스크립트로 생성"}};
+const NAV = {"zh": [{"id": "s-zh-1", "t": "text", "x": "RimWorld 1.7 上线之后，我自己的存档连着踩了四次错，每次的根因都不一样。这篇把四个补丁的来龙去脉写清…", "w": 86}, {"id": "s-zh-2", "t": "head", "x": "SameOrSubclassOf 收到空 Type", "w": 46}, {"id": "s-zh-3", "t": "text", "x": "1.7 生成起始方案的时候，会遍历所有 def 去调 GenTypes.SameOrSubclassOf。只要有…", "w": 86}, {"id": "s-zh-4", "t": "text", "x": "修法不碰别人任何文件，只在 Harmony 里挡一层：收到空 Type 时返回 false。另外把 modCon…", "w": 86}, {"id": "s-zh-5", "t": "head", "x": "补丁类静态构造抛异常，整套补丁静默失效", "w": 46}, {"id": "s-zh-6", "t": "text", "x": "这个最阴。第三方模组的补丁类静态构造里抛了 TypeInitializationException，Harmon…", "w": 86}, {"id": "s-zh-7", "t": "text", "x": "现在已知会踩的三个：No Burn Metal（modContentPack 为空直接解引用）、Vanilla …", "w": 86}, {"id": "s-zh-8", "t": "head", "x": "Giddy-Up 每次启动刷 44 条", "w": 46}, {"id": "s-zh-9", "t": "text", "x": "有模组留下 race 为空的 PawnKindDef，而 BiomeDef.CommonalityOfAnima…", "w": 86}, {"id": "s-zh-10", "t": "text", "x": "补丁把这类定义当作「不产该动物」跳过，同时把 defName 写进日志——哪天作者修了，我能从日志里确认是哪一个…", "w": 86}, {"id": "s-zh-11", "t": "head", "x": "载入地图时的空引用弹窗", "w": 46}, {"id": "s-zh-12", "t": "text", "x": "FlushPendingStart 会把 Root_Play_Start 跑两次，两次都往长事件队列排同一个载入…", "w": 86}, {"id": "s-zh-13", "t": "text", "x": "修法是把重复排队的回调认出来并丢掉，不拦第一次。", "w": 86}, {"id": "s-zh-14", "t": "head", "x": "一句总结", "w": 46}, {"id": "s-zh-15", "t": "text", "x": "四个补丁共用一条原则，只在系统边界挡，不改别人的 dll，不改存档结构。停用任何一个，游戏立刻回到原版行为。", "w": 86}, {"id": "s-zh-16", "t": "text", "x": "后续这几个补丁会单独开页写细节，也会把日志里的判定逻辑贴出来。有想细看的，在下面留言。", "w": 86}], "en": [{"id": "s-en-1", "t": "text", "x": "After RimWorld 1.7 landed, my own saves hit four differe…", "w": 86}, {"id": "s-en-2", "t": "head", "x": "SameOrSubclassOf receiving a null Type", "w": 46}, {"id": "s-en-3", "t": "text", "x": "When 1.7 generates the starting scenario it walks every …", "w": 86}, {"id": "s-en-4", "t": "text", "x": "The fix touches no one else&#x27;s files — it just puts …", "w": 86}, {"id": "s-en-5", "t": "head", "x": "A static constructor in a patch class throwing, the enti…", "w": 46}, {"id": "s-en-6", "t": "text", "x": "This one is the nastiest. A third-party mod&#x27;s patch…", "w": 86}, {"id": "s-en-7", "t": "text", "x": "Three known offenders: No Burn Metal (dereferences an em…", "w": 86}, {"id": "s-en-8", "t": "head", "x": "Giddy-Up printing 44 lines on every launch", "w": 46}, {"id": "s-en-9", "t": "text", "x": "Some mod leaves PawnKindDefs with an empty race, and Bio…", "w": 86}, {"id": "s-en-10", "t": "text", "x": "The patch treats those defs as &quot;this animal doesn&#…", "w": 86}, {"id": "s-en-11", "t": "head", "x": "A null-reference popup on map load", "w": 46}, {"id": "s-en-12", "t": "text", "x": "FlushPendingStart runs Root_Play_Start twice, and both r…", "w": 86}, {"id": "s-en-13", "t": "text", "x": "The fix identifies the duplicate enqueue and drops it, w…", "w": 86}, {"id": "s-en-14", "t": "head", "x": "The one-line summary", "w": 46}, {"id": "s-en-15", "t": "text", "x": "All four patches share a single rule: guard at the syste…", "w": 86}, {"id": "s-en-16", "t": "text", "x": "Each patch will get its own page with the details later,…", "w": 86}], "ru": [{"id": "s-ru-1", "t": "text", "x": "После выхода RimWorld 1.7 мой сейв четыре раза подряд по…", "w": 86}, {"id": "s-ru-2", "t": "head", "x": "SameOrSubclassOf получает пустой Type", "w": 46}, {"id": "s-ru-3", "t": "text", "x": "Когда 1.7 генерирует стартовый набор, он обходит все def…", "w": 86}, {"id": "s-ru-4", "t": "text", "x": "Исправление не трогает чужие файлы, только ставит слой в…", "w": 86}, {"id": "s-ru-5", "t": "head", "x": "Статический конструктор в классе патча бросает исключени…", "w": 46}, {"id": "s-ru-6", "t": "text", "x": "Это самое неприятное. В статическом конструкторе класса …", "w": 86}, {"id": "s-ru-7", "t": "text", "x": "Известных три: No Burn Metal (разыменование пустого modC…", "w": 86}, {"id": "s-ru-8", "t": "head", "x": "Giddy-Up пишет 44 строки при каждом запуске", "w": 46}, {"id": "s-ru-9", "t": "text", "x": "Один мод оставляет PawnKindDef с пустым race, а BiomeDef…", "w": 86}, {"id": "s-ru-10", "t": "text", "x": "Патч считает такие определения «этого животного здесь не…", "w": 86}, {"id": "s-ru-11", "t": "head", "x": "Пустое всплывающее окно при загрузке карты", "w": 46}, {"id": "s-ru-12", "t": "text", "x": "FlushPendingStart запускает Root_Play_Start дважды, и об…", "w": 86}, {"id": "s-ru-13", "t": "text", "x": "Лечим так. Узнаём повторно поставленный колбэк и выбрасы…", "w": 86}, {"id": "s-ru-14", "t": "head", "x": "Одной строкой", "w": 46}, {"id": "s-ru-15", "t": "text", "x": "Все четыре патча держатся одного правила, стоять только …", "w": 86}, {"id": "s-ru-16", "t": "text", "x": "Позже сделаю отдельные страницы по каждому патчу с детал…", "w": 86}], "ja": [{"id": "s-ja-1", "t": "text", "x": "RimWorld 1.7 が公開されてから、自分のセーブで4回続けてエラーを踏みました。原因は毎回違います。ここ…", "w": 86}, {"id": "s-ja-2", "t": "head", "x": "SameOrSubclassOf に空の Type が渡ってくる", "w": 46}, {"id": "s-ja-3", "t": "text", "x": "1.7 が初期構成を作るとき、すべての def を回って GenTypes.SameOrSubclassOf を…", "w": 86}, {"id": "s-ja-4", "t": "text", "x": "直し方は他所のファイルを一切触らず、Harmony で一段だけ挟む形です。空の Type が来たら false …", "w": 86}, {"id": "s-ja-5", "t": "head", "x": "パッチクラスの静的コンストラクタが例外を投げると、パッチ一式が黙って無効になる", "w": 46}, {"id": "s-ja-6", "t": "text", "x": "これが一番たちが悪い。他社 mod のパッチクラスの静的コンストラクタで TypeInitializationE…", "w": 86}, {"id": "s-ja-7", "t": "text", "x": "いま分かっているのは3つ。No Burn Metal（空の modContentPack をそのまま参照）、Va…", "w": 86}, {"id": "s-ja-8", "t": "head", "x": "Giddy-Up が起動のたびに44行出す", "w": 46}, {"id": "s-ja-9", "t": "text", "x": "ある mod が race の空の PawnKindDef を残していて、BiomeDef.Commonalit…", "w": 86}, {"id": "s-ja-10", "t": "text", "x": "パッチはそういう定義を「その動物は出ない」として飛ばし、defName をログに書きます。作者が直したときに、ロ…", "w": 86}, {"id": "s-ja-11", "t": "head", "x": "マップ読み込み時の null 参照ポップアップ", "w": 46}, {"id": "s-ja-12", "t": "text", "x": "FlushPendingStart は Root_Play_Start を2回走らせ、どちらも同じ読み込みコール…", "w": 86}, {"id": "s-ja-13", "t": "text", "x": "直し方は、二重に入ったコールバックを見分けて捨てるだけです。1回目は止めません。", "w": 86}, {"id": "s-ja-14", "t": "head", "x": "ひとことで", "w": 46}, {"id": "s-ja-15", "t": "text", "x": "4つのパッチは同じ原則で動いています。システムの境界でだけ止める、他所の dll は変えない、セーブ構造も変えな…", "w": 86}, {"id": "s-ja-16", "t": "text", "x": "この先、それぞれのパッチは個別ページで細部を書き、ログ側の判定ロジックも載せます。詳しく見たい人は下にコメントし…", "w": 86}], "ko": [{"id": "s-ko-1", "t": "text", "x": "RimWorld 1.7이 나온 뒤로 제 세이브에서 오류를 네 번 연달아 밟았습니다. 원인은 매번 달랐…", "w": 86}, {"id": "s-ko-2", "t": "head", "x": "SameOrSubclassOf에 빈 Type이 들어온다", "w": 46}, {"id": "s-ko-3", "t": "text", "x": "1.7이 시작 구성을 만들 때 모든 def를 돌면서 GenTypes.SameOrSubclassOf를 …", "w": 86}, {"id": "s-ko-4", "t": "text", "x": "고치는 방식은 남의 파일을 하나도 건드리지 않고 Harmony에 한 겹만 두는 것입니다. 빈 Type…", "w": 86}, {"id": "s-ko-5", "t": "head", "x": "패치 클래스의 정적 생성자가 예외를 던지면 패치 묶음이 조용히 죽는다", "w": 46}, {"id": "s-ko-6", "t": "text", "x": "이게 제일 고약합니다. 다른 모드의 패치 클래스 정적 생성자에서 TypeInitializationEx…", "w": 86}, {"id": "s-ko-7", "t": "text", "x": "지금까지 확인된 셋은 No Burn Metal(빈 modContentPack을 그대로 역참조), Va…", "w": 86}, {"id": "s-ko-8", "t": "head", "x": "Giddy-Up이 켤 때마다 44줄을 뱉는다", "w": 46}, {"id": "s-ko-9", "t": "text", "x": "어떤 모드가 race가 빈 PawnKindDef를 남기고, BiomeDef.CommonalityOfA…", "w": 86}, {"id": "s-ko-10", "t": "text", "x": "패치는 그런 정의를 &quot;여기엔 그 동물이 안 나온다&quot;로 보고 건너뛰고, defName…", "w": 86}, {"id": "s-ko-11", "t": "head", "x": "맵을 불러올 때 뜨는 널 참조 팝업", "w": 46}, {"id": "s-ko-12", "t": "text", "x": "FlushPendingStart는 Root_Play_Start를 두 번 돌리고, 두 번 다 같은 로딩…", "w": 86}, {"id": "s-ko-13", "t": "text", "x": "고치는 방식은 중복으로 들어간 콜백을 알아보고 버리는 것입니다. 첫 번째는 막지 않습니다.", "w": 86}, {"id": "s-ko-14", "t": "head", "x": "한 줄 정리", "w": 46}, {"id": "s-ko-15", "t": "text", "x": "네 패치는 같은 원칙을 씁니다. 시스템 경계에서만 막고, 남의 dll은 바꾸지 않고, 세이브 구조도 …", "w": 86}, {"id": "s-ko-16", "t": "text", "x": "앞으로 패치마다 개별 페이지로 세부를 쓰고, 로그 쪽 판정 로직도 올릴 예정입니다. 자세히 보고 싶으…", "w": 86}]};
+const UI = {"zh": {"back": "← 全部文章", "home": "← 看板首页", "all": "全部文章", "none": "还没有文章。", "title": "文章", "talk": "评论", "updated": "发布", "more": "读全文", "sun": "按署名看：", "switcher": "语言", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本页由脚本从 Markdown 生成", "nav": {"head": "小标题", "code": "代码", "warn": "警示", "text": "正文", "open": "本篇导航"}}, "en": {"back": "← All posts", "home": "← Home", "all": "All posts", "none": "No posts yet.", "title": "Posts", "talk": "Comments", "updated": "Posted", "more": "Read", "sun": "Byline:", "switcher": "Language", "by": {"me": "By micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Generated from Markdown by script", "nav": {"head": "Heading", "code": "Code", "warn": "Warning", "text": "Text", "open": "On this page"}}, "ru": {"back": "← Все статьи", "home": "← Главная", "all": "Все статьи", "none": "Статей пока нет.", "title": "Статьи", "talk": "Комментарии", "updated": "Опубликовано", "more": "Читать", "sun": "Авторство:", "switcher": "Язык", "by": {"me": "Автор: micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "Страница собрана из Markdown скриптом", "nav": {"head": "Заголовок", "code": "Код", "warn": "Важно", "text": "Текст", "open": "Навигация"}}, "ja": {"back": "← 記事一覧", "home": "← ホーム", "all": "記事一覧", "none": "記事はまだありません。", "title": "記事", "talk": "コメント", "updated": "公開", "more": "読む", "sun": "署名：", "switcher": "言語", "by": {"me": "文 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "本ページは Markdown からスクリプトで生成", "nav": {"head": "見出し", "code": "コード", "warn": "注意", "text": "本文", "open": "この記事の目次"}}, "ko": {"back": "← 글 목록", "home": "← 홈", "all": "글 목록", "none": "아직 글이 없습니다.", "title": "글", "talk": "댓글", "updated": "게시", "more": "읽기", "sun": "署名:", "switcher": "언어", "by": {"me": "글 / micvchan", "helper": "AI 君 · MicvChan", "edit": "AI 君 · MicvChan", "ai": "AI 君 · MicvChan"}, "gen": "이 페이지는 Markdown에서 스크립트로 생성", "nav": {"head": "소제목", "code": "코드", "warn": "경고", "text": "본문", "open": "이 글의 목차"}}};
 const HAS = ["zh", "en", "ru", "ja", "ko"];
 const NET = {"zh": "网络提示：评论走 GitHub。中国大陆不开加速器时页面能打开但偏慢，评论框能显示，点「使用 GitHub 登录」会跳到打不开的 github.com。要留言先开加速器。", "en": "Heads-up: comments run on GitHub. From mainland China without an accelerator the page loads slowly and signing in bounces to github.com, which may not open. Turn the accelerator on before commenting.", "ru": "Комментарии работают через GitHub. Из материкового Китая без ускорителя страница открывается медленно, а вход уходит на github.com, который может не открыться.", "ja": "コメントは GitHub 経由です。中国本土で加速器なしの場合、ページは重く、ログインは github.com に飛ぶため開けないことがあります。", "ko": "댓글은 GitHub 기반입니다. 중국 본토에서 가속기 없이 열면 느리고, 로그인은 github.com으로 넘어가 열리지 않을 수 있습니다."};
 const LOCALE = {"zh": "zh-CN", "en": "en", "ru": "ru", "ja": "ja", "ko": "ko"};
@@ -217,6 +312,7 @@ function apply(){
     `<button class="lang${l === lang ? " on" : ""}" data-l="${l}">${LANGNAME[l]}</button>`).join("");
   const p2 = pick();
   document.documentElement.lang = LOCALE[p2] || "zh-CN";
+  buildNav();
 }
 document.getElementById("langs").addEventListener("click", e => {
   const b = e.target.closest(".lang"); if(!b) return;
@@ -225,6 +321,106 @@ document.getElementById("langs").addEventListener("click", e => {
   const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
   apply();
 });
+
+/* 段落导览：左侧刻度 + 悬停卡 + 窄屏顶部进度条 */
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+const railBox = document.getElementById("navrail");
+const navCard = document.getElementById("navcard");
+const navSheetEl = document.getElementById("navsheet");
+const navTopBar = document.getElementById("navtop");
+const navNow = document.getElementById("navnow");
+const navPct = document.getElementById("navpg");
+let navEls = [], navTicks = [];
+
+function esc2(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function navUi(){ return ((UI[lang] || UI.en).nav) || {}; }
+function navLabel(t){ const n = navUi(); return n[t] || t; }
+
+function showCard(btn, it, i, total){
+  if(window.innerWidth < 900) return;
+  navCard.innerHTML = '<div class="k"><i class="d-' + esc2(it.t) + '"></i>' + esc2(navLabel(it.t)) +
+    ' · ' + (i + 1) + '/' + total + '</div><div class="x">' + esc2(it.x) + '</div>';
+  navCard.classList.add("on");
+  const r = btn.getBoundingClientRect();
+  const h = navCard.offsetHeight, w = navCard.offsetWidth;
+  let left = r.right + 14;
+  if(left + w > window.innerWidth - 12) left = r.left - w - 14;
+  let top = r.top + r.height / 2 - h / 2;
+  top = Math.max(12, Math.min(window.innerHeight - h - 12, top));
+  navCard.style.left = Math.max(8, left) + "px";
+  navCard.style.top = top + "px";
+}
+function hideCard(){ navCard.classList.remove("on"); }
+function closeSheet(){ document.body.classList.remove("sheet"); }
+
+function jump(el){
+  el.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block: "start"});
+  hideCard(); closeSheet();
+}
+
+function buildNav(){
+  const p = pick(), list = NAV[p] || [];
+  railBox.innerHTML = ""; navSheetEl.innerHTML = ""; navEls = []; navTicks = [];
+  list.forEach((it, i) => {
+    const el = document.getElementById(it.id);
+    if(!el) return;
+    navEls.push(el);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tick t-" + it.t;
+    b.style.width = (8 + Math.min(13, Math.round(it.w / 15))) + "px";
+    b.setAttribute("aria-label", it.x || "");
+    b.title = "";
+    b.addEventListener("click", () => jump(el));
+    b.addEventListener("mouseenter", () => showCard(b, it, i, list.length));
+    b.addEventListener("mouseleave", hideCard);
+    b.addEventListener("focus", () => showCard(b, it, i, list.length));
+    b.addEventListener("blur", hideCard);
+    railBox.appendChild(b); navTicks.push(b);
+
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "nsitem";
+    row.innerHTML = '<span class="k">' + esc2(navLabel(it.t)) + '</span><span class="x">' + esc2(it.x) + '</span>';
+    row.addEventListener("click", () => jump(el));
+    navSheetEl.appendChild(row);
+  });
+  railBox.classList.toggle("on", navEls.length >= 3);
+  navTopBar.hidden = navEls.length < 3;
+  document.getElementById("navlbl").textContent = navUi().open || "";
+  updateActive();
+}
+
+function updateActive(){
+  if(!navEls.length) return;
+  let idx = 0;
+  for(let i = 0; i < navEls.length; i++){
+    if(navEls[i].getBoundingClientRect().top <= 130) idx = i;
+  }
+  navTicks.forEach((t, i) => t.classList.toggle("act", i === idx));
+  const art = document.querySelector('section.v:not([hidden]) article');
+  if(art){
+    const r = art.getBoundingClientRect();
+    const span = Math.max(1, r.height - window.innerHeight * 0.7);
+    const pct = Math.max(0, Math.min(1, (140 - r.top) / span));
+    navPct.style.width = (pct * 100).toFixed(1) + "%";
+  }
+  const cur = navEls[idx];
+  if(cur) navNow.textContent = (cur.textContent || "").trim().slice(0, 30);
+}
+let navTick = false;
+window.addEventListener("scroll", () => {
+  if(navTick) return;
+  navTick = true;
+  requestAnimationFrame(() => { navTick = false; updateActive(); });
+}, {passive: true});
+window.addEventListener("resize", () => { hideCard(); buildNav(); });
+document.getElementById("navbtn").addEventListener("click", () => document.body.classList.toggle("sheet"));
+document.addEventListener("click", e => {
+  if(document.body.classList.contains("sheet") &&
+     !e.target.closest("#navsheet") && !e.target.closest("#navbtn")) closeSheet();
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeSheet(); hideCard(); } });
 apply();
 </script>
 </body>
