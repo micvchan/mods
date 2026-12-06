@@ -38,9 +38,11 @@
     box-shadow:0 32px 60px -26px rgba(0,0,0,.95)}
   a.post:active{transform:translateY(-1px) scale(.972,.962);
     transition:transform .13s var(--press),border-color .2s,background .2s,box-shadow .3s}
-  a.post::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-    background:radial-gradient(140px circle at var(--mx,50%) var(--my,50%),rgba(122,190,255,.2),rgba(122,190,255,0) 68%);
-    transition:opacity .28s}
+  a.post::before{content:"";position:absolute;left:0;top:0;width:280px;height:280px;border-radius:50%;
+    pointer-events:none;opacity:0;will-change:transform;
+    background:radial-gradient(circle,rgba(122,190,255,.22),rgba(122,190,255,0) 68%);
+    transform:translate3d(calc(var(--mx,0px) - 140px),calc(var(--my,0px) - 140px),0);
+    transition:transform .18s ease-out,opacity .32s}
   a.post.lit::before{opacity:1}
   .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
   .wrap{position:relative;z-index:1}
@@ -134,13 +136,16 @@ render();
     c.style.setProperty("--mx", (x - r.left) + "px");
     c.style.setProperty("--my", (y - r.top) + "px");
   }
+  var last = null;
   function lit(c){
     if(!c) return;
+    if(last && last !== c) off(last);
+    last = c;
     c.classList.add("lit");
     clearTimeout(c._lt);
-    c._lt = setTimeout(function(){ c.classList.remove("lit"); }, 700);
+    c._lt = setTimeout(function(){ c.classList.remove("lit"); if(last === c) last = null; }, 900);
   }
-  function off(c){ if(!c) return; clearTimeout(c._lt); c.classList.remove("lit"); }
+  function off(c){ if(!c) return; clearTimeout(c._lt); c.classList.remove("lit"); if(last === c) last = null; }
   document.addEventListener("pointermove", function(e){
     if(e.pointerType === "touch") return;
     var c = e.target.closest && e.target.closest(SEL);
