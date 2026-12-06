@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loadout · RimWorld Mods</title>
+<meta name="description" content="游戏内的模组管理器，整页接管原版模组页。  「未启用／已启用」两栏，可搜索（名称、packageId、作者，还会读各语言 About 里的模组名），右侧详情给出 packageId、作者、来源、适配版本、缺失依赖和工坊页直达链接（可复制）；  拖拽改位次，Ctrl 多选整块搬，拖到边缘自动滚，筛选状">
+<link rel="canonical" href="https://micvchan.github.io/mods/rimworld/MicvChanLoadout/">
+<link rel="icon" href="https://micvchan.github.io/mods/og.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MicvChan Mods">
+<meta property="og:url" content="https://micvchan.github.io/mods/rimworld/MicvChanLoadout/">
+<meta property="og:title" content="Loadout · RimWorld Mods">
+<meta property="og:description" content="游戏内的模组管理器，整页接管原版模组页。  「未启用／已启用」两栏，可搜索（名称、packageId、作者，还会读各语言 About 里的模组名），右侧详情给出 packageId、作者、来源、适配版本、缺失依赖和工坊页直达链接（可复制）；  拖拽改位次，Ctrl 多选整块搬，拖到边缘自动滚，筛选状">
+<meta property="og:image" content="https://micvchan.github.io/mods/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loadout · RimWorld Mods">
+<meta name="twitter:description" content="游戏内的模组管理器，整页接管原版模组页。  「未启用／已启用」两栏，可搜索（名称、packageId、作者，还会读各语言 About 里的模组名），右侧详情给出 packageId、作者、来源、适配版本、缺失依赖和工坊页直达链接（可复制）；  拖拽改位次，Ctrl 多选整块搬，拖到边缘自动滚，筛选状">
+<meta name="twitter:image" content="https://micvchan.github.io/mods/og.png">
+<style>
+  :root{
+    --bg:#0d151d; --card:#16212b; --card2:#1b2833; --line:#25384a;
+    --txt:#e6edf3; --dim:#8ba3b8; --faint:#6b8299;
+    --blue:#4da3ff; --green:#48d1a4; --orange:#ffa94d; --red:#ff6b6b; --purple:#b98cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);line-height:1.8;font-size:16px;
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 20px 60px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .bar a{color:var(--blue);text-decoration:none;font-size:14px}
+  .bar a:hover{text-decoration:underline}
+  .langs{display:flex;gap:4px;flex-wrap:wrap}
+  .lang{background:transparent;border:1px solid var(--line);color:var(--dim);cursor:pointer;
+    padding:4px 10px;border-radius:6px;font-size:13px;font-family:inherit}
+  .lang.on{background:#2f7fd4;border-color:var(--blue);color:#fff;font-weight:600}
+  .cover{display:block;width:100%;max-height:360px;object-fit:contain;background:#080c11;
+    border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+  .cover.ph{height:220px;display:flex;align-items:center;justify-content:center;font-size:56px;
+    font-weight:800;color:#22303d;text-transform:uppercase;
+    background:linear-gradient(135deg,#0d141c,#131c26 55%,#0d141c);border:1px solid var(--line);border-radius:12px}
+  h1{margin:0 0 6px;font-size:27px;line-height:1.35;letter-spacing:.2px}
+  .ids{font-family:Consolas,monospace;font-size:13px;color:var(--faint);overflow-wrap:anywhere;margin-bottom:12px}
+  .row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .pill{font-size:12.5px;padding:5px 11px;border-radius:99px;font-weight:600;white-space:nowrap}
+  .p-done{background:rgba(72,209,164,.16);color:var(--green)}
+  .p-doing{background:rgba(255,169,77,.16);color:var(--orange)}
+  .p-paused{background:rgba(140,160,180,.14);color:var(--dim)}
+  .p-pub{background:rgba(77,163,255,.16);color:var(--blue)}
+  .p-key{background:rgba(185,140,255,.14);color:var(--purple)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 22px}
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;
+    padding:9px 15px;border-radius:9px;border:1px solid var(--line);color:var(--dim);background:var(--card)}
+  .btn:hover{color:var(--txt);border-color:#33506b}
+  .btn.pri{background:#2f7fd4;border-color:#2f7fd4;color:#fff}
+  .btn.pri:hover{background:#3b8ee6}
+  .btn.git{color:var(--green);border-color:rgba(72,209,164,.3);background:rgba(72,209,164,.08)}
+  section{margin-bottom:22px}
+  h2{font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .body{font-size:15.5px;color:#c9d8e5;white-space:pre-line;overflow-wrap:anywhere;max-width:70ch}
+  .chg{background:rgba(255,255,255,.025);border-left:2px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0}
+  .chg b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:6px}
+  .chg li{list-style:none;margin:0 0 7px;padding-left:14px;text-indent:-14px;font-size:14.5px;color:var(--dim);line-height:1.7}
+  .kv{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin:14px 0 6px}
+  .kv b{color:var(--txt);font-weight:600}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:14px}
+  .nav a{color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:8px 13px}
+  .nav a:hover{color:var(--txt);border-color:#33506b}
+  .giscus{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;margin-top:12px}
+  .giscus .giscus-frame{width:100%;border:0;min-height:280px;display:block}
+  footer{color:var(--faint);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+  [data-lg]{display:none}
+  [data-lg].on{display:block}
+  @media(max-width:660px){ .wrap{padding:12px 14px 44px} h1{font-size:22px} .cover{max-height:220px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a href="https://micvchan.github.io/mods/">← 全部模组</a>
+    <div class="langs" id="langs"><button class="lang" data-l="zh">中文</button><button class="lang" data-l="en">EN</button><button class="lang" data-l="ru">RU</button><button class="lang" data-l="ja">日本語</button><button class="lang" data-l="ko">한국어</button></div>
+  </div>
+
+  <div class="cover ph">装</div>
+
+  <h1>装载台</h1>
+  <div class="ids">MicvChanLoadout · micvchan.loadout</div>
+  <div class="row"><span class="pill p-doing">进行中</span><span class="pill p-paused">未公开</span><span class="pill p-key">1.7</span></div>
+  <div class="acts"><a class="btn" href="https://github.com/micvchan/mods/issues/new?template=wish.yml&amp;labels=wishlist&amp;title=%5BWish%5D%20%E8%A3%85%E8%BD%BD%E5%8F%B0&amp;mod=%E8%A3%85%E8%BD%BD%E5%8F%B0&amp;ver=1.7" target="_blank" rel="noopener noreferrer">许愿</a><button class="btn" data-copy="1">复制链接</button></div>
+
+  <div id="lgbody"><div data-lg="zh"><h2>说明</h2><div class="body">游戏内的模组管理器，整页接管原版模组页。
+
+「未启用／已启用」两栏，可搜索（名称、packageId、作者，还会读各语言 About 里的模组名），右侧详情给出 packageId、作者、来源、适配版本、缺失依赖和工坊页直达链接（可复制）；
+
+拖拽改位次，Ctrl 多选整块搬，拖到边缘自动滚，筛选状态下不开放拖动以免落点算错。
+
+还有按 packageId 命名空间归堆的作者清单、以及「清理未启用」——订阅中的走 Steam 退订并回读确认，本地残留只能删目录并复查。
+
+关闭或按 ESC 走原版丢弃逻辑，卸载后原版页面原样回来。</div><div class="kv"><span>最新版本 <b>0.3.0-m7</b></span><span>支持版本 <b>1.7</b></span><span>最近更新 <b>2026-12-06</b></span><span>分类 <b>界面</b></span></div><div class="kv"><span>前置 <b>Harmony</b></span></div></div><div data-lg="en"><h2>About</h2><div class="body">An in-game mod manager that takes over the vanilla mod page wholesale.
+
+Two columns, disabled and enabled, with search by name, packageId or author — it also indexes mod names declared in each language&#x27;s About.xml.
+
+The detail pane shows packageId, author, source, supported versions, missing dependencies and a clickable Workshop link that can be copied.
+
+Drag rows to reorder, Ctrl-click to move a block, auto-scroll at the edges; dragging is disabled while a filter is active so drop targets can&#x27;t be miscalculated.
+
+There is an author index grouped by packageId namespace, and a &quot;clean disabled&quot; pass that unsubscribes Workshop mods through Steam and re-reads the subscription table, while local leftovers can only be deleted and then verified.
+
+Closing or pressing ESC falls back to vanilla discard logic, and removing the mod restores the original page.</div><div class="kv"><span>Latest <b>0.3.0-m7</b></span><span>Game versions <b>1.7</b></span><span>Updated <b>2026-12-06</b></span><span>Category <b>Interface</b></span></div><div class="kv"><span>Requires <b>Harmony</b></span></div></div><div data-lg="ru"><h2>Описание</h2><div class="body">Внутриигровой менеджер модов, полностью заменяющий ванильную страницу. Две колонки — отключённые и включённые — с поиском по имени, packageId и автору, причём имена модов из About.xml каждого языка тоже индексируются. В панели деталей: packageId, автор, источник, поддерживаемые версии, отсутствующие зависимости и кликабельная ссылка на Workshop с копированием. Строки перетаскиваются для смены порядка, Ctrl выделяет блок, у краёв включается автопрокрутка; при активном фильтре перетаскивание отключено, чтобы точка вставки не считалась по скрытым строкам. Есть список авторов, сгруппированных по пространству имён packageId, и «очистка отключённых»: подписки снимаются через Steam с перечитыванием таблицы подписок, локальные остатки только удаляются и затем проверяются. Закрытие или ESC отдаёт управление ванильной логике, удаление мода возвращает исходную страницу.</div><div class="kv"><span>Последняя <b>0.3.0-m7</b></span><span>Версии игры <b>1.7</b></span><span>Обновлён <b>2026-12-06</b></span><span>Категория <b>Интерфейс</b></span></div><div class="kv"><span>Требует <b>Harmony</b></span></div></div><div data-lg="ja"><h2>説明</h2><div class="body">ゲーム内の Mod マネージャーで、バニラの Mod 画面を丸ごと置き換えます。
+
+「無効／有効」の 2 列、名前・packageId・作者での検索（各言語の About.xml に書かれた Mod 名も索引化）、右側の詳細（packageId・作者・入手元・対応版・不足依存・ワークショップへのリンクとコピー）を備えます。
+
+ドラッグで並べ替え、Ctrl で複数選択してまとめて移動、端で自動スクロール。
+
+絞り込み中はドロップ位置がずれるためドラッグを無効化します。
+
+packageId の名前空間ごとにまとめた作者一覧や「無効を整理」もあり、購読中は Steam で解除して購読表を読み直し、ローカルの残骸はフォルダ削除後に存在を再確認します。
+
+閉じるか ESC でバニラの破棄ロジックに戻り、Mod を外せば元の画面に戻ります。</div><div class="kv"><span>最新版 <b>0.3.0-m7</b></span><span>対応バージョン <b>1.7</b></span><span>更新日 <b>2026-12-06</b></span><span>分類 <b>インターフェース</b></span></div><div class="kv"><span>必須 <b>Harmony</b></span></div></div><div data-lg="ko"><h2>설명</h2><div class="body">게임 내 모드 관리자로, 바닐라 모드 화면을 통째로 대체합니다. &#x27;비활성/활성&#x27; 두 칸, 이름·packageId·작성자 검색(각 언어 About.xml에 적힌 모드 이름도 색인)을 지원하고, 오른쪽 상세에 packageId·작성자·출처·지원 버전·누락 의존성·창작마당 링크(복사 가능)를 보여줍니다. 드래그로 순서를 바꾸고 Ctrl로 여러 개를 골라 통째로 옮기며 가장자리에서 자동 스크롤합니다. 필터가 걸린 상태에서는 놓을 위치가 어긋나므로 드래그를 막습니다. packageId 네임스페이스별로 묶은 작성자 목록과 &#x27;비활성 정리&#x27;도 있어, 구독 중인 항목은 Steam 구독 해제 후 구독 표를 다시 읽어 확인하고, 로컬 잔여물은 폴더 삭제 후 실제로 사라졌는지 재확인합니다. 닫거나 ESC를 누르면 바닐라 처리 로직으로 돌아가고, 모드를 제거하면 원래 화면이 그대로 돌아옵니다.</div><div class="kv"><span>최신 <b>0.3.0-m7</b></span><span>지원 버전 <b>1.7</b></span><span>업데이트 <b>2026-12-06</b></span><span>분류 <b>인터페이스</b></span></div><div class="kv"><span>필요 <b>Harmony</b></span></div></div></div>
+
+  <h2 id="talkh"></h2>
+  <div class="giscus">
+    <script src="https://giscus.app/client.js"
+      data-repo="micvchan/mods" data-repo-id="R_kgDOWIkVSg"
+      data-category="Announcements" data-category-id="DIC_kwDOWIkVSs4DMyfi"
+      data-mapping="pathname" data-strict="0" data-reactions-enabled="1"
+      data-emit-metadata="0" data-input-position="bottom" data-theme="dark_dimmed"
+      data-lang="zh-CN" data-loading="eager" crossorigin="anonymous" async></script>
+  </div>
+
+  <div class="nav"><a href="https://micvchan.github.io/mods/rimworld/MicvChanLoadGuard/">← 上一个</a><a href="https://micvchan.github.io/mods/rimworld/MicvChanRimOS/">下一个 →</a></div>
+  <footer>RimWorld · 作者 micvchan · 本页由脚本从模组元数据生成</footer>
+</div>
+
+<script>
+const TT = {"zh": {"talk": "讨论区", "ok": "已复制"}, "en": {"talk": "Comments", "ok": "Copied"}, "ru": {"talk": "Комментарии", "ok": "Скопировано"}, "ja": {"talk": "コメント", "ok": "コピー済み"}, "ko": {"talk": "댓글", "ok": "복사됨"}};
+const GL = {zh:"zh-CN", en:"en", ru:"en", ja:"ja", ko:"ko"};
+let lg = new URLSearchParams(location.search).get("lang")
+      || (localStorage.getItem("micv_lang"))
+      || (navigator.language || "en").slice(0,2).toLowerCase();
+if(!TT[lg]) lg = "en";
+let giscusLang = "zh-CN";
+
+function applyLang(){
+  document.querySelectorAll("[data-lg]").forEach(el => el.classList.toggle("on", el.dataset.lg === lg));
+  document.querySelectorAll(".lang").forEach(b => b.classList.toggle("on", b.dataset.l === lg));
+  document.documentElement.lang = {zh:"zh-CN",en:"en",ru:"ru",ja:"ja",ko:"ko"}[lg];
+  document.getElementById("talkh").textContent = TT[lg].talk;
+  try { localStorage.setItem("micv_lang", lg); } catch(e){}
+  const gl = GL[lg] || "en";
+  if(gl !== giscusLang){
+    giscusLang = gl;
+    const f = document.querySelector("#lgbody ~ * iframe, .giscus iframe");
+    if(f && f.contentWindow) f.contentWindow.postMessage({giscus:{setConfig:{lang:gl}}}, "https://giscus.app");
+  }
+}
+document.getElementById("langs").addEventListener("click", e => {
+  const b = e.target.closest(".lang"); if(!b) return;
+  lg = b.dataset.l;
+  const u = new URL(location.href); u.searchParams.set("lang", lg); history.replaceState(null, "", u);
+  applyLang();
+});
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-copy]"); if(!c) return;
+  const t = location.origin + location.pathname + "?lang=" + lg;
+  const done = () => { const o = c.textContent; c.textContent = TT[lg].ok; setTimeout(()=>c.textContent=o,1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+  else done();
+});
+applyLang();
+</script>
+</body>
+</html>
