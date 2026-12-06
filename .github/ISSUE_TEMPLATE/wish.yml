@@ -1,0 +1,37 @@
+name: 许愿 / Wish
+description: 想要的功能、想改的行为 / Feature request
+title: "[Wish] "
+labels: ["wishlist"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        写清楚"想要什么"比写"求优化"有用得多，中英文都行。
+  - type: input
+    id: mod
+    attributes:
+      label: 相关模组 / Related mod
+      placeholder: Map Quest Marker / 新模组 / 不确定
+    validations:
+      required: true
+  - type: textarea
+    id: want
+    attributes:
+      label: 想要什么 / What you want
+      description: 具体场景 + 期望的行为
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么 / Why
+      description: 现在哪里不方便，加了这个能解决什么
+    validations:
+      required: false
+  - type: input
+    id: ver
+    attributes:
+      label: 游戏版本 / Game version
+      placeholder: 1.7 / 1.6
+    validations:
+      required: false
