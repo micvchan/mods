@@ -37,8 +37,8 @@
   .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--faint);margin-bottom:10px;align-items:center}
   .col{background:rgba(77,163,255,.14);color:var(--blue);padding:3px 10px;border-radius:99px;font-weight:600}
   .by{color:var(--dim)}
-  .by.a-helper{color:var(--green)}
-  .by.a-ai{color:var(--orange)}
+  .by.a-helper{color:var(--dim)}
+  .by.a-ai{color:var(--dim)}
   h1{margin:0 0 10px;font-size:28px;line-height:1.4}
   .summary{font-size:15.5px;color:var(--dim);border-left:2px solid var(--line);padding-left:12px;margin:0 0 22px}
   article h2{font-size:20px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -93,7 +93,7 @@
 </section>
 <section class="v" data-lg="en" hidden>
   <div class="meta"><span class="col">Dev notes</span><span>2026-12-06</span><span class="by a-edit" data-a="edit"></span></div>
-  <h1>Four crashes after 1.7 — four patches I wrote for them</h1>
+  <h1>Four crashes after 1.7, four patches I wrote for them</h1>
   <p class="summary">Map generation throwing, an entire patch set silently not loading, Giddy-Up spamming 44 errors, and a null-reference popup on map load. Four bugs, four patches, all external, no one else&#x27;s DLL touched.</p>
   <article><p>After RimWorld 1.7 landed, my own saves hit four different errors, each with a different root cause. This post lays out all four so anyone seeing the same red text has something to compare against.</p>
 <h2><code>SameOrSubclassOf</code> receiving a null Type</h2>
